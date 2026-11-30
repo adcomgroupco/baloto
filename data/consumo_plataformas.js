@@ -1,7 +1,7 @@
 window.SPEND_DATA = {
- "generated_at": "2026-11-28T06:25",
+ "generated_at": "2026-11-30T07:31",
  "since": "2025-09-01",
- "until": "2026-11-28",
+ "until": "2026-11-30",
  "clients": {
   "baloto": {
    "name": "Baloto",
@@ -98,8 +98,8 @@ window.SPEND_DATA = {
    "foreign_currency": {},
    "fechas": {
     "meta": "2026-11-27",
-    "tiktok": "2026-11-28",
-    "google": "2026-11-28"
+    "tiktok": "2026-11-30",
+    "google": "2026-11-30"
    },
    "spend": {
     "2025-09": {
@@ -169,8 +169,8 @@ window.SPEND_DATA = {
     },
     "2026-11": {
      "meta": 93323823.0,
-     "tiktok": 62351315.66,
-     "google": 66811796.93
+     "tiktok": 68260574.41,
+     "google": 71845253.81
     }
    },
    "campaigns": {
@@ -1455,13 +1455,13 @@ window.SPEND_DATA = {
       "google",
       "23771945181",
       "adcom_baloto_gg_awa_search_category_trafico_awa_googleads",
-      39095607.94
+      42278098.37
      ],
      [
       "tiktok",
       "1856779037881585",
       "adcom_baloto_tiktok_acq_conversion-registros",
-      37512792.78
+      40457184.03
      ],
      [
       "meta",
@@ -1470,16 +1470,16 @@ window.SPEND_DATA = {
       25432140.0
      ],
      [
+      "google",
+      "23767709733",
+      "adcom_baloto_gg_awa_search_competencia_trafico_awa_googleads",
+      17910675.43
+     ],
+     [
       "meta",
       "120237089274450680",
       "adcom_miloto_fb_ret_conversion-rmkt-ret_acumulado",
       17307315.0
-     ],
-     [
-      "google",
-      "23767709733",
-      "adcom_baloto_gg_awa_search_competencia_trafico_awa_googleads",
-      16727177.64
      ],
      [
       "meta",
@@ -1491,7 +1491,7 @@ window.SPEND_DATA = {
       "google",
       "23555995864",
       "adcom_baloto_gg_traf_pmax_trafico_traf_googleads",
-      10989011.35
+      11656480.01
      ],
      [
       "meta",
@@ -1503,19 +1503,19 @@ window.SPEND_DATA = {
       "tiktok",
       "1879410124717122",
       "adcom_baloto_tiktok_ret_conversion-rmkt-ret_acumulado",
-      8219362.53
+      8955809.94
      ],
      [
       "tiktok",
       "1868190541111394",
       "adcom_miloto_tiktok_ret_conversion-rmkt-ret_miloto",
-      7558820.18
+      8351233.11
      ],
      [
       "tiktok",
       "1882112113088705",
       "adcom_baloto_tiktok_awa_reachandfreq_nov",
-      5433212.18
+      6532291.11
      ],
      [
       "meta",
@@ -1539,7 +1539,7 @@ window.SPEND_DATA = {
       "tiktok",
       "1878953146799489",
       "adcom_baloto_tiktok_act_conversion_promocional-italia_2",
-      3627127.99
+      3964056.22
      ],
      [
       "meta",
