@@ -40,14 +40,14 @@ body{background:var(--bg);font-family:'Poppins',system-ui,sans-serif;color:var(-
 .tb{width:100%;border-collapse:collapse;font-size:12px} .tb th{text-align:right;font-weight:600;color:var(--t4);padding:6px 8px;border-bottom:1px solid var(--line);font-size:11px}
 .tb td{text-align:right;padding:8px;border-bottom:.5px solid #EEE} .tb td:first-child,.tb th:first-child{text-align:left}
 .tb tr:last-child td{color:var(--t4)} .up{color:var(--up);font-weight:600} .dn{color:var(--dn);font-weight:600}
-.scroll{overflow-x:auto} .kin{margin-top:4px} .kin .kpi{background:#F7F7F7;border-radius:8px} .grid2>*,.kpis>*{min-width:0}
+.scroll{overflow-x:auto} .rowt{font-size:13px;font-weight:600;margin:4px 2px -4px} .grid2>*,.kpis>*{min-width:0}
 .concl{font-size:13px;line-height:1.65;color:var(--t2)} .concl li{margin:6px 0 0 18px} .concl b{font-weight:600;color:var(--k)}
 .foot{font-size:10.5px;color:var(--t3);text-align:center}
 @media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hdr .tag{margin-left:0}}
 </style></head><body><main class="wrap">
 
 <header class="hdr"><span class="logo" role="img" aria-label="ADCOM"></span>
-<h1>Análisis de <b>cobro de premios</b></h1><span class="tag">Base del 22 oct · corte 30 nov 2026</span></header>
+<h1>Análisis de <b>cobro de premios</b></h1><span class="tag">Base 22 oct vs base 1 dic 2026</span></header>
 
 <section class="card"><h3>Cómo leer este análisis</h3><div class="read">
 <p>Tomamos la <b>primera base de premios por cobrar</b> enviada por Baloto el 22 de octubre para los envíos de SMS y correo
@@ -56,28 +56,24 @@ body{background:var(--bg);font-family:'Poppins',system-ui,sans-serif;color:var(-
 <li><b>Cobró</b> = tiene al menos un premio pagado en la ventana (tabla de premios pagados del CRM). La base no trae el número del premio,
 así que puede ser el premio pendiente o uno nuevo; por eso comparamos siempre antes contra después.</li>
 <li><b>Apuestas</b> = número de apuestas en la ventana, de todos los juegos (Baloto, Revancha, MiLoto, ColorLoto).</li><li><b>Segmento</b> = el del CRM en cada mes (de menor a mayor: Registered Non-Buyer, Defecting, Light, Medium, Heavy, VIP). Comparamos el de octubre con el de diciembre (calculado al 1 de diciembre). <b>Subió</b> = pasó a un segmento de más valor.</li>
-<li>La base llegó con 150.000 filas, el máximo que deja descargar el sistema; venía ordenada de más a menos premios, por eso
+<li><b>Pendiente</b> = el cliente aparece en la base de premios por cobrar de hoy (1 dic). Si ya no aparece, ya no tiene premios por cobrar.</li>
+<li>La base del 22 oct llegó con 150.000 filas, el máximo que deja descargar el sistema; venía ordenada de más a menos premios, por eso
 faltan clientes con 1 premio.</li></ul></div></section>
 
+<p class="rowt">Cobro: 40 días antes vs 40 días después del inicio de la campaña (22 oct)</p>
 <section class="kpis">
 <div class="card kpi"><div class="v"><small>10 % vs</small> 61 %</div><div class="l">De la base cobró algún premio</div><div class="s">antes vs después de la campaña</div></div>
 <div class="card kpi"><div class="v">91.557</div><div class="l">Clientes de la base que cobraron</div><div class="s">22 oct – 30 nov</div></div>
 <div class="card kpi"><div class="v">435.637</div><div class="l">Premios cobrados por ellos</div><div class="s">$2,7 mil M pagados · <b>4,8 premios por persona</b></div></div>
-<div class="card kpi"><div class="v">58.442</div><div class="l">Clientes de la base que aún no cobran</div><div class="s">39 % de la base · a quienes hay que seguir insistiendo</div></div>
+<div class="card kpi"><div class="v"><small>546.778 →</small> 273.999</div><div class="l">Premios pendientes de cobro</div><div class="s">base del 22 oct → base de hoy · −50 %</div></div>
 </section>
 
-<section class="card"><h3>Base de hoy (1 dic) frente a la primera base (22 oct)</h3>
-<p class="cap">Clientes con premios pendientes de cobro en cada base enviada por Baloto</p>
-<div class="kpis kin">
-<div class="kpi"><div class="v"><small>149.999 →</small> 111.736</div><div class="l">Clientes con premios por cobrar</div><div class="s">22 oct → 1 dic</div></div>
-<div class="kpi"><div class="v"><small>546.778 →</small> 273.999</div><div class="l">Premios pendientes</div><div class="s">−50 %</div></div>
-<div class="kpi"><div class="v">52.127</div><div class="l">Siguen sin cobrar desde el 22 oct</div><div class="s">de los 58.442 que no habían cobrado; 6.315 ya no aparecen</div></div>
-<div class="kpi"><div class="v">42.476</div><div class="l">Clientes nuevos en la base</div><div class="s">con premios ganados después del 22 oct</div></div>
-</div>
-<p class="cap" style="margin-top:14px">¿Quiénes forman la base de hoy? (111.736 clientes)</p>
-<div class="sbar" style="height:30px"><span class="seg dk" style="width:46.65%;background:#1A1A1A" title="Siguen sin cobrar desde el 22 oct: 52.127">52.127</span><span class="seg" style="width:15.33%;background:#FFC000" title="Cobraron, pero tienen otros premios pendientes: 17.133">17.133</span><span class="seg" style="width:38.01%;background:#C9C9C9" title="Nuevos: no estaban en la base del 22 oct: 42.476">42.476</span></div><div class="legend"><span class="lg"><i style="background:#1A1A1A"></i>Siguen sin cobrar desde el 22 oct · 47 %</span><span class="lg"><i style="background:#FFC000"></i>Cobraron, pero tienen otros premios pendientes · 15 %</span><span class="lg"><i style="background:#C9C9C9"></i>Nuevos: no estaban en la base del 22 oct · 38 %</span></div>
-<p class="cap" style="margin-top:10px">La base del 22 oct llegó cortada en 150.000 filas, así que algunos de los 36.721 nuevos con 1 premio pudieron estar ya entonces;
-la de hoy llegó completa (premios del 5 dic 2025 al 30 nov 2026).</p>
+<p class="rowt">Pendientes de cobro: base del 22 oct frente a la base de hoy (1 dic)</p>
+<section class="kpis">
+<div class="card kpi"><div class="v">80.739</div><div class="l">Ya no tienen premios pendientes</div><div class="s">54 % de la base del 22 oct · ya no aparecen en la de hoy</div></div>
+<div class="card kpi"><div class="v">69.260</div><div class="l">Siguen con premios pendientes</div><div class="s">46 % · 17.133 cobraron una parte</div></div>
+<div class="card kpi"><div class="v">52.127</div><div class="l">No han cobrado nada desde el 22 oct</div><div class="s">siguen en la base: a quienes hay que insistir</div></div>
+<div class="card kpi"><div class="v">42.476</div><div class="l">Clientes nuevos en la base de hoy</div><div class="s">base de hoy: 111.736 clientes en total</div></div>
 </section>
 
 <section class="card"><h3>Personas que cobraron premios, por día</h3>
@@ -116,7 +112,7 @@ la de hoy llegó completa (premios del 5 dic 2025 al 30 nov 2026).</p>
 <li><b>La base sí movió el cobro.</b> Antes de la base cobraba el 10 % de esos clientes; después, el 61 %. Los días con más cobros coinciden con los envíos.</li>
 <li><b>Quienes cobraron apostaron más:</b> +15 % en número de apuestas, frente a +3 % del resto de jugadores.</li>
 <li><b>Quienes no cobraron apostaron menos</b> (−23 %): son el grupo para insistir.</li>
-<li><b>Segmentos:</b> de quienes cobraron, el 18 % subió de segmento y el 13 % bajó; de quienes no cobraron, subió el 5 % y bajó el 24 %.</li><li>Esto muestra que van juntos, no prueba que cobrar cause más apuestas: los clientes más activos también ganan y cobran más seguido.</li>
+<li><b>Pendientes hoy:</b> de los 149.999 clientes de la base del 22 oct, 80.739 ya no tienen premios por cobrar y 69.260 siguen con pendientes; 52.127 no han cobrado nada desde que empezó la campaña.</li><li><b>Segmentos:</b> de quienes cobraron, el 18 % subió de segmento y el 13 % bajó; de quienes no cobraron, subió el 5 % y bajó el 24 %.</li><li>Esto muestra que van juntos, no prueba que cobrar cause más apuestas: los clientes más activos también ganan y cobran más seguido.</li>
 </ul></section>
 <p class="foot">Fuente: CRM Baloto en Zoho Analytics (premios pagados, apuestas, segmentos) y base de premios por cobrar del 22-oct-2026 · ADCOM</p>
 </main></body></html>
