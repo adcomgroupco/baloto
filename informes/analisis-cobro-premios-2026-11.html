@@ -40,7 +40,7 @@ body{background:var(--bg);font-family:'Poppins',system-ui,sans-serif;color:var(-
 .tb{width:100%;border-collapse:collapse;font-size:12px} .tb th{text-align:right;font-weight:600;color:var(--t4);padding:6px 8px;border-bottom:1px solid var(--line);font-size:11px}
 .tb td{text-align:right;padding:8px;border-bottom:.5px solid #EEE} .tb td:first-child,.tb th:first-child{text-align:left}
 .tb tr:last-child td{color:var(--t4)} .up{color:var(--up);font-weight:600} .dn{color:var(--dn);font-weight:600}
-.scroll{overflow-x:auto} .grid2>*,.kpis>*{min-width:0}
+.scroll{overflow-x:auto} .kin{margin-top:4px} .kin .kpi{background:#F7F7F7;border-radius:8px} .grid2>*,.kpis>*{min-width:0}
 .concl{font-size:13px;line-height:1.65;color:var(--t2)} .concl li{margin:6px 0 0 18px} .concl b{font-weight:600;color:var(--k)}
 .foot{font-size:10.5px;color:var(--t3);text-align:center}
 @media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hdr .tag{margin-left:0}}
@@ -64,6 +64,20 @@ faltan clientes con 1 premio.</li></ul></div></section>
 <div class="card kpi"><div class="v">91.557</div><div class="l">Clientes de la base que cobraron</div><div class="s">22 oct – 30 nov</div></div>
 <div class="card kpi"><div class="v">435.637</div><div class="l">Premios cobrados por ellos</div><div class="s">$2,7 mil M pagados · <b>4,8 premios por persona</b></div></div>
 <div class="card kpi"><div class="v">58.442</div><div class="l">Clientes de la base que aún no cobran</div><div class="s">39 % de la base · a quienes hay que seguir insistiendo</div></div>
+</section>
+
+<section class="card"><h3>Base de hoy (1 dic) frente a la primera base (22 oct)</h3>
+<p class="cap">Clientes con premios pendientes de cobro en cada base enviada por Baloto</p>
+<div class="kpis kin">
+<div class="kpi"><div class="v"><small>149.999 →</small> 111.736</div><div class="l">Clientes con premios por cobrar</div><div class="s">22 oct → 1 dic</div></div>
+<div class="kpi"><div class="v"><small>546.778 →</small> 273.999</div><div class="l">Premios pendientes</div><div class="s">−50 %</div></div>
+<div class="kpi"><div class="v">52.127</div><div class="l">Siguen sin cobrar desde el 22 oct</div><div class="s">de los 58.442 que no habían cobrado; 6.315 ya no aparecen</div></div>
+<div class="kpi"><div class="v">42.476</div><div class="l">Clientes nuevos en la base</div><div class="s">con premios ganados después del 22 oct</div></div>
+</div>
+<p class="cap" style="margin-top:14px">¿Quiénes forman la base de hoy? (111.736 clientes)</p>
+<div class="sbar" style="height:30px"><span class="seg dk" style="width:46.65%;background:#1A1A1A" title="Siguen sin cobrar desde el 22 oct: 52.127">52.127</span><span class="seg" style="width:15.33%;background:#FFC000" title="Cobraron, pero tienen otros premios pendientes: 17.133">17.133</span><span class="seg" style="width:38.01%;background:#C9C9C9" title="Nuevos: no estaban en la base del 22 oct: 42.476">42.476</span></div><div class="legend"><span class="lg"><i style="background:#1A1A1A"></i>Siguen sin cobrar desde el 22 oct · 47 %</span><span class="lg"><i style="background:#FFC000"></i>Cobraron, pero tienen otros premios pendientes · 15 %</span><span class="lg"><i style="background:#C9C9C9"></i>Nuevos: no estaban en la base del 22 oct · 38 %</span></div>
+<p class="cap" style="margin-top:10px">La base del 22 oct llegó cortada en 150.000 filas, así que algunos de los 36.721 nuevos con 1 premio pudieron estar ya entonces;
+la de hoy llegó completa (premios del 5 dic 2025 al 30 nov 2026).</p>
 </section>
 
 <section class="card"><h3>Personas que cobraron premios, por día</h3>
