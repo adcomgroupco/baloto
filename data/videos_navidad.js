@@ -1,6 +1,6 @@
 window.VIDEOS_NAVIDAD = {
- "actualizado": "2026-11-26",
- "hasta": "2026-11-26",
+ "actualizado": "2026-12-02",
+ "hasta": "2026-11-30",
  "semanas": [
   "S1 · 1–6 dic",
   "S2 · 7–13 dic",
@@ -67,7 +67,7 @@ window.VIDEOS_NAVIDAD = {
   },
   {
    "etapa": "AWARENESS",
-   "objetivo": "Alcance · prueba de los videos (gana el mejor hook rate)",
+   "objetivo": "Vistas de video · prueba de los videos (gana el mejor hook rate)",
    "campana": "Alcance_AWA_Tiktok",
    "medio": "TikTok",
    "semanas": [
@@ -530,20 +530,6 @@ window.VIDEOS_NAVIDAD = {
    "metricas": {}
   },
   {
-   "cod": "I4",
-   "video": "El almanaque de la tienda",
-   "marca": "Baloto",
-   "paquete": "P4",
-   "al_aire": "sáb 2 ene",
-   "prueba": "2–5 ene",
-   "decision": "mié 6 ene",
-   "pasa_a": "Conversión_ACQ_Meta + Conversión_ACQ_Tiktok Ads + Conversión_VIDEOS + Promocional_Tiktok",
-   "apaga": "Enero",
-   "anuncio": "P4_AWR_BAL_I4",
-   "navidad": false,
-   "metricas": {}
-  },
-  {
    "cod": "I5",
    "video": "Los propósitos que sobrevivieron",
    "marca": "Baloto",
@@ -554,20 +540,6 @@ window.VIDEOS_NAVIDAD = {
    "pasa_a": "Conversión_ACQ_Meta + Conversión_ACQ_Tiktok Ads",
    "apaga": "Enero",
    "anuncio": "P4_AWR_BAL_I5",
-   "navidad": false,
-   "metricas": {}
-  },
-  {
-   "cod": "I6",
-   "video": "El imán de la nevera",
-   "marca": "MiLoto",
-   "paquete": "P4",
-   "al_aire": "sáb 2 ene",
-   "prueba": "2–5 ene",
-   "decision": "mié 6 ene",
-   "pasa_a": "Conversión_ACQ_Meta + Conversión_ACQ_Tiktok Ads + Conversión_VIDEOS + Promocional_Tiktok",
-   "apaga": "Enero",
-   "anuncio": "P4_AWR_MIL_I6",
    "navidad": false,
    "metricas": {}
   },
