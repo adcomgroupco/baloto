@@ -4,259 +4,149 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BALOTO — Análisis Campaña Marzo vs Abril 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 <style>
-  :root {
-    --bg: #F5F5F5;
-    --black: #1A1A1A;
-    --yellow: #FFC000;
-    --white: #FFFFFF;
-    --t1: #1A1A1A;
-    --t2: #333333;
-    --t3: #999999;
-    --t4: #666666;
-    --green: #4CAF50;
-    --red: #EF5350;
-    --gray-bar: #888888;
+  /* Baloto · Marzo vs abril 2026 · solo lo particular de esta página (diapositivas).
+     Tokens y componentes: assets/css/adcom-v2.css. */
+  :root{
+    --bg:var(--washi);
+    --black:var(--sumi);
+    --white:var(--papel);
+    --t1:var(--sumi);
+    --t2:var(--tinta-secundaria);
+    --t3:var(--tinta-suave);
+    --t4:var(--tinta-suave);
+    --green:var(--pos);
+    --red:var(--neg);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Poppins', sans-serif; background: #2a2a2a; color: var(--t1); }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--washi);color:var(--sumi)}
 
-  /* SLIDE WRAPPER */
-  .deck { display: flex; flex-direction: column; gap: 0; }
-  .slide {
-    width: 1280px;
-    min-height: 720px;
-    background: var(--bg);
-    margin: 12px auto;
-    border-radius: 12px;
-    overflow: hidden;
-    position: relative;
-    padding: 0;
-    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-    page-break-after: always;
-  }
+  /* diapositivas: paneles rectos con línea de 1 px, sin sombra */
+  .deck{display:flex;flex-direction:column;gap:var(--space-6);max-width:1280px;margin:0 auto;padding:var(--space-10) var(--space-6) var(--space-16)}
+  .slide{position:relative;width:100%;min-height:720px;background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden;page-break-after:always}
 
-  /* HEADER BAR */
-  .header {
-    background: var(--black);
-    border-radius: 10px 10px 0 0;
-    padding: 10px 22px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 60px;
-  }
-  .header-logo {
-    width: 38px; height: 38px;
-    background: var(--yellow);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 14px; color: var(--black);
-    flex-shrink: 0;
-    letter-spacing: -1px;
-  }
-  .header-title { color: #fff; font-size: 17px; font-weight: 400; }
-  .header-title b { font-weight: 700; font-style: italic; }
-  .header-badge {
-    margin-left: auto;
-    background: var(--yellow);
-    color: var(--black);
-    font-size: 10px;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 20px;
-  }
+  /* cabecera de diapositiva */
+  .header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4);min-height:64px;padding:var(--space-4) var(--space-8);border-bottom:1px solid var(--piedra)}
+  .header-title{font-family:var(--font-display);font-size:22px;font-weight:400;line-height:1.25;letter-spacing:-.015em;color:var(--sumi)}
+  .header-title b{font-weight:500}
+  .header-badge{margin-left:auto;padding:2px 12px;border:1px solid var(--sumi);border-radius:var(--radius-pill);font-size:13px;font-weight:500;color:var(--sumi);background:transparent;white-space:nowrap}
 
-  /* SLIDE CONTENT */
-  .slide-content { padding: 18px 24px 16px; }
-  .subtitle {
-    font-size: 11px; color: var(--t4); font-weight: 300;
-    font-style: italic; margin-bottom: 16px;
-  }
+  .slide-content{padding:var(--space-6) var(--space-8) var(--space-12)}
+  .subtitle{margin-bottom:var(--space-6);font-size:14px;color:var(--tinta-suave)}
 
-  /* KPI CARDS */
-  .kpi-row { display: flex; gap: 12px; margin-bottom: 16px; }
-  .kpi-card {
-    flex: 1;
-    background: var(--white);
-    border-radius: 10px;
-    padding: 14px 10px 18px;
-    border: 1px solid #E0E0E0;
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-  }
-  .kpi-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 5px;
-    background: var(--yellow);
-  }
-  .kpi-value { font-size: 26px; font-weight: 700; color: var(--t1); line-height: 1; }
-  .kpi-label { font-size: 9.5px; font-weight: 700; color: var(--t2); margin-top: 6px; }
-  .kpi-sub { font-size: 8px; color: var(--t3); font-weight: 300; margin-top: 3px; }
-  .kpi-delta {
-    display: inline-block;
-    font-size: 9px; font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 10px;
-    margin-top: 5px;
-  }
-  .up { background: #E8F5E9; color: var(--green); }
-  .down { background: #FFEBEE; color: var(--red); }
+  /* cifras */
+  .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:0;margin-bottom:var(--space-6);border-top:1px solid var(--piedra);border-left:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .kpi-card{padding:var(--space-4) var(--space-4) var(--space-6);background:var(--papel);border-right:1px solid var(--piedra);border-bottom:1px solid var(--piedra)}
+  .kpi-value{font-family:var(--font-display);font-size:36px;font-weight:300;line-height:1.05;letter-spacing:-.04em;color:var(--sumi)}
+  .kpi-row .kpi-value[style]{font-size:30px!important}
+  .kpi-label{margin-top:var(--space-2);font-size:14px;font-weight:500;color:var(--sumi)}
+  .kpi-sub{margin-top:2px;font-size:13px;color:var(--tinta-suave)}
+  .kpi-delta{display:inline-block;margin-top:var(--space-2);padding:1px 10px;border:1px solid currentColor;border-radius:var(--radius-pill);font-size:13px;font-weight:500;background:transparent}
+  .up{color:var(--pos)}
+  .down{color:var(--neg)}
 
-  /* COMPARISON TABLE */
-  .table-wrap { background: var(--white); border-radius: 10px; overflow: hidden; border: 1px solid #E0E0E0; }
-  table { width: 100%; border-collapse: collapse; font-size: 9.5px; }
-  thead tr { background: var(--black); color: #fff; }
-  thead th { padding: 9px 12px; text-align: left; font-weight: 700; font-size: 9px; }
-  thead th.col-abril { background: var(--yellow) !important; color: var(--black); }
-  tbody tr:nth-child(odd) { background: #fff; }
-  tbody tr:nth-child(even) { background: #F9F9F9; }
-  tbody tr.highlight { background: var(--yellow); font-weight: 700; }
-  tbody tr.highlight td { color: var(--black); font-weight: 700; }
-  tbody td { padding: 8px 12px; color: var(--t2); border-bottom: 1px solid #EEEEEE; }
-  tbody td.metric { color: var(--t1); font-weight: 600; }
+  /* tablas */
+  .table-wrap{overflow-x:auto;background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead tr{background:transparent;color:var(--tinta-suave)}
+  thead th{padding:12px 14px;text-align:left;font-size:13px;font-weight:500;color:var(--tinta-suave);border-bottom:1px solid var(--sumi);white-space:nowrap}
+  thead th.col-abril{background:var(--lima);color:var(--sumi)}
+  tbody tr{background:var(--papel)}
+  tbody td{padding:10px 14px;color:var(--tinta-secundaria);border-bottom:1px solid var(--piedra)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody td.metric{color:var(--sumi);font-weight:500}
+  tbody tr.highlight{background:var(--crema)}
+  tbody tr.highlight td{color:var(--sumi);font-weight:500}
 
-  /* INSIGHT BAR */
-  .insight {
-    background: var(--white);
-    border-radius: 8px;
-    border: 1px solid #E0E0E0;
-    padding: 11px 14px 11px 22px;
-    position: relative;
-    margin-top: 14px;
-    font-size: 9px;
-    color: var(--t4);
-    font-weight: 300;
-    font-style: italic;
-    line-height: 1.6;
-  }
-  .insight::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 6px;
-    background: var(--yellow);
-    border-radius: 8px 0 0 8px;
-  }
-  .insight b { color: var(--t2); font-weight: 700; font-style: normal; }
+  /* lectura del dato */
+  .insight{margin-top:var(--space-6);padding:var(--space-4) var(--space-6);background:var(--crema);border:1px solid var(--piedra);border-left:2px solid var(--sumi);border-radius:var(--radius-card);font-size:15px;line-height:1.6;color:var(--tinta-secundaria)}
+  .insight b{color:var(--sumi);font-weight:500}
 
-  /* COVER SLIDE */
-  .slide-cover { background: var(--black) !important; }
-  .slide-cover .cover-inner {
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    height: 660px;
-    text-align: center;
-  }
-  .cover-logo {
-    width: 72px; height: 72px;
-    background: var(--yellow);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 26px; color: var(--black);
-    margin-bottom: 28px;
-  }
-  .cover-eyebrow { font-size: 11px; color: var(--t3); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
-  .cover-title { font-size: 52px; font-weight: 900; color: #fff; line-height: 1; margin-bottom: 10px; }
-  .cover-accent { color: var(--yellow); }
-  .cover-sub { font-size: 16px; color: var(--t3); font-weight: 300; margin-bottom: 36px; }
-  .cover-divider { width: 60px; height: 4px; background: var(--yellow); border-radius: 2px; margin: 0 auto 36px; }
-  .cover-meta { font-size: 11px; color: #666; font-weight: 300; }
+  /* portada y separadores: fondo oscuro, la palabra clave en lima con texto sumi */
+  .slide-cover,.section-slide{background:var(--negro-escena);border-color:var(--negro-escena);color:var(--sobre-oscuro-100)}
+  .slide-cover .cover-inner,.section-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:660px;padding:var(--space-12) var(--space-6);text-align:center}
+  .cover-eyebrow{margin-bottom:var(--space-4);font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--sobre-oscuro-300)}
+  .cover-title{margin-bottom:var(--space-4);font-size:clamp(48px,8vw,96px);font-weight:500;line-height:1.02;letter-spacing:-.035em;color:var(--sobre-oscuro-100)}
+  .cover-accent{padding:0 .12em;background:var(--lima);color:var(--sumi)}
+  .cover-sub{margin-bottom:var(--space-8);font-size:19px;color:var(--sobre-oscuro-200)}
+  .cover-divider{width:64px;height:1px;margin:0 auto var(--space-8);background:var(--sobre-oscuro-300)}
+  .slide-cover h2{font-size:clamp(28px,4vw,44px)!important;font-weight:500!important;letter-spacing:-.025em;color:var(--sobre-oscuro-100)!important}
+  .cover-meta{margin-top:var(--space-2);font-size:14px;color:var(--sobre-oscuro-300)}
+  .section-label{margin-bottom:var(--space-4);font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--sobre-oscuro-300)}
+  .section-title{font-size:clamp(40px,6vw,72px);font-weight:500;line-height:1.04;letter-spacing:-.035em;color:var(--sobre-oscuro-100)}
+  .section-title span{padding:0 .1em;background:var(--lima);color:var(--sumi)!important}
+  .section-sub{margin-top:var(--space-4);font-size:17px;color:var(--sobre-oscuro-200)}
 
-  /* TWO COL LAYOUT */
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:var(--space-6);margin-bottom:var(--space-6)}
 
-  /* AD TABLE */
-  .ad-table-title {
-    font-size: 10px; font-weight: 700; color: var(--t2);
-    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
-  }
-  .badge-mes {
-    font-size: 9px; font-weight: 700; padding: 2px 10px; border-radius: 12px;
-  }
-  .badge-marzo { background: #1A1A1A; color: #fff; }
-  .badge-abril { background: var(--yellow); color: var(--black); }
+  /* títulos de tabla con etiqueta de mes */
+  .ad-table-title{display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-2);font-size:15px;font-weight:500;color:var(--sumi)}
+  .badge-mes{padding:1px 10px;border-radius:var(--radius-pill);font-size:13px;font-weight:500}
+  .badge-marzo{background:var(--sumi);color:var(--papel)}
+  .badge-abril{background:var(--lima);color:var(--sumi)}
 
-  /* SECTION TITLE SLIDE */
-  .section-slide { background: var(--black) !important; }
-  .section-inner {
-    display: flex; align-items: center; justify-content: center;
-    height: 660px; text-align: center; flex-direction: column;
-  }
-  .section-label { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--yellow); margin-bottom: 16px; }
-  .section-title { font-size: 44px; font-weight: 900; color: #fff; }
-  .section-sub { font-size: 14px; font-weight: 300; color: #888; margin-top: 12px; }
+  .delta-pos{color:var(--pos);font-weight:500}
+  .delta-neg{color:var(--neg);font-weight:500}
 
-  /* DELTA TABLE COLUMN */
-  .delta-pos { color: var(--green); font-weight: 700; }
-  .delta-neg { color: var(--red); font-weight: 700; }
+  .slide-num{position:absolute;right:var(--space-6);bottom:var(--space-4);font-size:13px;color:var(--tinta-suave)}
+  .slide-cover .slide-num,.section-slide .slide-num{color:var(--sobre-oscuro-300)!important}
 
-  /* PAGINATION */
-  .slide-num {
-    position: absolute;
-    bottom: 12px; right: 18px;
-    font-size: 9px; color: var(--t3); font-weight: 300;
-  }
+  /* bloque de recomendaciones (estilos en línea del marcado, reescritos aquí) */
+  .rec-box{padding:var(--space-4) var(--space-6) var(--space-6);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+  .rec-box>div:first-child{font-size:15px!important;font-weight:500!important;color:var(--sumi)!important;margin-bottom:var(--space-4)!important}
+  .rec-box>div:last-child{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))!important;gap:var(--space-6)!important}
+  .rec-box>div:last-child>div{font-size:14px!important;line-height:1.55;color:var(--tinta-secundaria)!important}
+  .rec-box b{color:var(--sumi)!important;font-weight:500}
 
-  /* AD DETAIL CARD */
-  .ad-card {
-    background: var(--white);
-    border-radius: 10px;
-    padding: 12px 14px 16px;
-    border: 1px solid #E0E0E0;
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 10px;
-  }
-  .ad-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 4px;
-    background: var(--yellow);
-  }
-  .ad-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .ad-name { font-size: 9px; font-weight: 700; color: var(--t2); }
-  .ad-status { font-size: 8px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
-  .status-inactive { background: #EEE; color: #888; }
-  .status-active { background: #E8F5E9; color: #2E7D32; }
-  .ad-metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .ad-metric { text-align: center; }
-  .ad-metric-val { font-size: 13px; font-weight: 700; color: var(--t1); }
-  .ad-metric-lbl { font-size: 7.5px; color: var(--t3); }
+  .pie-doc{font-size:13px;color:var(--tinta-suave)}
 
-  @media print {
-    body { background: white; }
-    .slide { margin: 0; border-radius: 0; box-shadow: none; }
+  @media (max-width:760px){
+    .deck{padding:var(--space-6) var(--space-4) var(--space-12)}
+    .slide{min-height:0}
+    .header{padding:var(--space-4)}
+    .header-badge{margin-left:0}
+    .slide-content{padding:var(--space-4) var(--space-4) var(--space-12)}
+    .slide-cover .cover-inner,.section-inner{min-height:480px}
+    .kpi-value{font-size:30px}
+  }
+  @media print{
+    .ad-nav,.ad-foot{display:none}
+    body{background:var(--papel)}
+    .deck{padding:0;gap:0}
+    .slide{margin:0;border-radius:0;border:0}
   }
 </style>
 </head>
 <body>
+
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Baloto &middot; Marzo vs abril</i></a>
+  </nav>
+</header>
 
 <div class="deck">
 
   <!-- ==================== SLIDE 1: COVER ==================== -->
   <div class="slide slide-cover">
     <div class="cover-inner">
-      <div class="cover-logo">AD</div>
       <p class="cover-eyebrow">Campaña Digital · Facebook Ads</p>
       <h1 class="cover-title"><span class="cover-accent">BALOTO</span></h1>
       <p class="cover-sub">Retención &amp; Fidelización — Análisis de Rendimiento</p>
       <div class="cover-divider"></div>
-      <h2 style="font-size:28px;font-weight:700;color:#fff;margin-bottom:8px;">Marzo <span style="color:var(--yellow)">vs</span> Abril 2026</h2>
+      <h2 style="font-size:28px;font-weight:700;color:#fff;margin-bottom:8px;">Marzo <span>vs</span> Abril 2026</h2>
       <p class="cover-meta">Activación de nuevas piezas · Comparativo por período y por anuncio</p>
     </div>
-    <span class="slide-num" style="color:#555">1 / 6</span>
+    <span class="slide-num">1 / 6</span>
   </div>
 
   <!-- ==================== SLIDE 2: RESUMEN EJECUTIVO ==================== -->
   <div class="slide">
     <div class="header">
-      <div class="header-logo">AD</div>
       <span class="header-title">Rendimiento General · <b>Campaña BALOTO Marzo vs Abril 2026</b></span>
       <span class="header-badge">Retención BBDD</span>
     </div>
@@ -372,18 +262,17 @@
   <div class="slide section-slide">
     <div class="section-inner">
       <p class="section-label">Análisis Detallado</p>
-      <h2 class="section-title" style="color:#fff">Rendimiento<br><span style="color:var(--yellow)">por Anuncio</span></h2>
+      <h2 class="section-title">Rendimiento<br><span>por Anuncio</span></h2>
       <p class="section-sub">Comparativo individual · Marzo vs Abril · 6 piezas por período</p>
     </div>
-    <span class="slide-num" style="color:#555">3 / 6</span>
+    <span class="slide-num">3 / 6</span>
   </div>
 
   <!-- ==================== SLIDE 4: DETALLE PIEZAS MARZO ==================== -->
   <div class="slide">
     <div class="header">
-      <div class="header-logo">AD</div>
       <span class="header-title">Piezas <b>Marzo 2026</b> — Creación 03-03</span>
-      <span class="header-badge" style="background:#1A1A1A;color:#fff">Inactivas</span>
+      <span class="header-badge">Inactivas</span>
     </div>
     <div class="slide-content">
       <p class="subtitle">6 anuncios activos durante Marzo · Finalizados el 23/04/2026 · Ad Set: adcom_miloto_ret_fidelizacion_bbdd_abril</p>
@@ -502,7 +391,6 @@
   <!-- ==================== SLIDE 5: DETALLE PIEZAS ABRIL ==================== -->
   <div class="slide">
     <div class="header">
-      <div class="header-logo">AD</div>
       <span class="header-title">Piezas <b>Abril 2026</b> — Activación 14-04</span>
       <span class="header-badge">Activas</span>
     </div>
@@ -621,7 +509,6 @@
   <!-- ==================== SLIDE 6: CONCLUSIONES Y RECOMENDACIONES ==================== -->
   <div class="slide">
     <div class="header">
-      <div class="header-logo">AD</div>
       <span class="header-title">Conclusiones y <b>Recomendaciones Estratégicas</b></span>
       <span class="header-badge">BALOTO · Abr 2026</span>
     </div>
@@ -665,9 +552,8 @@
       </div>
 
       <!-- Recommendations -->
-      <div style="background:var(--white);border-radius:10px;padding:14px 16px 18px;border:1px solid #E0E0E0;position:relative;overflow:hidden;">
-        <div style="position:absolute;bottom:0;left:0;right:0;height:5px;background:var(--yellow);"></div>
-        <div style="font-size:10px;font-weight:700;color:var(--t2);margin-bottom:10px;">📋 Recomendaciones</div>
+      <div class="rec-box">
+        <div style="font-size:10px;font-weight:700;color:var(--t2);margin-bottom:10px;">Recomendaciones</div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
           <div style="font-size:8.5px;color:var(--t4);">
             <b style="color:var(--t2);display:block;margin-bottom:4px;">1. Escalar juegayparticipa</b>
@@ -692,6 +578,12 @@
   </div>
 
 </div>
+
+<footer class="ad-foot">
+  <div class="ad-foot__in pie-doc">
+    <span>Adcom &middot; &Aacute;rea digital</span>
+  </div>
+</footer>
 
 </body>
 </html>

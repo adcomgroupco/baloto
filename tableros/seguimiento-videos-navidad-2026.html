@@ -5,60 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Baloto · Videos de Navidad</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/css/reportes.css">
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/reportes.css?v=20261203">
 <style>
   td { vertical-align: top; }
   #plan th, #plan td, #videos th, #videos td { text-align: left; }
   #videos td.num, #videos th.num { text-align: right; }
   #plan td.obj, #plan td.vacio { text-align: center; }
-  td small { font-size: 12px; white-space: normal; }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 6px; }
-  .step b.n { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 13px; }
-  .step h3 { font-size: 17px; }
-  .step p { font-size: 14px; color: var(--muted); }
-  .cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
-  .fecha { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; }
-  .fecha .d { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .fecha h3 { font-size: 15px; }
-  .fecha p { font-size: 13px; color: var(--muted); }
-  .fecha.pasada { opacity: .55; }
-  .fecha.proxima { border: 2px solid var(--accent); background: var(--accent-soft); }
+  td small { font-size: 13px; white-space: normal; }
+  /* la regla en tres pasos: el último, en lima */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-4); }
+  .step { background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-card); padding: var(--space-6); display: grid; gap: var(--space-2); align-content: start; }
+  .step b.n { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--sumi); background: var(--papel); color: var(--sumi); display: grid; place-items: center; font-family: var(--font-display); font-size: 13px; font-weight: 500; }
+  .step:last-child b.n { background: var(--lima); border-color: var(--lima); }
+  .step h3 { font-size: 19px; }
+  .step p { font-size: 15px; color: var(--tinta-secundaria); }
+  /* calendario: la próxima fecha en lima, las pasadas con borde punteado */
+  .cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: 12px; }
+  .fecha { background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-card); padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+  .fecha .d { font-size: 13px; font-weight: 500; color: var(--tinta-suave); }
+  .fecha h3 { font-size: 16px; }
+  .fecha p { font-size: 14px; color: var(--tinta-secundaria); }
+  .fecha.pasada { background: transparent; border-style: dashed; border-color: var(--piedra-borde); }
+  .fecha.pasada h3, .fecha.pasada p { color: var(--tinta-suave); }
+  .fecha.proxima { background: var(--lima); border-color: var(--lima); }
+  .fecha.proxima .d, .fecha.proxima p { color: var(--sumi); }
   .plan td { min-width: 170px; font-size: 13px; white-space: normal; }
   .plan td:first-child { min-width: 110px; }
-  .obj { background: var(--accent); font-weight: 700; color: #141414; text-align: center; }
-  .etapa { font-weight: 700; font-size: 12px; letter-spacing: .04em; }
-  .e-AWARENESS { background: #CFE2F3; } .e-ACQUISITION { background: #D9EAD3; } .e-ACTIVATION { background: #FFE599; } .e-RETENTION { background: #EAD1DC; }
-  .vacio { color: #B5B5B0; text-align: center; }
+  .obj { background: var(--crema); font-weight: 500; color: var(--sumi); text-align: center; }
+  .etapa { font-weight: 500; font-size: 13px; color: var(--sumi); }
+  .vacio { color: var(--tinta-suave); text-align: center; }
+  /* filtros: píldoras de 44 px; la seleccionada en lima */
   .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
-  .filtros button { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; }
-  .filtros button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .estado { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
-  .st-salir { background: #EEE; color: #666; } .st-prueba { background: #CFE2F3; color: #0B5394; }
-  .st-gana { background: #D9EAD3; color: #274E13; } .st-off { background: #F4CCCC; color: #990000; } .st-aire { background: #FFF2CC; color: #7F6000; }
-  tr.nav td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+  .filtros button { font: inherit; font-size: 14px; min-height: var(--target-min); padding: 0 20px; border-radius: var(--radius-pill); border: 1px solid var(--piedra-borde); background: transparent; color: var(--sumi); cursor: pointer; }
+  .filtros button:hover { border-color: var(--sumi); }
+  .filtros button[aria-pressed="true"] { background: var(--lima); border-color: var(--sumi); }
+  /* estado del video: siempre palabra + forma */
+  .estado { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; line-height: 1.5; padding: 1px 10px; border: 1px solid var(--piedra-borde); border-radius: var(--radius-pill); background: var(--papel); color: var(--sumi); white-space: nowrap; }
+  .estado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
+  .st-salir { color: var(--tinta-secundaria); border-style: dashed; }
+  .st-prueba::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+  .st-aire { border-color: var(--sumi); }
+  .st-gana { border-color: var(--sumi); } .st-gana::before { background: currentColor; }
+  .st-off { color: var(--neg); border-color: var(--neg); } .st-off::before { background: currentColor; }
+  tr.nav td:first-child { border-left: 3px solid var(--sumi); }
   .num { text-align: right; white-space: nowrap; }
   .vid { display: flex; gap: 12px; align-items: flex-start; }
-  .thumb { flex: none; width: 54px; height: 96px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #EEE; padding: 0; cursor: pointer; position: relative; }
+  .thumb { flex: none; width: 54px; height: 96px; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--piedra); background: var(--crema); padding: 0; cursor: pointer; position: relative; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .thumb::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 18px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
-  .thumb.sin { cursor: default; display: grid; place-items: center; font-size: 10px; color: #999; }
-  .thumb.sin::after { content: none; }
-  dialog.player { border: 0; border-radius: 16px; padding: 0; background: #000; max-width: min(92vw, 400px); }
-  dialog.player::backdrop { background: rgba(0,0,0,.7); }
+  .thumb::after { content: ""; position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--sumi); opacity: .8; }
+  .thumb::before { content: ""; position: absolute; z-index: 1; top: 50%; left: 50%; margin: -6px 0 0 -3px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--washi); }
+  .thumb:hover { border-color: var(--sumi); }
+  .thumb.sin { cursor: default; display: grid; place-items: center; padding: 2px; font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; color: var(--tinta-suave); }
+  .thumb.sin::before, .thumb.sin::after { content: none; }
+  dialog.player { border: 0; border-radius: var(--radius-panel); padding: 0; background: #000; max-width: min(92vw, 400px); }
+  dialog.player::backdrop { background: rgba(14,14,15,.7); }
   dialog.player video { display: block; width: 100%; max-height: 82vh; }
-  dialog.player .cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; color: #fff; font-size: 13px; }
-  dialog.player button { font: inherit; background: none; border: 0; color: #fff; font-size: 20px; cursor: pointer; }
+  dialog.player .cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; color: var(--sobre-oscuro-100); font-size: 14px; }
+  dialog.player button { font: inherit; background: none; border: 0; color: var(--sobre-oscuro-100); font-size: 22px; min-width: var(--target-min); min-height: var(--target-min); cursor: pointer; }
+  dialog.player button:focus-visible { outline: 2px solid var(--sobre-oscuro-100); outline-offset: -4px; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Baloto · Videos de Navidad</i></a>
+    <a class="back" href="../index.html">← Master Baloto</a>
+  </nav>
+</header>
+<main class="wrap" id="contenido" tabindex="-1">
 
 <header class="top">
-  <a class="back" href="../index.html">← Master Baloto</a>
-  <div class="brand"><i></i>ADCOM <span class="sep">×</span> BALOTO</div>
   <h1>Videos de Navidad <span>diciembre 2026 – enero 2027</span></h1>
   <p>Seguimiento de los 28 videos nuevos de ONJ en Meta y TikTok: cuándo entra cada uno, contra quién compite, a qué campaña del flow pasa si gana y cómo va su hook rate.</p>
 </header>
@@ -130,8 +151,9 @@
   </div>
 </section>
 
-<footer>ADCOM · Baloto · Videos de Navidad · Fuente: plan de pauta y guiones de ONJ (25 nov 2026), flow de diciembre, Meta y TikTok</footer>
-</div>
+</main>
+
+<footer class="ad-foot"><div class="ad-foot__in"><span>ADCOM · Baloto · Videos de Navidad · Fuente: plan de pauta y guiones de ONJ (25 nov 2026), flow de diciembre, Meta y TikTok</span><span>Adcom &middot; &Aacute;rea digital</span></div></footer>
 <dialog class="player" id="player"><div class="cab"><span id="player-t"></span><button type="button" id="player-x" aria-label="Cerrar">×</button></div><video id="player-v" controls playsinline preload="none"></video></dialog>
 <script src="../data/videos_navidad.js"></script>
 <script>

@@ -4,239 +4,177 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Informe Telomereces · Baloto · ADCOM</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --yellow: #FFC000;
-    --black: #1A1A1A;
-    --white: #FFFFFF;
-    --bg: #F5F5F5;
-    --t1: #1A1A1A;
-    --t2: #333333;
-    --t3: #999999;
-    --t4: #666666;
-    --card-border: #E0E0E0;
-    --green: #4CAF50;
-    --red: #EF5350;
+  /* Informe Telomereces (Baloto) · solo lo particular de esta página.
+     Tokens y componentes: assets/css/adcom-v2.css. Las gráficas (Chart.js) usan
+     sumi, tinta-tenue y sobre-oscuro-200 como series. */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --yellow:var(--lima);
+    --black:var(--sumi);
+    --white:var(--papel);
+    --bg:var(--washi);
+    --t1:var(--sumi);
+    --t2:var(--tinta-secundaria);
+    --t3:var(--tinta-suave);
+    --t4:var(--tinta-secundaria);
+    --card-border:var(--piedra);
+    --green:var(--pos);
+    --red:var(--neg);
+    --pad:var(--space-6);
   }
-  body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--t1); }
+  body{background:var(--washi);color:var(--sumi)}
 
-  /* COVER */
-  .cover {
-    background: var(--black);
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: flex-start;
-    padding: 80px;
-    position: relative; overflow: hidden;
-  }
-  .cover::before {
-    content: '';
-    position: absolute; top: -120px; right: -120px;
-    width: 500px; height: 500px;
-    border-radius: 50%;
-    border: 80px solid rgba(255,192,0,0.08);
-  }
-  .cover::after {
-    content: '';
-    position: absolute; bottom: -80px; right: 200px;
-    width: 260px; height: 260px;
-    border-radius: 50%;
-    border: 40px solid rgba(255,192,0,0.05);
-  }
-  .cover-badge {
-    background: var(--yellow); color: var(--black);
-    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    padding: 6px 16px; border-radius: 20px; margin-bottom: 32px; display: inline-block;
-  }
-  .cover h1 {
-    font-size: 56px; font-weight: 700; color: var(--white);
-    line-height: 1.1; margin-bottom: 16px; max-width: 700px;
-  }
-  .cover h1 span { color: var(--yellow); }
-  .cover .cover-sub {
-    font-size: 18px; font-weight: 300; color: rgba(255,255,255,0.5);
-    margin-bottom: 60px;
-  }
-  .cover-meta {
-    display: flex; gap: 40px; margin-top: 40px;
-  }
-  .cover-meta-item { }
-  .cover-meta-item .label { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
-  .cover-meta-item .value { font-size: 15px; font-weight: 600; color: var(--white); }
-  .cover-line { width: 60px; height: 4px; background: var(--yellow); border-radius: 2px; margin-bottom: 40px; }
+  /* portada: fondo oscuro, palabra clave en lima con texto sumi */
+  .cover{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:calc(100vh - var(--nav-height));padding:clamp(56px,8vw,96px) max(var(--pad),calc((100% - 1200px) / 2 + var(--pad)));background:var(--negro-escena);color:var(--sobre-oscuro-100);overflow:hidden}
+  .cover-badge{display:inline-block;margin-bottom:var(--space-6);font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--sobre-oscuro-300)}
+  .cover-line{width:64px;height:1px;margin-bottom:var(--space-8);background:var(--sobre-oscuro-300)}
+  .cover h1{max-width:14ch;margin-bottom:var(--space-4);font-size:clamp(48px,8vw,96px);font-weight:500;line-height:1.02;letter-spacing:-.035em;color:var(--sobre-oscuro-100)}
+  .cover h1 span{padding:0 .1em;background:var(--lima);color:var(--sumi);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .cover .cover-sub{margin-bottom:var(--space-12);font-size:clamp(18px,1.6vw,21px);color:var(--sobre-oscuro-200)}
+  .cover-meta{display:flex;flex-wrap:wrap;gap:var(--space-6) var(--space-10);margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid rgba(247,246,242,.18)}
+  .cover-meta-item .label{margin-bottom:4px;font-size:13px;color:var(--sobre-oscuro-300)}
+  .cover-meta-item .value{font-size:16px;font-weight:500;color:var(--sobre-oscuro-100)}
 
-  /* PAGE */
-  .page { padding: 60px 80px; max-width: 1200px; margin: 0 auto; }
-  .page-break { border: none; border-top: 2px solid var(--black); margin: 60px 0; }
+  /* página */
+  .page{max-width:1200px;margin:0 auto;padding:var(--space-16) var(--pad)}
+  .page-break{margin:var(--space-16) 0;border:0;border-top:1px solid var(--piedra)}
 
-  /* SECTION HEADER */
-  .section-header { margin-bottom: 40px; }
-  .section-tag {
-    font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--black); background: var(--yellow);
-    padding: 4px 14px; border-radius: 20px; display: inline-block; margin-bottom: 12px;
+  /* cabecera de sección */
+  .section-header{max-width:68ch;margin-bottom:var(--space-10)}
+  .section-tag{display:inline-block;margin-bottom:var(--space-2);font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--tinta-suave)}
+  .section-header h2{font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1.1;letter-spacing:-.025em;color:var(--sumi)}
+  .section-header p{margin-top:var(--space-2);font-size:16px;line-height:1.6;color:var(--tinta-secundaria)}
+
+  /* cifras: una cifra clave por bloque, en lima */
+  .kpi-grid{display:grid;gap:0;margin-bottom:var(--space-10);border-top:1px solid var(--piedra);border-left:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .kpi-grid-4{grid-template-columns:repeat(4,1fr)}
+  .kpi-grid-5{grid-template-columns:repeat(5,1fr)}
+  .kpi-grid-3{grid-template-columns:repeat(3,1fr)}
+  .kpi-grid-2{grid-template-columns:repeat(2,1fr)}
+  .kpi-card{position:relative;padding:var(--space-6);background:var(--papel);border-right:1px solid var(--piedra);border-bottom:1px solid var(--piedra)}
+  .kpi-card .kpi-val{margin:var(--space-2) 0;font-family:var(--font-display);font-size:clamp(30px,3.4vw,44px);font-weight:300;line-height:1.05;letter-spacing:-.04em;color:var(--sumi);overflow-wrap:anywhere}
+  .kpi-card .kpi-val[style]{font-size:22px!important;font-weight:400;letter-spacing:-.01em}
+  .kpi-card .kpi-label{font-size:14px;font-weight:500;color:var(--tinta-secundaria)}
+  .kpi-card .kpi-sub{font-size:13px;color:var(--tinta-suave)}
+  .kpi-card.dark .kpi-val{display:inline-block;padding:0 10px;margin-inline:-10px;background:var(--lima);color:var(--sumi)}
+  .kpi-card.dark~.kpi-card.dark .kpi-val{padding:0;margin-inline:0;background:none}
+
+  /* gráficas */
+  .chart-card{margin-bottom:var(--space-6);padding:var(--space-6);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);min-width:0}
+  .chart-card h3{margin-bottom:4px;font-size:18px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--sumi)}
+  .chart-card .chart-desc{margin-bottom:var(--space-4);font-size:14px;color:var(--tinta-secundaria)}
+  .chart-wrap{position:relative;width:100%}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin-bottom:var(--space-4)}
+  .chart-legend-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tinta-secundaria)}
+  .chart-legend-dot{flex-shrink:0;width:12px;height:12px;border:1px solid var(--sumi);border-radius:0}
+  .chart-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-bottom:var(--space-6)}
+  .chart-row>.chart-card{margin-bottom:0}
+
+  /* tablas */
+  .table-card{margin-bottom:var(--space-6);overflow-x:auto;background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+  .table-card-header{padding:var(--space-6) var(--space-6) var(--space-2)}
+  .table-card-header h3{font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--sumi)}
+  .table-card-header p{margin-top:4px;font-size:14px;color:var(--tinta-secundaria)}
+  table{width:100%;border-collapse:collapse}
+  thead tr{background:transparent}
+  thead th{padding:12px 16px;font-size:13px;font-weight:500;text-align:left;color:var(--tinta-suave);border-bottom:1px solid var(--sumi);white-space:nowrap}
+  thead th.nr{text-align:right}
+  tbody tr{border-bottom:1px solid var(--piedra)}
+  tbody tr:last-child{border-bottom:0}
+  tbody tr.highlight{background:var(--crema)}
+  tbody tr.highlight td{color:var(--sumi);font-weight:500}
+  tbody td{padding:11px 16px;font-size:14px;color:var(--tinta-secundaria)}
+  tbody td strong{color:var(--sumi)}
+  tbody td.nr{text-align:right;white-space:nowrap}
+
+  /* etiquetas y estados: texto y forma, nunca solo color */
+  .badge{display:inline-block;padding:1px 9px;border:1px solid currentColor;border-radius:var(--radius-pill);font-size:12px;font-weight:500;line-height:1.5;background:transparent;white-space:nowrap}
+  .badge-green{color:var(--pos)}
+  .badge-yellow{color:var(--warn)}
+  .badge-red{color:var(--neg)}
+  .badge-black{color:var(--tinta-secundaria);border-color:var(--piedra-borde)}
+  .badge-above{background:var(--sumi);border-color:var(--sumi);color:var(--papel)}
+
+  /* lectura del dato */
+  .insight-bar{position:relative;margin-bottom:var(--space-6);padding:var(--space-4) var(--space-6);background:var(--crema);border:1px solid var(--piedra);border-left:2px solid var(--sumi);border-radius:var(--radius-card)}
+  .insight-bar p{font-size:15px;line-height:1.6;color:var(--tinta-secundaria)}
+  .insight-bar strong{color:var(--sumi);font-weight:500}
+
+  /* comparación lado a lado */
+  .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-bottom:var(--space-8)}
+  .vs-card{position:relative;padding:var(--space-6);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+  .vs-card .vs-tag{display:block;margin-bottom:var(--space-2);font-size:13px;font-weight:500;color:var(--tinta-suave)}
+  .vs-card h3{margin-bottom:var(--space-4);font-size:24px;font-weight:500;letter-spacing:-.015em;color:var(--sumi)}
+  .vs-stat{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);padding:10px 0;border-bottom:1px solid var(--piedra)}
+  .vs-stat:last-child{border-bottom:0}
+  .vs-stat .stat-label{font-size:14px;color:var(--tinta-secundaria)}
+  .vs-stat .stat-val{font-size:16px;font-weight:500;color:var(--sumi);text-align:right}
+  .vs-card.dark-card{background:var(--negro-escena);border-color:var(--negro-escena)}
+  .vs-card.dark-card .vs-tag{color:var(--sobre-oscuro-300)}
+  .vs-card.dark-card h3{color:var(--sobre-oscuro-100)}
+  .vs-card.dark-card .vs-stat{border-color:rgba(247,246,242,.18)}
+  .vs-card.dark-card .stat-label{color:var(--sobre-oscuro-200)}
+  .vs-card.dark-card .stat-val{color:var(--sobre-oscuro-100)}
+
+  .uplift{font-size:13px;font-weight:500;color:var(--pos)}
+  .downlift{font-size:13px;font-weight:500;color:var(--neg)}
+
+  /* embudo de retención */
+  .funnel-row{display:grid;grid-template-columns:140px 1fr 60px;gap:12px;align-items:center;margin-bottom:12px}
+  .funnel-label{font-size:13px;font-weight:500;text-align:right;color:var(--tinta-secundaria)}
+  .funnel-track{height:12px;overflow:hidden;background:var(--crema);border:1px solid var(--piedra);border-radius:0}
+  .funnel-fill{height:100%;border-radius:0;background:var(--sumi)}
+  .funnel-pct{font-size:13px;font-weight:500;text-align:right;color:var(--sumi)}
+
+  /* separador de capítulo: banda oscura a todo el ancho */
+  .section-divider{margin:0;padding:var(--space-12) max(var(--pad),calc((100% - 1200px) / 2 + var(--pad)));background:var(--negro-escena);color:var(--sobre-oscuro-100)}
+  .section-divider .div-tag{margin-bottom:var(--space-2);font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--sobre-oscuro-300)}
+  .section-divider h2{font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1.1;letter-spacing:-.025em;color:var(--sobre-oscuro-100)}
+  .section-divider p{margin-top:var(--space-2);font-size:16px;color:var(--sobre-oscuro-200)}
+
+  /* pie */
+  .footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-6);max-width:var(--container-max);margin:0 auto;padding:var(--space-12) var(--space-6);border-top:1px solid var(--piedra)}
+  .footer .footer-brand img{display:block;height:22px;width:auto}
+  .footer .footer-meta{font-size:13px;line-height:1.6;text-align:right;color:var(--tinta-suave)}
+
+  /* recomendaciones */
+  .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+  .rec-card{display:flex;gap:var(--space-4);padding:var(--space-6);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+  .rec-num{display:flex;flex-shrink:0;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--sumi);border-radius:var(--radius-circle);font-family:var(--font-display);font-size:16px;font-weight:500;color:var(--sumi)}
+  .rec-body h4{margin-bottom:6px;font-family:var(--font-display);font-size:18px;font-weight:500;line-height:1.3;color:var(--sumi)}
+  .rec-body p{font-size:15px;line-height:1.6;color:var(--tinta-secundaria)}
+  .rec-body .rec-video{display:inline-block;margin-top:var(--space-2);padding:0 8px;border:1px solid var(--sumi);border-radius:var(--radius-pill);font-size:13px;color:var(--sumi)}
+
+  @media (max-width:900px){
+    .kpi-grid-4,.kpi-grid-5,.kpi-grid-3{grid-template-columns:repeat(2,1fr)}
+    .chart-row,.vs-grid,.rec-grid{grid-template-columns:1fr}
+    .page div[style*="grid-template-columns:1fr 1fr 1fr"]{grid-template-columns:1fr!important}
   }
-  .section-header h2 { font-size: 32px; font-weight: 700; color: var(--t1); line-height: 1.2; }
-  .section-header p { font-size: 14px; color: var(--t4); font-weight: 300; margin-top: 8px; line-height: 1.6; }
-
-  /* KPI GRID */
-  .kpi-grid { display: grid; gap: 16px; margin-bottom: 40px; }
-  .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); }
-  .kpi-grid-5 { grid-template-columns: repeat(5, 1fr); }
-  .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .kpi-grid-2 { grid-template-columns: repeat(2, 1fr); }
-  .kpi-card {
-    background: var(--white); border-radius: 12px;
-    border: 1px solid var(--card-border);
-    padding: 20px 18px 14px;
-    position: relative; overflow: hidden;
+  @media (max-width:480px){
+    .kpi-grid-4,.kpi-grid-5,.kpi-grid-3,.kpi-grid-2{grid-template-columns:1fr}
+    .funnel-row{grid-template-columns:96px 1fr 48px}
+    .footer .footer-meta{text-align:left}
   }
-  .kpi-card::after {
-    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-    height: 5px; background: var(--yellow);
-  }
-  .kpi-card .kpi-val { font-size: 28px; font-weight: 700; color: var(--t1); line-height: 1; margin-bottom: 8px; }
-  .kpi-card .kpi-label { font-size: 11px; font-weight: 600; color: var(--t2); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
-  .kpi-card .kpi-sub { font-size: 11px; color: var(--t3); font-weight: 300; }
-  .kpi-card.dark { background: var(--black); border-color: var(--black); }
-  .kpi-card.dark .kpi-val { color: var(--yellow); }
-  .kpi-card.dark .kpi-label { color: rgba(255,255,255,0.6); }
-  .kpi-card.dark .kpi-sub { color: rgba(255,255,255,0.35); }
-  .kpi-card.dark::after { background: var(--yellow); }
-
-  /* CHART AREA */
-  .chart-card {
-    background: var(--white); border-radius: 12px;
-    border: 1px solid var(--card-border);
-    padding: 28px; margin-bottom: 24px;
-  }
-  .chart-card h3 { font-size: 14px; font-weight: 600; color: var(--t2); margin-bottom: 6px; }
-  .chart-card .chart-desc { font-size: 12px; color: var(--t3); font-weight: 300; margin-bottom: 20px; }
-  .chart-wrap { position: relative; width: 100%; }
-  .chart-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
-  .chart-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--t4); }
-  .chart-legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
-
-  /* CHART GRID */
-  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
-
-  /* TABLE */
-  .table-card {
-    background: var(--white); border-radius: 12px;
-    border: 1px solid var(--card-border);
-    overflow: hidden; margin-bottom: 24px;
-  }
-  .table-card-header { padding: 20px 24px 12px; }
-  .table-card-header h3 { font-size: 14px; font-weight: 600; color: var(--t2); }
-  .table-card-header p { font-size: 12px; color: var(--t3); font-weight: 300; margin-top: 4px; }
-  table { width: 100%; border-collapse: collapse; }
-  thead tr { background: var(--black); }
-  thead th { padding: 12px 16px; font-size: 11px; font-weight: 600; color: var(--white); text-align: left; letter-spacing: .04em; text-transform: uppercase; }
-  thead th.nr { text-align: right; }
-  tbody tr { border-bottom: 1px solid #F0F0F0; }
-  tbody tr:last-child { border-bottom: none; }
-  tbody tr:nth-child(even) { background: #FAFAFA; }
-  tbody tr.highlight { background: var(--yellow); }
-  tbody tr.highlight td { color: var(--black); font-weight: 600; }
-  tbody td { padding: 11px 16px; font-size: 13px; color: var(--t2); }
-  tbody td.nr { text-align: right; }
-  .badge { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px; display: inline-block; }
-  .badge-green { background: #E8F5E9; color: #2E7D32; }
-  .badge-yellow { background: #FFF8E1; color: #E65100; }
-  .badge-red { background: #FFEBEE; color: #C62828; }
-  .badge-black { background: var(--black); color: var(--white); }
-  .badge-above { background: var(--yellow); color: var(--black); }
-
-  /* INSIGHT BAR */
-  .insight-bar {
-    background: var(--white); border-radius: 10px;
-    border: 1px solid var(--card-border);
-    padding: 16px 20px 16px 28px;
-    position: relative; overflow: hidden;
-    margin-bottom: 24px;
-  }
-  .insight-bar::before {
-    content: ''; position: absolute;
-    left: 0; top: 0; bottom: 0; width: 6px;
-    background: var(--yellow);
-  }
-  .insight-bar p { font-size: 13px; color: var(--t4); font-weight: 300; line-height: 1.6; }
-  .insight-bar strong { color: var(--t1); font-weight: 600; }
-
-  /* VS BLOCK */
-  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
-  .vs-card {
-    background: var(--white); border-radius: 12px;
-    border: 1px solid var(--card-border); padding: 24px;
-    position: relative; overflow: hidden;
-  }
-  .vs-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: var(--yellow); }
-  .vs-card .vs-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--t3); margin-bottom: 14px; display: block; }
-  .vs-card h3 { font-size: 18px; font-weight: 700; color: var(--t1); margin-bottom: 20px; }
-  .vs-stat { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #F0F0F0; }
-  .vs-stat:last-child { border-bottom: none; }
-  .vs-stat .stat-label { font-size: 12px; color: var(--t4); font-weight: 300; }
-  .vs-stat .stat-val { font-size: 15px; font-weight: 700; color: var(--t1); }
-  .vs-card.dark-card { background: var(--black); border-color: var(--black); }
-  .vs-card.dark-card .vs-tag { color: rgba(255,255,255,0.4); }
-  .vs-card.dark-card h3 { color: var(--white); }
-  .vs-card.dark-card .vs-stat { border-color: rgba(255,255,255,0.08); }
-  .vs-card.dark-card .stat-label { color: rgba(255,255,255,0.5); }
-  .vs-card.dark-card .stat-val { color: var(--yellow); }
-  .vs-card.dark-card::after { background: var(--yellow); }
-
-  /* UPLIFT TAG */
-  .uplift { color: var(--green); font-size: 12px; font-weight: 700; }
-  .downlift { color: var(--red); font-size: 12px; font-weight: 700; }
-
-  /* RETENTION FUNNEL */
-  .funnel-row { display: grid; grid-template-columns: 140px 1fr 60px; gap: 12px; align-items: center; margin-bottom: 12px; }
-  .funnel-label { font-size: 12px; color: var(--t2); font-weight: 600; text-align: right; }
-  .funnel-track { height: 10px; background: #F0F0F0; border-radius: 5px; overflow: hidden; }
-  .funnel-fill { height: 100%; border-radius: 5px; }
-  .funnel-pct { font-size: 12px; font-weight: 700; color: var(--t1); text-align: right; }
-
-  /* SECTION DIVIDER */
-  .section-divider {
-    background: var(--black); margin: 0 -80px; padding: 50px 80px;
-  }
-  .section-divider .div-tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); margin-bottom: 10px; }
-  .section-divider h2 { font-size: 36px; font-weight: 700; color: var(--white); }
-  .section-divider p { font-size: 14px; color: rgba(255,255,255,0.5); font-weight: 300; margin-top: 8px; }
-
-  /* FOOTER */
-  .footer { background: var(--black); padding: 40px 80px; display: flex; justify-content: space-between; align-items: center; }
-  .footer .footer-brand { font-size: 20px; font-weight: 700; color: var(--white); }
-  .footer .footer-brand span { color: var(--yellow); }
-  .footer .footer-meta { font-size: 12px; color: rgba(255,255,255,0.4); text-align: right; font-weight: 300; }
-
-  /* RECOMMENDATIONS */
-  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .rec-card {
-    background: var(--white); border-radius: 12px;
-    border: 1px solid var(--card-border);
-    padding: 22px; display: flex; gap: 16px;
-  }
-  .rec-num {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: var(--yellow); color: var(--black);
-    font-size: 16px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .rec-body h4 { font-size: 13px; font-weight: 700; color: var(--t1); margin-bottom: 6px; }
-  .rec-body p { font-size: 12px; color: var(--t4); font-weight: 300; line-height: 1.6; }
-  .rec-body .rec-video { font-size: 11px; font-weight: 700; color: var(--black); background: var(--yellow); padding: 2px 8px; border-radius: 20px; display: inline-block; margin-top: 8px; }
-
-  @media print {
-    .section-divider { margin: 0; }
-    .cover { min-height: auto; padding: 60px; }
+  @media print{
+    .ad-nav{display:none}
+    .section-divider{margin:0}
+    .cover{min-height:auto;padding:60px}
   }
 </style>
 </head>
 <body>
+
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Baloto &middot; Videos Telomereces &middot; Abril</i></a>
+  </nav>
+</header>
 
 <!-- ===================== COVER ===================== -->
 <div class="cover">
@@ -333,7 +271,7 @@
         <tr><td>Carros</td><td class="nr">313</td><td class="nr">1.43%</td><td class="nr">2.11%</td><td class="nr">1,079</td><td class="nr">$2,036</td><td class="nr">$637,156</td></tr>
         <tr><td>Selfie</td><td class="nr">124</td><td class="nr">1.24%</td><td class="nr">2.11%</td><td class="nr">383</td><td class="nr">$1,748</td><td class="nr">$216,717</td></tr>
         <tr><td>Restaurante</td><td class="nr">14</td><td class="nr">0.94%</td><td class="nr">1.93%</td><td class="nr">37</td><td class="nr">$1,985</td><td class="nr">$27,785</td></tr>
-        <tr class="highlight"><td>Ropa ⭐ mejor CPR</td><td class="nr">9</td><td class="nr">1.77%</td><td class="nr">3.43%</td><td class="nr">17</td><td class="nr">$780</td><td class="nr">$7,024</td></tr>
+        <tr class="highlight"><td>Ropa ◆ mejor CPR</td><td class="nr">9</td><td class="nr">1.77%</td><td class="nr">3.43%</td><td class="nr">17</td><td class="nr">$780</td><td class="nr">$7,024</td></tr>
         <tr><td>Viaje</td><td class="nr">1</td><td class="nr">0.83%</td><td class="nr">1.24%</td><td class="nr">8</td><td class="nr">$5,572</td><td class="nr">$5,572</td></tr>
       </tbody>
     </table>
@@ -376,8 +314,8 @@
       <h3>CPR comparado — todos los videos</h3>
       <p class="chart-desc">Costo por resultado (registro) en COP. Menor es mejor.</p>
       <div class="chart-legend">
-        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#FFC000"></div>Telomereces</div>
-        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#1A1A1A"></div>Influencers</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#141414"></div>Telomereces</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#8A8A84"></div>Influencers</div>
       </div>
       <div class="chart-wrap" style="height:280px">
         <canvas id="c3" role="img" aria-label="CPR por video">Ropa $780, Selfie $1748, Restaurante $1985, Carros $2036, Viaje $5572. Influencers: sinmoverte $248, davidtriana $1329, juaneste1 $1667, chance $1783, yerlicampo $1929, juegaenlinea $2136, jaime $2297, yennifer $2734, felipe $2387, juaneste2 $1353.</canvas>
@@ -387,8 +325,8 @@
       <h3>CTR link — todos los videos</h3>
       <p class="chart-desc">Porcentaje de clic al enlace. Mayor es mejor.</p>
       <div class="chart-legend">
-        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#FFC000"></div>Telomereces</div>
-        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#1A1A1A"></div>Influencers</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#141414"></div>Telomereces</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#8A8A84"></div>Influencers</div>
       </div>
       <div class="chart-wrap" style="height:280px">
         <canvas id="c4" role="img" aria-label="CTR por video">felipe 4.92%, yennifer 4.17%, sinmoverte 3.03%, ropa 1.77%, chance 1.77%, carros 1.43%, juaneste1 1.48%, selfie 1.24%, juaneste2 1.63%, restaurante 0.94%, juegaenlinea 1.06%, viaje 0.83%, yerlicampo 1.19%, davidtriana 2.56%, jaime 2.43%.</canvas>
@@ -472,9 +410,9 @@
     <h3>Curva de retención — Telomereces vs top influencers</h3>
     <p class="chart-desc">Porcentaje de reproducciones que llegan a cada hito del video (25%, 50%, 75%, 95%, 100%). Una curva plana indica mayor retención de audiencia.</p>
     <div class="chart-legend">
-      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#FFC000"></div>Telomereces (promedio)</div>
-      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#1A1A1A"></div>Jaime (top influencer)</div>
-      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#999"></div>Yerlicampo (mayor volumen)</div>
+      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#141414"></div>Telomereces (promedio)</div>
+      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#8A8A84"></div>Jaime (top influencer)</div>
+      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#C9C9C4"></div>Yerlicampo (mayor volumen)</div>
     </div>
     <div class="chart-wrap" style="height:300px">
       <canvas id="c5" role="img" aria-label="Curva de retención comparativa">Jaime mantiene curva muy plana hasta 8% al 100%. Telomereces promedio decae de 11.9% al 25% hasta 3.64% al 100%.</canvas>
@@ -517,7 +455,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr class="highlight"><td>Ropa ⭐</td><td class="nr">44</td><td class="nr">4.6%</td><td class="nr">13.4%</td><td class="nr">8.4%</td><td class="nr">6.1%</td><td class="nr">5.0%</td><td class="nr">4.7%</td><td class="nr">$159</td></tr>
+        <tr class="highlight"><td>Ropa ◆</td><td class="nr">44</td><td class="nr">4.6%</td><td class="nr">13.4%</td><td class="nr">8.4%</td><td class="nr">6.1%</td><td class="nr">5.0%</td><td class="nr">4.7%</td><td class="nr">$159</td></tr>
         <tr><td>Selfie</td><td class="nr">1,196</td><td class="nr">4.0%</td><td class="nr">13.0%</td><td class="nr">7.9%</td><td class="nr">5.9%</td><td class="nr">4.7%</td><td class="nr">4.0%</td><td class="nr">$181</td></tr>
         <tr><td>Carros</td><td class="nr">3,167</td><td class="nr">4.3%</td><td class="nr">10.7%</td><td class="nr">6.5%</td><td class="nr">4.8%</td><td class="nr">3.9%</td><td class="nr">3.5%</td><td class="nr">$201</td></tr>
         <tr><td>Restaurante</td><td class="nr">118</td><td class="nr">3.1%</td><td class="nr">10.6%</td><td class="nr">5.9%</td><td class="nr">4.1%</td><td class="nr">3.4%</td><td class="nr">3.2%</td><td class="nr">$235</td></tr>
@@ -567,8 +505,8 @@
       <h3>CTR — Registros vs Acumulado por pilar</h3>
       <p class="chart-desc">El CTR se multiplica entre 2x y 6x en audiencia caliente.</p>
       <div class="chart-legend">
-        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#FFC000"></div>Registros (pagado)</div>
-        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#1A1A1A"></div>Acumulado orgánico</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#141414"></div>Registros (pagado)</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#8A8A84"></div>Acumulado orgánico</div>
       </div>
       <div class="chart-wrap" style="height:260px">
         <canvas id="c8" role="img" aria-label="CTR registros vs acumulado">Restaurante sube de 0.94% a 5.64%. Carros de 1.43% a 4.31%. Selfie de 1.24% a 3.06%. Viaje de 0.83% a 2.95%. Ropa de 1.77% a 2.95%.</canvas>
@@ -578,8 +516,8 @@
       <h3>CPR — Registros vs Acumulado por pilar</h3>
       <p class="chart-desc">El costo por resultado cae entre 67% y 96% en audiencia caliente.</p>
       <div class="chart-legend">
-        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#FFC000"></div>Registros (pagado)</div>
-        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#1A1A1A"></div>Acumulado orgánico</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#141414"></div>Registros (pagado)</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#8A8A84"></div>Acumulado orgánico</div>
       </div>
       <div class="chart-wrap" style="height:260px">
         <canvas id="c9" role="img" aria-label="CPR registros vs acumulado">Viaje baja de $5572 a $246. Ropa de $780 a $255. Restaurante de $1985 a $290. Selfie de $1748 a $246. Carros de $2036 a $394.</canvas>
@@ -607,7 +545,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr class="highlight"><td>Restaurante ⭐</td><td class="nr">14</td><td class="nr">0.94%</td><td class="nr">$1,985</td><td class="nr">6,015</td><td class="nr">5.64%</td><td class="nr">$290</td><td class="nr"><span class="badge badge-black">above avg</span></td><td class="nr">-85%</td></tr>
+        <tr class="highlight"><td>Restaurante ◆</td><td class="nr">14</td><td class="nr">0.94%</td><td class="nr">$1,985</td><td class="nr">6,015</td><td class="nr">5.64%</td><td class="nr">$290</td><td class="nr"><span class="badge badge-black">above avg</span></td><td class="nr">-85%</td></tr>
         <tr><td>Selfie</td><td class="nr">124</td><td class="nr">1.24%</td><td class="nr">$1,748</td><td class="nr">3,691</td><td class="nr">3.06%</td><td class="nr">$246</td><td class="nr"><span class="badge badge-above">above avg</span></td><td class="nr"><span class="uplift">-86%</span></td></tr>
         <tr><td>Carros</td><td class="nr">313</td><td class="nr">1.43%</td><td class="nr">$2,036</td><td class="nr">3,120</td><td class="nr">4.31%</td><td class="nr">$394</td><td class="nr"><span class="badge badge-above">above avg</span></td><td class="nr"><span class="uplift">-81%</span></td></tr>
         <tr><td>Viaje</td><td class="nr">1</td><td class="nr">0.83%</td><td class="nr">$5,572</td><td class="nr">2,377</td><td class="nr">2.95%</td><td class="nr">$246</td><td class="nr"><span class="badge badge-above">above avg</span></td><td class="nr"><span class="uplift">-96%</span></td></tr>
@@ -624,8 +562,8 @@
     <h3>Telomereces vs estáticos en campaña acumulado — CPR compra (COP)</h3>
     <p class="chart-desc">Los Telomereces compiten directamente con los mejores estáticos en costo por compra, con CTR muy superior (2.9–5.6% vs 0.7–2.6%).</p>
     <div class="chart-legend">
-      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#FFC000"></div>Telomereces (orgánico)</div>
-      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#CCCCCC"></div>Estáticos</div>
+      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#141414"></div>Telomereces (orgánico)</div>
+      <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#C9C9C4"></div>Estáticos</div>
     </div>
     <div class="chart-wrap" style="height:260px">
       <canvas id="c10" role="img" aria-label="Telomereces vs estáticos CPR acumulado">Selfie y Viaje $246, Ropa $255, Restaurante $290, Carros $394. Estáticos entre $181 y $472.</canvas>
@@ -701,12 +639,12 @@
         </tr>
       </thead>
       <tbody>
-        <tr class="highlight"><td>Carros ⭐ mayor volumen</td><td class="nr">75,513</td><td class="nr">74,133</td><td class="nr">98.2%</td><td class="nr">7,929</td><td class="nr">4,826</td><td class="nr">3,566</td><td class="nr">2,568</td><td class="nr">3.5%</td></tr>
+        <tr class="highlight"><td>Carros ◆ mayor volumen</td><td class="nr">75,513</td><td class="nr">74,133</td><td class="nr">98.2%</td><td class="nr">7,929</td><td class="nr">4,826</td><td class="nr">3,566</td><td class="nr">2,568</td><td class="nr">3.5%</td></tr>
         <tr><td>Selfie</td><td class="nr">30,884</td><td class="nr">30,255</td><td class="nr">97.9%</td><td class="nr">3,934</td><td class="nr">2,378</td><td class="nr">1,790</td><td class="nr">1,224</td><td class="nr">4.0%</td></tr>
         <tr><td>Restaurante</td><td class="nr">3,933</td><td class="nr">3,833</td><td class="nr">97.5%</td><td class="nr">406</td><td class="nr">228</td><td class="nr">157</td><td class="nr">124</td><td class="nr">3.2%</td></tr>
         <tr><td>Ropa</td><td class="nr">962</td><td class="nr">949</td><td class="nr">98.6%</td><td class="nr">127</td><td class="nr">80</td><td class="nr">58</td><td class="nr">45</td><td class="nr">4.7%</td></tr>
         <tr><td>Viaje</td><td class="nr">966</td><td class="nr">945</td><td class="nr">97.8%</td><td class="nr">102</td><td class="nr">59</td><td class="nr">34</td><td class="nr">27</td><td class="nr">2.9%</td></tr>
-        <tr style="background:#F5F5F5;font-weight:600"><td>Total</td><td class="nr">112,258</td><td class="nr">110,115</td><td class="nr">98.1%</td><td class="nr">12,498</td><td class="nr">7,571</td><td class="nr">5,605</td><td class="nr">3,988</td><td class="nr">3.6%</td></tr>
+        <tr style="background:#EFEDE7;font-weight:500"><td>Total</td><td class="nr">112,258</td><td class="nr">110,115</td><td class="nr">98.1%</td><td class="nr">12,498</td><td class="nr">7,571</td><td class="nr">5,605</td><td class="nr">3,988</td><td class="nr">3.6%</td></tr>
       </tbody>
     </table>
   </div>
@@ -779,7 +717,7 @@
 
 <!-- ===================== FOOTER ===================== -->
 <div class="footer">
-  <div class="footer-brand">AD<span>COM</span></div>
+  <div class="footer-brand"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"></div>
   <div class="footer-meta">
     Baloto · Telomereces Performance Report<br>
     Meta Ads · Mar 12 – Abr 14, 2026<br>
@@ -788,16 +726,16 @@
 </div>
 
 <script>
-const Y = '#FFC000';
-const BK = '#1A1A1A';
-const GR = '#AAAAAA';
+const Y = '#141414';
+const BK = '#8A8A84';
+const GR = '#C9C9C4';
 
 const opts = (extra={}) => ({
   responsive: true, maintainAspectRatio: false,
   plugins: { legend: { display: false } },
   scales: {
-    x: { ticks: { color:'#999', font:{size:11,family:'Poppins'} }, grid: { display:false }, border:{display:false} },
-    y: { ticks: { color:'#999', font:{size:11,family:'Poppins'} }, grid: { color:'rgba(0,0,0,0.06)' }, border:{display:false} }
+    x: { ticks: { color:'#4A4A46', font:{size:11,family:'Inter'} }, grid: { display:false }, border:{display:false} },
+    y: { ticks: { color:'#4A4A46', font:{size:11,family:'Inter'} }, grid: { color:'rgba(0,0,0,0.06)' }, border:{display:false} }
   },
   ...extra
 });
@@ -806,7 +744,7 @@ const opts = (extra={}) => ({
 new Chart(document.getElementById('c1'), {
   type:'bar',
   data:{ labels:['Carros','Selfie','Restaurante','Ropa','Viaje'],
-    datasets:[{data:[313,124,14,9,1], backgroundColor:[Y,Y,Y,BK,GR], borderRadius:6, borderSkipped:false}]},
+    datasets:[{data:[313,124,14,9,1], backgroundColor:[Y,Y,Y,BK,GR], borderRadius:0, borderSkipped:false}]},
   options: opts()
 });
 
@@ -814,8 +752,8 @@ new Chart(document.getElementById('c1'), {
 new Chart(document.getElementById('c2'), {
   type:'bar',
   data:{ labels:['Ropa','Carros','Selfie','Restaurante','Viaje'],
-    datasets:[{data:[1.77,1.43,1.24,0.94,0.83], backgroundColor:[BK,Y,Y,Y,GR], borderRadius:6, borderSkipped:false}]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:11}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+    datasets:[{data:[1.77,1.43,1.24,0.94,0.83], backgroundColor:[BK,Y,Y,Y,GR], borderRadius:0, borderSkipped:false}]},
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:11}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // C3 — CPR todos ordenado
@@ -829,8 +767,8 @@ const allCPR = [
 new Chart(document.getElementById('c3'), {
   type:'bar',
   data:{ labels:allCPR.map(v=>v.n),
-    datasets:[{data:allCPR.map(v=>v.v), backgroundColor:allCPR.map(v=>v.g==='tel'?Y:BK), borderRadius:5, borderSkipped:false}]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:10},maxRotation:45,autoSkip:false},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>'$'+v.toLocaleString()},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+    datasets:[{data:allCPR.map(v=>v.v), backgroundColor:allCPR.map(v=>v.g==='tel'?Y:BK), borderRadius:0, borderSkipped:false}]},
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:10},maxRotation:45,autoSkip:false},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>'$'+v.toLocaleString()},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // C4 — CTR todos
@@ -844,8 +782,8 @@ const allCTR = [
 new Chart(document.getElementById('c4'), {
   type:'bar',
   data:{ labels:allCTR.map(v=>v.n),
-    datasets:[{data:allCTR.map(v=>v.v), backgroundColor:allCTR.map(v=>v.g==='tel'?Y:BK), borderRadius:5, borderSkipped:false}]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:10},maxRotation:45,autoSkip:false},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+    datasets:[{data:allCTR.map(v=>v.v), backgroundColor:allCTR.map(v=>v.g==='tel'?Y:BK), borderRadius:0, borderSkipped:false}]},
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:10},maxRotation:45,autoSkip:false},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // C5 — Curva retención
@@ -863,8 +801,8 @@ new Chart(document.getElementById('c5'), {
     responsive:true, maintainAspectRatio:false,
     plugins:{legend:{display:false}},
     scales:{
-      x:{ticks:{color:'#999',font:{size:12,family:'Poppins'}},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}},
-      y:{ticks:{color:'#999',font:{size:11,family:'Poppins'},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}
+      x:{ticks:{color:'#4A4A46',font:{size:12,family:'Inter'}},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}},
+      y:{ticks:{color:'#4A4A46',font:{size:11,family:'Inter'},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}
     }
   }
 });
@@ -873,16 +811,16 @@ new Chart(document.getElementById('c5'), {
 new Chart(document.getElementById('c6'), {
   type:'bar',
   data:{ labels:['Ropa','Selfie','Carros','Restaurante','Viaje'],
-    datasets:[{data:[4.7,4.0,3.5,3.2,2.9], backgroundColor:[BK,Y,Y,Y,GR], borderRadius:6, borderSkipped:false}]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+    datasets:[{data:[4.7,4.0,3.5,3.2,2.9], backgroundColor:[BK,Y,Y,Y,GR], borderRadius:0, borderSkipped:false}]},
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // C7 — CPThruPlay
 new Chart(document.getElementById('c7'), {
   type:'bar',
   data:{ labels:['Ropa','Selfie','Viaje','Carros','Restaurante'],
-    datasets:[{data:[159,181,206,201,235], backgroundColor:[BK,Y,Y,Y,GR], borderRadius:6, borderSkipped:false}]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>'$'+v},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+    datasets:[{data:[159,181,206,201,235], backgroundColor:[BK,Y,Y,Y,GR], borderRadius:0, borderSkipped:false}]},
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>'$'+v},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // C8 — CTR acumulado vs registros
@@ -891,10 +829,10 @@ new Chart(document.getElementById('c8'), {
   type:'bar',
   data:{ labels:pils,
     datasets:[
-      {label:'Registros',data:[0.94,1.43,1.24,0.83,1.77], backgroundColor:GR, borderRadius:[5,5,5,5], borderSkipped:false},
-      {label:'Acumulado',data:[5.64,4.31,3.06,2.95,2.95], backgroundColor:Y, borderRadius:[5,5,5,5], borderSkipped:false}
+      {label:'Registros',data:[0.94,1.43,1.24,0.83,1.77], backgroundColor:GR, borderRadius:0, borderSkipped:false},
+      {label:'Acumulado',data:[5.64,4.31,3.06,2.95,2.95], backgroundColor:Y, borderRadius:0, borderSkipped:false}
     ]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // C9 — CPR acumulado vs registros
@@ -902,18 +840,18 @@ new Chart(document.getElementById('c9'), {
   type:'bar',
   data:{ labels:['Viaje','Restaurante','Selfie','Carros','Ropa'],
     datasets:[
-      {label:'Registros',data:[5572,1985,1748,2036,780], backgroundColor:GR, borderRadius:[5,5,5,5], borderSkipped:false},
-      {label:'Acumulado',data:[246,290,246,394,255], backgroundColor:Y, borderRadius:[5,5,5,5], borderSkipped:false}
+      {label:'Registros',data:[5572,1985,1748,2036,780], backgroundColor:GR, borderRadius:0, borderSkipped:false},
+      {label:'Acumulado',data:[246,290,246,394,255], backgroundColor:Y, borderRadius:0, borderSkipped:false}
     ]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>'$'+v.toLocaleString()},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>'$'+v.toLocaleString()},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // CV1 — Reproducciones por pilar
 new Chart(document.getElementById('cv1'), {
   type:'bar',
   data:{ labels:['Carros','Selfie','Restaurante','Ropa','Viaje'],
-    datasets:[{data:[74133,30255,3833,949,945], backgroundColor:[BK,Y,Y,Y,GR], borderRadius:6, borderSkipped:false}]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>v.toLocaleString()},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+    datasets:[{data:[74133,30255,3833,949,945], backgroundColor:[BK,Y,Y,Y,GR], borderRadius:0, borderSkipped:false}]},
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>v.toLocaleString()},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // CV2 — Reproducciones vs Impresiones
@@ -921,10 +859,10 @@ new Chart(document.getElementById('cv2'), {
   type:'bar',
   data:{ labels:['Carros','Selfie','Restaurante','Ropa','Viaje'],
     datasets:[
-      {label:'Impresiones',data:[75513,30884,3933,962,966], backgroundColor:GR, borderRadius:[5,5,5,5], borderSkipped:false},
-      {label:'Reproducciones',data:[74133,30255,3833,949,945], backgroundColor:Y, borderRadius:[5,5,5,5], borderSkipped:false}
+      {label:'Impresiones',data:[75513,30884,3933,962,966], backgroundColor:GR, borderRadius:0, borderSkipped:false},
+      {label:'Reproducciones',data:[74133,30255,3833,949,945], backgroundColor:Y, borderRadius:0, borderSkipped:false}
     ]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>v.toLocaleString()},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:12}},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>v.toLocaleString()},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 
 // C10 — Telo vs Estáticos acumulado CPR
@@ -940,8 +878,8 @@ const acumAll = [
 new Chart(document.getElementById('c10'), {
   type:'bar',
   data:{ labels:acumAll.map(v=>v.n),
-    datasets:[{data:acumAll.map(v=>v.v), backgroundColor:acumAll.map(v=>v.g==='tel'?Y:'#CCCCCC'), borderRadius:5, borderSkipped:false}]},
-  options: opts({scales:{x:{ticks:{color:'#999',font:{size:9},maxRotation:45,autoSkip:false},grid:{display:false},border:{display:false}},y:{ticks:{color:'#999',font:{size:11},callback:v=>'$'+v},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
+    datasets:[{data:acumAll.map(v=>v.v), backgroundColor:acumAll.map(v=>v.g==='tel'?Y:'#C9C9C4'), borderRadius:0, borderSkipped:false}]},
+  options: opts({scales:{x:{ticks:{color:'#4A4A46',font:{size:9},maxRotation:45,autoSkip:false},grid:{display:false},border:{display:false}},y:{ticks:{color:'#4A4A46',font:{size:11},callback:v=>'$'+v},grid:{color:'rgba(0,0,0,0.06)'},border:{display:false}}}})
 });
 </script>
 </body>

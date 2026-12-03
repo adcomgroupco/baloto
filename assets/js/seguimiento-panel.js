@@ -8,6 +8,8 @@
   const S = window.SEG, KEY = window.CUENTA, CFG = S.CUENTAS[KEY], F = S.fmt(CFG.moneda);
   const {esc, fP, div, pace, paceCol, mesLbl, mesCorto, fDate, suma} = S;
   const $ = id => document.getElementById('sg-' + id);
+  // colores de gráfica: salen de los tokens de tablero.css
+  const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   let D = null, CHARTS = {}, RESUMEN = {}, R = null, listo;
   // el tablero espera este resumen para el pacing del mes y las alertas de la pestaña Resumen
   window.SGT = {listo: new Promise(r => listo = r),
@@ -118,10 +120,10 @@
     if (CHARTS[id]) CHARTS[id].destroy();
     CHARTS[id] = new Chart($(id), {type: 'bar',
       data: {labels: data.map(d => lbl ? lbl(d[0]) : d[0]), datasets: [
-        {label: 'Presupuesto', data: data.map(d => d[1].ppto / F.escala), backgroundColor: '#d4d4d4', borderRadius: 4},
-        {label: 'Consumo', data: data.map(d => d[1].cons / F.escala), backgroundColor: '#ffd400', borderRadius: 4}]},
+        {label: 'Presupuesto', data: data.map(d => d[1].ppto / F.escala), backgroundColor: tok('--tb-ppto'), borderRadius: 4},
+        {label: 'Consumo', data: data.map(d => d[1].cons / F.escala), backgroundColor: tok('--tb-consumo'), borderRadius: 4}]},
       options: {maintainAspectRatio: false, plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${F.full(c.raw * F.escala)}`}}},
-        scales: {y: {ticks: {callback: F.eje}, grid: {color: '#f0f0f0'}}, x: {grid: {display: false}}}}});
+        scales: {y: {ticks: {callback: F.eje}, grid: {color: tok('--tb-grid')}}, x: {grid: {display: false}}}}});
   }
 
   function renderMedio(rows) {
@@ -193,11 +195,11 @@
     if (CHARTS.hist) CHARTS.hist.destroy();
     CHARTS.hist = new Chart($('ch-hist'), {type: 'bar',
       data: {labels: H.map(h => mesCorto(h.m)), datasets: [
-        {label: 'Presupuesto (hoja)', data: H.map(h => h.ppto / F.escala), backgroundColor: H.map(h => h.m === sel ? '#a3a3a3' : '#d4d4d4'), borderRadius: 4},
-        {label: CFG.hist === 'api' ? 'Consumo (plataformas)' : 'Consumo (hoja)', data: H.map(h => h.cons / F.escala), backgroundColor: H.map(h => h.m === sel ? '#111' : '#ffd400'), borderRadius: 4}]},
+        {label: 'Presupuesto (hoja)', data: H.map(h => h.ppto / F.escala), backgroundColor: H.map(h => h.m === sel ? tok('--tb-ppto-sel') : tok('--tb-ppto')), borderRadius: 4},
+        {label: CFG.hist === 'api' ? 'Consumo (plataformas)' : 'Consumo (hoja)', data: H.map(h => h.cons / F.escala), backgroundColor: H.map(h => h.m === sel ? tok('--sumi') : tok('--tb-consumo')), borderRadius: 4}]},
       options: {maintainAspectRatio: false, plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${F.full(c.raw * F.escala)}`}}},
         onClick: (e, el) => { if (el.length && D.meses.includes(H[el[0].index].m)) { $('f-mes').value = H[el[0].index].m; render() } },
-        scales: {y: {ticks: {callback: F.eje}, grid: {color: '#f0f0f0'}}, x: {grid: {display: false}}}}});
+        scales: {y: {ticks: {callback: F.eje}, grid: {color: tok('--tb-grid')}}, x: {grid: {display: false}}}}});
 
     const medios = Object.keys(S.MEDIOS_API).filter(m => H.some(h => (h.por[S.MEDIOS_API[m]] || 0) > 0));
     const filtro = $('f-medio').value || ($('f-dim') && $('f-dim').value) || $('f-estado').value;

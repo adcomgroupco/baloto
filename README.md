@@ -31,7 +31,7 @@ Sitio de consulta de flows, reportes, análisis y propuestas de pauta digital pa
 - `planes/recomendacion-presupuesto.html`: Recomendación de presupuesto · may 2026.
 - `informes/analisis-caida-baloto-octubre-2026.html`: Análisis caída de Baloto · octubre 2026: si los jugadores migraron a MiLoto o ColorLoto tras la caída del 3 oct (apuestas del CRM en Zoho Analytics, tres bloques de 53 días, corte 25 nov). Sección Informes detallados CRM del índice.
 - `reportes/`: reporte general mensual de 2026 (febrero a agosto en PDF, septiembre en HTML), enlazado en Reportes mensuales.
-- `assets/`: recursos visuales y estilos del sitio. `master.css` agrega el negro y amarillo del índice; `reportes.css` es el estilo de las páginas de flow.
+- `assets/`: recursos visuales y estilos del sitio, sobre el sistema de diseño v2 de Adcom (`assets/css/adcom-v2.css`, `assets/ds/`; estándar en `ESTANDARES-DISENO.md`). `master.css` es la capa del índice; `reportes.css`, la de flows, implementaciones y tableros de medición.
 
 ## Uso local
 

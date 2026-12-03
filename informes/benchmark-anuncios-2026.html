@@ -4,325 +4,170 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Benchmark Anuncios Propios — Baloto 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --bg: #F5F5F5;
-    --black: #1A1A1A;
-    --yellow: #FFC000;
-    --white: #FFFFFF;
-    --t1: #1A1A1A;
-    --t2: #333333;
-    --t3: #999999;
-    --t4: #666666;
-    --green: #4CAF50;
-    --red: #EF5350;
-    --border: #E0E0E0;
+  /* Baloto · Benchmark de anuncios propios 2026 · solo lo particular de esta página (diapositivas).
+     Tokens y componentes: assets/css/adcom-v2.css. */
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:var(--papel);
+    --black:var(--sumi);
+    --yellow:var(--lima);
+    --white:var(--papel);
+    --t1:var(--sumi);
+    --t2:var(--tinta-secundaria);
+    --t3:var(--tinta-suave);
+    --t4:var(--tinta-secundaria);
+    --green:var(--pos);
+    --red:var(--neg);
+    --border:var(--piedra);
   }
-  body {
-    font-family: 'Poppins', sans-serif;
-    background: #2A2A2A;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 16px;
-    gap: 20px;
-  }
+  body{background:var(--washi);color:var(--sumi)}
+  .bm-deck{display:flex;flex-direction:column;align-items:center;gap:var(--space-6);padding:var(--space-6) var(--space-6) var(--space-16)}
 
-  /* SLIDE */
-  .slide {
-    width: 960px;
-    min-height: 540px;
-    background: var(--bg);
-    border-radius: 12px;
-    overflow: hidden;
-    padding: 14px 18px 18px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
+  /* diapositiva */
+  .slide{position:relative;display:flex;flex-direction:column;width:100%;max-width:1200px;min-height:540px;padding:var(--space-6) var(--space-8) var(--space-10);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden;scroll-margin-top:140px}
 
-  /* HEADER */
-  .header {
-    background: var(--black);
-    border-radius: 8px;
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-    flex-shrink: 0;
-  }
-  .header-logo {
-    width: 34px; height: 34px;
-    background: var(--yellow);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 13px; color: var(--black);
-    flex-shrink: 0;
-  }
-  .header-title { color: #fff; font-size: 15px; font-weight: 400; }
-  .header-title strong { font-weight: 700; font-style: italic; }
-  .header-badge {
-    margin-left: auto;
-    background: var(--yellow);
-    color: var(--black);
-    font-size: 10px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
+  /* cabecera de diapositiva */
+  .header{display:flex;flex-wrap:wrap;flex-shrink:0;align-items:center;gap:var(--space-2) var(--space-4);margin-bottom:var(--space-4);padding:0 0 var(--space-4);border-bottom:1px solid var(--piedra)}
+  .header-title{font-family:var(--font-display);font-size:22px;font-weight:400;line-height:1.25;letter-spacing:-.015em;color:var(--sumi)}
+  .header-title strong{font-weight:500}
+  .header-badge{margin-left:auto;padding:2px 12px;border:1px solid var(--sumi);border-radius:var(--radius-pill);font-size:13px;font-weight:500;color:var(--sumi);background:transparent;white-space:nowrap}
+  .subtitle{margin-bottom:var(--space-6);font-size:14px;color:var(--tinta-suave)}
 
-  /* SUBTITLE */
-  .subtitle {
-    font-size: 9px;
-    color: var(--t4);
-    font-style: italic;
-    margin-bottom: 12px;
-    padding-left: 2px;
-  }
+  /* lectura del dato */
+  .insight-bar{display:flex;align-items:stretch;gap:var(--space-4);margin-top:auto;padding:var(--space-4) var(--space-6) var(--space-4) 0;background:var(--crema);border:1px solid var(--piedra);border-radius:var(--radius-card)}
+  .insight-bar-accent{flex-shrink:0;width:2px;min-height:36px;background:var(--sumi);border-radius:0}
+  .insight-bar p{font-size:15px;line-height:1.6;color:var(--tinta-secundaria)}
+  .insight-bar strong{color:var(--sumi);font-weight:500}
 
-  /* INSIGHT BAR */
-  .insight-bar {
-    background: var(--white);
-    border: 0.5px solid var(--border);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    padding: 8px 14px;
-    margin-top: auto;
-    gap: 12px;
-  }
-  .insight-bar-accent {
-    width: 5px; min-height: 36px;
-    background: var(--yellow);
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-  .insight-bar p { font-size: 8.5px; color: var(--t4); line-height: 1.5; }
-  .insight-bar strong { color: var(--t2); }
+  /* tarjeta */
+  .card{position:relative;min-width:0;padding:var(--space-4);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-card);overflow:hidden}
+  a .card:hover{border-color:var(--sumi)}
 
-  /* CARD */
-  .card {
-    background: var(--white);
-    border: 0.5px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    position: relative;
-    overflow: hidden;
-  }
-  .card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 5px;
-    background: var(--yellow);
-  }
+  /* cifras */
+  .kpi-card{text-align:left}
+  .kpi-card .kpi-val{font-family:var(--font-display);font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.1;letter-spacing:-.04em;color:var(--sumi);overflow-wrap:anywhere}
+  .kpi-card .kpi-val.green{color:var(--pos)}
+  .kpi-card .kpi-val.yellow{display:inline-block;padding:0 8px;margin-inline:-8px;background:var(--lima);color:var(--sumi)}
+  .kpi-card .kpi-label{margin-top:var(--space-2);font-size:14px;font-weight:500;color:var(--sumi)}
+  .kpi-card .kpi-sub{margin-top:2px;font-size:13px;line-height:1.4;color:var(--tinta-suave)}
 
-  /* KPI CARD */
-  .kpi-card { text-align: center; }
-  .kpi-card .kpi-val {
-    font-size: 22px; font-weight: 700; color: var(--t1);
-    line-height: 1.1;
-  }
-  .kpi-card .kpi-val.green { color: var(--green); }
-  .kpi-card .kpi-val.yellow { color: var(--yellow); }
-  .kpi-card .kpi-label {
-    font-size: 8.5px; font-weight: 700; color: var(--t2);
-    margin-top: 3px;
-  }
-  .kpi-card .kpi-sub {
-    font-size: 7px; color: var(--t3);
-    margin-top: 2px; line-height: 1.3;
-  }
+  /* tabla */
+  .data-table{width:100%;border-collapse:collapse;font-size:14px}
+  .data-table th{padding:10px 12px;font-size:13px;font-weight:500;text-align:left;color:var(--tinta-suave);background:transparent;border-bottom:1px solid var(--sumi);white-space:nowrap}
+  .data-table th.yellow{background:var(--crema);color:var(--sumi)}
+  .data-table td{padding:10px 12px;color:var(--tinta-secundaria);border-bottom:1px solid var(--piedra)}
+  .data-table tr:nth-child(even) td{background:transparent}
+  .data-table tr.highlight td{background:var(--crema);font-weight:500;color:var(--sumi)}
+  .data-table tr.highlight-green td{background:var(--crema)}
+  .slide div:has(> .data-table){overflow-x:auto;min-width:0}
+  .grid-2>.data-table,.slide>.data-table{display:block;overflow-x:auto;min-width:0}
+  .grid-3 .data-table{font-size:13px}
+  .grid-3 .data-table th,.grid-3 .data-table td{padding:8px}
 
-  /* TABLE */
-  .data-table { width: 100%; border-collapse: collapse; font-size: 9px; }
-  .data-table th {
-    background: var(--black); color: #fff;
-    padding: 6px 8px; text-align: left;
-    font-size: 8px; font-weight: 700;
-  }
-  .data-table th.yellow { background: var(--yellow); color: var(--black); }
-  .data-table td { padding: 5px 8px; border-bottom: 0.5px solid #EEEEEE; color: var(--t2); }
-  .data-table tr:nth-child(even) td { background: #F9F9F9; }
-  .data-table tr.highlight td { background: #FFF8E1; font-weight: 700; color: var(--t1); }
-  .data-table tr.highlight-green td { background: #E8F5E9; }
-  .badge {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 10px;
-    font-size: 7.5px;
-    font-weight: 700;
-  }
-  .badge-yellow { background: var(--yellow); color: var(--black); }
-  .badge-green { background: #E8F5E9; color: #2E7D32; }
-  .badge-red { background: #FFEBEE; color: #C62828; }
-  .badge-gray { background: #EEEEEE; color: #555; }
-  .badge-blue { background: #E3F2FD; color: #1565C0; }
+  /* etiquetas: texto y forma, sin color de relleno */
+  .badge{display:inline-block;padding:1px 9px;border:1px solid var(--piedra-borde);border-radius:var(--radius-pill);font-size:12px;font-weight:500;line-height:1.5;background:var(--papel);color:var(--tinta-secundaria);white-space:nowrap}
+  .badge-yellow{border-color:var(--sumi);color:var(--sumi)}
+  .badge-green{border-color:currentColor;color:var(--pos)}
+  .badge-red{border-color:currentColor;color:var(--neg)}
+  .badge-gray{background:var(--crema);border-color:var(--crema)}
+  .badge-blue{border-style:dashed}
 
-  /* GRID HELPERS */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  /* rejillas */
+  .grid-2,.grid-3,.grid-4,.grid-5{display:grid;gap:var(--space-4)}
+  .grid-2{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr 1fr 1fr}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-5{grid-template-columns:repeat(5,1fr)}
+  .grid-2>*,.grid-3>*,.grid-4>*,.grid-5>*{min-width:0}
 
-  /* SLIDE NUMBER */
-  .slide-number {
-    position: absolute;
-    bottom: 14px; right: 18px;
-    font-size: 8px; color: var(--t3);
-  }
+  .slide-number{position:absolute;right:var(--space-6);bottom:var(--space-4);font-size:13px;color:var(--tinta-suave)}
 
-  /* DARK SLIDE */
-  .slide.dark { background: var(--black); }
-  .slide.dark .section-title { color: #fff; }
-  .slide.dark .section-sub { color: var(--yellow); }
+  /* diapositiva oscura (portada) */
+  .slide.dark{background:var(--negro-escena);border-color:var(--negro-escena);color:var(--sobre-oscuro-100)}
+  .slide.dark .header{border-color:rgba(247,246,242,.18)}
+  .slide.dark .header-title{color:var(--sobre-oscuro-100)}
+  .slide.dark .header-badge{border-color:var(--sobre-oscuro-200);color:var(--sobre-oscuro-100)}
+  .slide.dark .section-title{color:var(--sobre-oscuro-100)}
+  .slide.dark .section-sub{color:var(--sobre-oscuro-200)}
+  .slide.dark .slide-number{color:var(--sobre-oscuro-300)!important}
+  .section-title{margin-top:auto;margin-bottom:var(--space-2);font-family:var(--font-display);font-size:clamp(40px,6vw,72px)!important;font-weight:500;line-height:1.04;letter-spacing:-.035em;color:var(--sumi)}
+  .section-sub{margin-bottom:auto;font-size:clamp(17px,1.6vw,21px)!important;color:var(--tinta-secundaria)}
 
-  /* SECTION TITLE SLIDE */
-  .section-title {
-    font-size: 36px; font-weight: 700; color: var(--white);
-    line-height: 1.15; margin-top: auto; margin-bottom: 8px;
-  }
-  .section-sub {
-    font-size: 14px; color: var(--yellow);
-    font-style: italic; font-weight: 300;
-    margin-bottom: auto;
-  }
+  /* lista de hallazgos */
+  .hl-list{display:flex;flex-direction:column;gap:var(--space-2)}
+  .hl-item{padding:var(--space-2) var(--space-4);background:var(--papel);border:1px solid var(--piedra);border-left:2px solid var(--sumi);border-radius:var(--radius-card);font-size:14px;line-height:1.55;color:var(--tinta-secundaria)}
+  .hl-item strong{display:block;margin-bottom:2px;font-size:15px;color:var(--sumi);font-weight:500}
 
-  /* HIGHLIGHT LIST */
-  .hl-list { display: flex; flex-direction: column; gap: 7px; }
-  .hl-item {
-    background: var(--white);
-    border: 0.5px solid var(--border);
-    border-radius: 6px;
-    padding: 7px 10px;
-    font-size: 8px;
-    color: var(--t2);
-    line-height: 1.5;
-    border-left: 3px solid var(--yellow);
-  }
-  .hl-item strong { color: var(--t1); display: block; margin-bottom: 1px; font-size: 8.5px; }
+  /* pilares */
+  .pilar-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:var(--space-4);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-card)}
+  .pilar-top{display:flex;align-items:center;gap:var(--space-2);margin-bottom:4px;padding-bottom:var(--space-2);border-bottom:1px solid var(--piedra)}
+  .pilar-name{font-family:var(--font-display);font-size:17px;font-weight:500;color:var(--sumi)}
+  .pilar-tipo{font-size:13px;color:var(--tinta-suave)}
+  .pilar-metric{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2)}
+  .pilar-metric span{font-size:13px;color:var(--tinta-suave)}
+  .pilar-metric strong{font-size:15px;font-weight:500;color:var(--sumi)}
+  .pilar-metric strong.ctr{color:var(--sumi)}
+  .pilar-reco{margin-top:4px;padding:var(--space-2) 10px;background:var(--crema);border-radius:var(--radius-card);font-size:13px;line-height:1.45;color:var(--tinta-secundaria)}
+  .pilar-reco strong{color:var(--sumi);font-weight:500}
 
-  /* PILAR CARD */
-  .pilar-card {
-    background: var(--white);
-    border: 0.5px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .pilar-top {
-    display: flex; align-items: center; gap: 6px;
-    border-bottom: 0.5px solid #F0F0F0;
-    padding-bottom: 6px; margin-bottom: 4px;
-  }
-  .pilar-icon {
-    width: 28px; height: 28px;
-    background: var(--yellow);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; flex-shrink: 0;
-  }
-  .pilar-name { font-size: 9.5px; font-weight: 700; color: var(--t1); }
-  .pilar-tipo { font-size: 7.5px; color: var(--t3); }
-  .pilar-metric { display: flex; justify-content: space-between; align-items: center; }
-  .pilar-metric span { font-size: 7.5px; color: var(--t3); }
-  .pilar-metric strong { font-size: 10px; color: var(--t1); font-weight: 700; }
-  .pilar-metric strong.ctr { color: #1565C0; }
-  .pilar-reco {
-    background: #FFF8E1;
-    border-radius: 4px;
-    padding: 5px 7px;
-    font-size: 7.5px;
-    color: var(--t4);
-    line-height: 1.4;
-    margin-top: 3px;
-  }
-  .pilar-reco strong { color: var(--black); }
+  /* banda de lectura sobre oscuro */
+  .emotional-banner{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-4);padding:var(--space-4) var(--space-6);background:var(--negro-escena);border-radius:var(--radius-panel)}
+  .emotional-banner .eb-title{margin-bottom:4px;font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--sobre-oscuro-100)}
+  .emotional-banner .eb-body{font-size:14px;line-height:1.55;color:var(--sobre-oscuro-200)}
+  .emotional-banner .eb-body strong{font-weight:500}
+  .eb-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--space-2)}
+  .eb-tag{padding:1px 10px;border:1px solid rgba(247,246,242,.32);border-radius:var(--radius-pill);font-size:13px;font-weight:500;color:var(--sobre-oscuro-100);background:transparent}
 
-  /* EMOTIONAL BANNER */
-  .emotional-banner {
-    background: var(--black);
-    border-radius: 8px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 10px;
-  }
-  .emotional-banner .eb-icon {
-    font-size: 22px; flex-shrink: 0;
-  }
-  .emotional-banner .eb-text { }
-  .emotional-banner .eb-title {
-    color: var(--yellow);
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-  .emotional-banner .eb-body {
-    color: #ccc;
-    font-size: 8.5px;
-    line-height: 1.5;
-  }
-  .eb-tags { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
-  .eb-tag {
-    background: rgba(255,192,0,0.15);
-    color: var(--yellow);
-    border: 0.5px solid rgba(255,192,0,0.3);
-    border-radius: 20px;
-    padding: 2px 9px;
-    font-size: 7.5px;
-    font-weight: 600;
-  }
+  .var-up{color:var(--pos);font-weight:500}
+  .var-down{color:var(--neg);font-weight:500}
 
-  /* VAR BADGES */
-  .var-up { color: var(--green); font-weight: 700; }
-  .var-down { color: var(--red); font-weight: 700; }
+  /* barras de tendencia */
+  .trend-bar-wrap{display:flex;align-items:center;gap:var(--space-2)}
+  .trend-bar-bg{flex:1;height:10px;overflow:hidden;background:var(--crema);border:1px solid var(--piedra);border-radius:0}
+  .trend-bar-fill{height:100%;border-radius:0;background:var(--sumi)}
+  .trend-bar-fill.green{background:var(--pos)}
 
-  /* TREND BARS */
-  .trend-bar-wrap { display: flex; align-items: center; gap: 8px; }
-  .trend-bar-bg { flex: 1; background: #EEE; border-radius: 3px; height: 8px; overflow: hidden; }
-  .trend-bar-fill { height: 100%; border-radius: 3px; background: var(--yellow); }
-  .trend-bar-fill.green { background: var(--green); }
+  /* navegación entre diapositivas */
+  .nav-bar{position:sticky;top:var(--nav-height);z-index:9;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--space-2);width:100%;max-width:1200px;margin:var(--space-6) auto 0;padding:var(--space-2) var(--space-4);background:var(--washi-vidrio);-webkit-backdrop-filter:blur(var(--blur-header));backdrop-filter:blur(var(--blur-header));border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+  .nav-btn{min-height:36px;padding:4px 14px;border:1px solid var(--piedra-borde);border-radius:var(--radius-pill);background:var(--papel);color:var(--sumi);font-family:var(--font-body);font-size:14px;cursor:pointer;transition:background-color var(--duration-hover),border-color var(--duration-hover)}
+  .nav-btn:hover{border-color:var(--sumi)}
+  .nav-btn.active{background:var(--lima);border-color:var(--lima);color:var(--sumi);font-weight:500}
+  @media (pointer:coarse){.nav-btn{min-height:var(--target-min)}}
 
-  /* SLIDE NAV */
-  .nav-bar {
-    display: flex; gap: 8px; align-items: center;
-    background: #1A1A1A;
-    padding: 10px 16px;
-    border-radius: 30px;
-    position: sticky;
-    top: 16px;
-    z-index: 100;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 960px;
+  @media (max-width:900px){
+    .grid-3,.grid-4,.grid-5{grid-template-columns:1fr 1fr}
+    .slide [style*="grid-template-columns: repeat(4, 1fr)"],.slide [style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:1fr 1fr!important}
+    .slide [style*="grid-template-columns: repeat(3, 1fr)"],.slide [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:1fr!important}
   }
-  .nav-btn {
-    background: transparent;
-    border: 0.5px solid #555;
-    color: #aaa;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 9px;
-    cursor: pointer;
-    transition: all 0.2s;
+  @media (max-width:640px){
+    .bm-deck{padding:var(--space-4) var(--space-4) var(--space-12)}
+    .slide{min-height:0;padding:var(--space-4) var(--space-4) var(--space-10)}
+    .header-badge{margin-left:0}
+    .grid-2,.grid-3,.grid-4,.grid-5{grid-template-columns:1fr}
+    .slide [style*="grid-template-columns: repeat(4, 1fr)"],.slide [style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:1fr!important}
+    .nav-bar{position:static;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:var(--space-4);width:auto}
+    .nav-btn{flex:none}
+    .emotional-banner{flex-direction:column;align-items:flex-start}
   }
-  .nav-btn:hover, .nav-btn.active { background: var(--yellow); color: var(--black); border-color: var(--yellow); font-weight: 700; }
+  @media print{.ad-nav,.nav-bar{display:none}}
 </style>
 </head>
 <body>
 
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Baloto &middot; Benchmark de anuncios propios</i></a>
+  </nav>
+</header>
+
 <!-- NAV -->
-<div class="nav-bar">
+<div class="nav-bar" role="navigation" aria-label="Diapositivas">
   <button class="nav-btn" onclick="scrollToSlide('s1')">Portada</button>
   <button class="nav-btn" onclick="scrollToSlide('s2')">Overview</button>
   <button class="nav-btn" onclick="scrollToSlide('s3')">Formato</button>
@@ -337,43 +182,42 @@
   <button class="nav-btn" onclick="scrollToSlide('s9')">Conclusiones</button>
 </div>
 
+<div class="bm-deck">
 <!-- SLIDE 1 — PORTADA -->
 <div class="slide dark" id="s1" style="justify-content:center; min-height:540px;">
   <div style="position:absolute;top:14px;left:18px;right:18px;">
     <div class="header">
-      <div class="header-logo">A</div>
       <span class="header-title">ADCOM · <strong>Benchmark Digital Baloto</strong></span>
       <span class="header-badge">Febrero – Abril 2026</span>
     </div>
   </div>
   <div style="padding: 60px 0 20px; display:flex; flex-direction:column; justify-content:center; flex:1;">
-    <p style="color:var(--yellow); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px;">Análisis de Pauta Propia</p>
+    <p style="color:var(--sobre-oscuro-100); font-size:14px; font-weight:500; margin-bottom:16px;">Análisis de Pauta Propia</p>
     <div class="section-title" style="font-size:42px; margin:0 0 12px;">Benchmark de<br>Anuncios Propios</div>
     <div class="section-sub" style="font-size:16px;">Meta Ads · Enero – Mayo 2026</div>
     <div style="margin-top:32px; display:flex; gap:24px;">
       <div style="text-align:center;">
-        <div style="font-size:28px; font-weight:700; color:var(--yellow);">390</div>
-        <div style="font-size:9px; color:#aaa; margin-top:2px;">Anuncios analizados</div>
+        <div style="font-size:28px; font-weight:500; color:var(--sobre-oscuro-100);">390</div>
+        <div style="font-size:13px; color:var(--sobre-oscuro-200); margin-top:2px;">Anuncios analizados</div>
       </div>
-      <div style="width:1px; background:#333;"></div>
+      <div style="width:1px; background:rgba(247,246,242,.18);"></div>
       <div style="text-align:center;">
-        <div style="font-size:28px; font-weight:700; color:var(--yellow);">$372M</div>
-        <div style="font-size:9px; color:#aaa; margin-top:2px;">Inversión en pauta</div>
+        <div style="font-size:28px; font-weight:500; color:var(--sobre-oscuro-100);">$372M</div>
+        <div style="font-size:13px; color:var(--sobre-oscuro-200); margin-top:2px;">Inversión en pauta</div>
       </div>
-      <div style="width:1px; background:#333;"></div>
+      <div style="width:1px; background:rgba(247,246,242,.18);"></div>
       <div style="text-align:center;">
-        <div style="font-size:28px; font-weight:700; color:var(--yellow);">5</div>
-        <div style="font-size:9px; color:#aaa; margin-top:2px;">Formatos evaluados</div>
+        <div style="font-size:28px; font-weight:500; color:var(--sobre-oscuro-100);">5</div>
+        <div style="font-size:13px; color:var(--sobre-oscuro-200); margin-top:2px;">Formatos evaluados</div>
       </div>
     </div>
   </div>
-  <div class="slide-number" style="color:#555;">01 / 11</div>
+  <div class="slide-number" style="color:var(--sobre-oscuro-300);">01 / 11</div>
 </div>
 
 <!-- SLIDE 2 — OVERVIEW -->
 <div class="slide" id="s2">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Resumen Ejecutivo · <strong>Overview Feb–Abr 2026</strong></span>
     <span class="header-badge">Indicadores Clave</span>
   </div>
@@ -458,7 +302,6 @@
 <!-- SLIDE 3 — FORMATO -->
 <div class="slide" id="s3">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Rendimiento por <strong>Formato de Anuncio</strong></span>
     <span class="header-badge">5 Formatos</span>
   </div>
@@ -509,23 +352,23 @@
     </div>
     <div class="hl-list" style="justify-content:center;">
       <div class="hl-item">
-        <strong>🏆 Orgánico lidera en eficiencia</strong>
+        <strong>Orgánico lidera en eficiencia</strong>
         CTR 4.28% y CPC $127 — el más bajo de todos los formatos. Máximo rendimiento por peso invertido.
       </div>
       <div class="hl-item">
-        <strong>📦 Estático domina en volumen</strong>
+        <strong>Estático domina en volumen</strong>
         57% de los anuncios y 63% de las conversiones totales. El caballo de batalla de la cuenta.
       </div>
       <div class="hl-item">
-        <strong>🎬 Reel supera al Video en CTR</strong>
+        <strong>Reel supera al Video en CTR</strong>
         2.66% vs 1.70% con menor inversión. Formato en ascenso con alto potencial emocional.
       </div>
       <div class="hl-item">
-        <strong>⚠️ Carrusel, el menos eficiente</strong>
+        <strong>▲ Carrusel, el menos eficiente</strong>
         CPM 2x más caro ($9.633) y CTR más bajo (0.62%). Revisar si justifica inversión.
       </div>
-      <div class="hl-item" style="border-left-color: #1565C0; background:#E3F2FD;">
-        <strong style="color:#1565C0;">💡 Insight emocional</strong>
+      <div class="hl-item" style="border-left-color:var(--sumi); background:var(--crema);">
+        <strong style="color:var(--sumi);">Insight emocional</strong>
         Los formatos con mayor CTR (Orgánico, Reel) son los que más espacio dan al beneficio emocional — narrativa, aspiración, humor. El estático transaccional convierte en volumen pero a mayor costo.
       </div>
     </div>
@@ -541,7 +384,6 @@
 <!-- SLIDE 4 — OBJETIVO -->
 <div class="slide" id="s4">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Rendimiento por <strong>Objetivo de Campaña</strong></span>
     <span class="header-badge">3 Objetivos</span>
   </div>
@@ -592,19 +434,19 @@
     </table>
     <div class="hl-list">
       <div class="hl-item">
-        <strong>🏆 Vista de Página: el objetivo más eficiente</strong>
+        <strong>Vista de Página: el objetivo más eficiente</strong>
         CTR 4x más alto y CPC 7x más barato que Compra. Ideal para atraer tráfico frío con creatividades emocionales.
       </div>
       <div class="hl-item">
-        <strong>💰 Compra concentra el volumen</strong>
+        <strong>Compra concentra el volumen</strong>
         57% de la inversión y 89% de los resultados. El motor transaccional de la cuenta.
       </div>
       <div class="hl-item">
-        <strong>📋 Registro: el costo más alto</strong>
+        <strong>Registro: el costo más alto</strong>
         $2.130 por lead — 6x más caro que una vista de página. Revisar el funnel post-registro.
       </div>
-      <div class="hl-item" style="border-left-color: #1565C0; background:#E3F2FD;">
-        <strong style="color:#1565C0;">💡 Insight emocional</strong>
+      <div class="hl-item" style="border-left-color:var(--sumi); background:var(--crema);">
+        <strong style="color:var(--sumi);">Insight emocional</strong>
         Vista de Página funciona mejor con creatividades aspiracionales. El usuario que llega por emoción navega más y convierte mejor en pasos siguientes.
       </div>
     </div>
@@ -620,7 +462,6 @@
 <!-- SLIDE 5A — TOP POR OBJETIVO -->
 <div class="slide" id="s5a">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Top Anuncios por <strong>Objetivo</strong></span>
     <span class="header-badge">Mayor Volumen de Resultados</span>
   </div>
@@ -629,7 +470,7 @@
   <div class="grid-3" style="flex:1; gap:10px;">
     <!-- Compra -->
     <div style="display:flex; flex-direction:column; gap:0;">
-      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:9px; font-weight:700;">🛒 Compra — Top por Resultados</div>
+      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:13px; font-weight:500;">Compra — Top por Resultados</div>
       <table class="data-table" style="border-radius:0 0 6px 6px; overflow:hidden;">
         <thead><tr><th>#</th><th>Anuncio</th><th>Resultados</th><th class="yellow">CTR</th></tr></thead>
         <tbody>
@@ -643,7 +484,7 @@
     </div>
     <!-- Registro -->
     <div style="display:flex; flex-direction:column;">
-      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:9px; font-weight:700;">📋 Registro — Top por Resultados</div>
+      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:13px; font-weight:500;">Registro — Top por Resultados</div>
       <table class="data-table" style="border-radius:0 0 6px 6px; overflow:hidden;">
         <thead><tr><th>#</th><th>Anuncio</th><th>Resultados</th><th class="yellow">CTR</th></tr></thead>
         <tbody>
@@ -657,11 +498,11 @@
     </div>
     <!-- Vista -->
     <div style="display:flex; flex-direction:column;">
-      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:9px; font-weight:700;">👁️ Vista de Página — Top por Resultados</div>
+      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:13px; font-weight:500;">Vista de Página — Top por Resultados</div>
       <table class="data-table" style="border-radius:0 0 6px 6px; overflow:hidden;">
         <thead><tr><th>#</th><th>Anuncio</th><th>Resultados</th><th class="yellow">CTR</th></tr></thead>
         <tbody>
-          <tr class="highlight"><td>1</td><td>algoestapasando_reg.</td><td><strong>22.601</strong></td><td style="color:#1565C0; font-weight:700;">8.45%</td></tr>
+          <tr class="highlight"><td>1</td><td>algoestapasando_reg.</td><td><strong>22.601</strong></td><td style="color:var(--sumi); font-weight:500;">8.45%</td></tr>
           <tr><td>2</td><td>algoestapasando_14-11</td><td>10.569</td><td>6.30%</td></tr>
           <tr><td>3</td><td>ysiestaveztetocaati2</td><td>9.041</td><td>3.22%</td></tr>
           <tr><td>4</td><td>hazloporloquesueñas</td><td>7.483</td><td>2.16%</td></tr>
@@ -681,7 +522,6 @@
 <!-- SLIDE 5B — TOP POR FORMATO -->
 <div class="slide" id="s5b">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Top Anuncios por <strong>Formato</strong></span>
     <span class="header-badge">Mejor CTR por Formato</span>
   </div>
@@ -689,28 +529,28 @@
 
   <div class="grid-5" style="margin-bottom:10px;">
     <div class="card kpi-card">
-      <div class="kpi-val" style="font-size:14px; color:#1565C0;">14.01%</div>
-      <div class="kpi-label">🎬 Video</div>
+      <div class="kpi-val" style="font-size:14px; color:var(--sumi);">14.01%</div>
+      <div class="kpi-label">Video</div>
       <div class="kpi-sub">whatsapp_vermas<br>Objetivo: Compra</div>
     </div>
     <div class="card kpi-card">
-      <div class="kpi-val" style="font-size:14px; color:#1565C0;">8.45%</div>
-      <div class="kpi-label">📱 Reel</div>
+      <div class="kpi-val" style="font-size:14px; color:var(--sumi);">8.45%</div>
+      <div class="kpi-label">Reel</div>
       <div class="kpi-sub">algoestapasando<br>Objetivo: Vista pág.</div>
     </div>
     <div class="card kpi-card">
-      <div class="kpi-val" style="font-size:14px; color:#1565C0;">7.12%</div>
-      <div class="kpi-label">🖼️ Estático</div>
+      <div class="kpi-val" style="font-size:14px; color:var(--sumi);">7.12%</div>
+      <div class="kpi-label">Estático</div>
       <div class="kpi-sub">modomultiacti<br>Objetivo: Compra</div>
     </div>
     <div class="card kpi-card">
-      <div class="kpi-val" style="font-size:14px; color:#1565C0;">5.64%</div>
-      <div class="kpi-label">🌿 Orgánico</div>
+      <div class="kpi-val" style="font-size:14px; color:var(--sumi);">5.64%</div>
+      <div class="kpi-label">Orgánico</div>
       <div class="kpi-sub">telomereces_rest.<br>Objetivo: Compra</div>
     </div>
     <div class="card kpi-card">
       <div class="kpi-val" style="font-size:14px; color:var(--red);">0.66%</div>
-      <div class="kpi-label">🎠 Carrusel</div>
+      <div class="kpi-label">Carrusel</div>
       <div class="kpi-sub">triloto_lunes<br>Objetivo: Compra</div>
     </div>
   </div>
@@ -719,11 +559,11 @@
     <table class="data-table">
       <thead><tr><th>Formato</th><th class="yellow">CTR líder</th><th>Impresiones</th><th>Inversión</th><th>Resultados</th></tr></thead>
       <tbody>
-        <tr><td>🎬 Video</td><td style="color:#1565C0; font-weight:700;">14.01%</td><td>88 K</td><td>$589 K</td><td>5.830</td></tr>
-        <tr class="highlight"><td>📱 Reel</td><td style="color:#1565C0; font-weight:700;">8.45%</td><td>407 K</td><td>$638 K</td><td>22.601</td></tr>
-        <tr><td>🖼️ Estático</td><td>7.12%</td><td>66 K</td><td>$408 K</td><td>1.330</td></tr>
-        <tr><td>🌿 Orgánico</td><td>5.64%</td><td>297 K</td><td>$1.7 M</td><td>6.015</td></tr>
-        <tr><td>🎠 Carrusel</td><td style="color:var(--red);">0.66%</td><td>54 K</td><td>$490 K</td><td>1.043</td></tr>
+        <tr><td>Video</td><td style="color:var(--sumi); font-weight:500;">14.01%</td><td>88 K</td><td>$589 K</td><td>5.830</td></tr>
+        <tr class="highlight"><td>Reel</td><td style="color:var(--sumi); font-weight:500;">8.45%</td><td>407 K</td><td>$638 K</td><td>22.601</td></tr>
+        <tr><td>Estático</td><td>7.12%</td><td>66 K</td><td>$408 K</td><td>1.330</td></tr>
+        <tr><td>Orgánico</td><td>5.64%</td><td>297 K</td><td>$1.7 M</td><td>6.015</td></tr>
+        <tr><td>Carrusel</td><td style="color:var(--red);">0.66%</td><td>54 K</td><td>$490 K</td><td>1.043</td></tr>
       </tbody>
     </table>
     <div class="hl-list">
@@ -735,8 +575,8 @@
         <strong>Carrusel: revisar su rol en la estrategia</strong>
         CTR 0.66% vs 8.45% del reel líder. 12x menos eficiente en clics con inversión similar.
       </div>
-      <div class="hl-item" style="border-left-color: #1565C0; background:#E3F2FD;">
-        <strong style="color:#1565C0;">💡 Insight emocional</strong>
+      <div class="hl-item" style="border-left-color:var(--sumi); background:var(--crema);">
+        <strong style="color:var(--sumi);">Insight emocional</strong>
         Los formatos con narrativa (Reel, Orgánico) superan a los formatos estáticos en CTR. El movimiento y la historia activan la respuesta emocional.
       </div>
     </div>
@@ -752,7 +592,6 @@
 <!-- SLIDE 5C — TOP CTR GLOBAL -->
 <div class="slide" id="s5c">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Top 10 Anuncios por <strong>CTR Global</strong></span>
     <span class="header-badge">Mín. 50K Impresiones</span>
   </div>
@@ -773,25 +612,25 @@
     </thead>
     <tbody>
       <tr class="highlight">
-        <td>🥇</td>
+        <td>Primero</td>
         <td>algoestapasando_registrate</td>
         <td><span class="badge badge-blue">Reel</span></td>
         <td><span class="badge badge-gray">Vista pág.</span></td>
-        <td style="color:#1565C0; font-weight:700;">8.45%</td>
+        <td style="color:var(--sumi); font-weight:500;">8.45%</td>
         <td>407 K</td><td>$638 K</td><td>22.601</td>
       </tr>
       <tr>
-        <td>🥈</td><td>modomultiacti</td>
+        <td>Segundo</td><td>modomultiacti</td>
         <td><span class="badge badge-gray">Estático</span></td>
         <td><span class="badge badge-yellow">Compra</span></td>
-        <td style="font-weight:700;">7.12%</td>
+        <td style="font-weight:500;">7.12%</td>
         <td>66 K</td><td>$408 K</td><td>1.330</td>
       </tr>
       <tr>
-        <td>🥉</td><td>algoestapasando_14-11</td>
+        <td>Tercero</td><td>algoestapasando_14-11</td>
         <td><span class="badge badge-blue">Reel</span></td>
         <td><span class="badge badge-gray">Vista pág.</span></td>
-        <td style="font-weight:700;">6.30%</td>
+        <td style="font-weight:500;">6.30%</td>
         <td>263 K</td><td>$522 K</td><td>10.569</td>
       </tr>
       <tr><td>4</td><td>telomereces_restaurante</td><td><span class="badge badge-green">Orgánico</span></td><td><span class="badge badge-yellow">Compra</span></td><td>5.64%</td><td>297 K</td><td>$1.7 M</td><td>6.015</td></tr>
@@ -813,7 +652,6 @@
 <!-- SLIDE 6 — MENSAJES / PILARES -->
 <div class="slide" id="s6">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Análisis de <strong>Mensaje y Pilar Creativo</strong></span>
     <span class="header-badge">7 Creativos Agrupados</span>
   </div>
@@ -821,10 +659,9 @@
 
   <!-- Emotional banner -->
   <div class="emotional-banner">
-    <div class="eb-icon">💡</div>
     <div class="eb-text">
       <div class="eb-title">Insight transversal: incorporar beneficios emocionales a futuras piezas</div>
-      <div class="eb-body">Los anuncios con mayor CTR tienen en común un <strong style="color:var(--yellow)">beneficio emocional claro</strong>: aspiración, humor, pertenencia o urgencia afectiva. Las futuras piezas deben conectar primero emocionalmente antes de comunicar el producto o la oferta.</div>
+      <div class="eb-body">Los anuncios con mayor CTR tienen en común un <strong style="color:var(--sobre-oscuro-100)">beneficio emocional claro</strong>: aspiración, humor, pertenencia o urgencia afectiva. Las futuras piezas deben conectar primero emocionalmente antes de comunicar el producto o la oferta.</div>
       <div class="eb-tags">
         <span class="eb-tag">Aspiración</span>
         <span class="eb-tag">Humor / Entretenimiento</span>
@@ -839,7 +676,6 @@
     <!-- Entretenimiento -->
     <div class="pilar-card">
       <div class="pilar-top">
-        <div class="pilar-icon">🎭</div>
         <div>
           <div class="pilar-name">Entretenimiento</div>
           <div class="pilar-tipo">Presentadora · Narrativa</div>
@@ -854,7 +690,6 @@
     <!-- Te lo mereces carros -->
     <div class="pilar-card">
       <div class="pilar-top">
-        <div class="pilar-icon">🚗</div>
         <div>
           <div class="pilar-name">Te lo mereces</div>
           <div class="pilar-tipo">Aspiracional · Carros</div>
@@ -869,7 +704,6 @@
     <!-- Te lo mereces restaurante -->
     <div class="pilar-card">
       <div class="pilar-top">
-        <div class="pilar-icon">🍽️</div>
         <div>
           <div class="pilar-name">Te lo mereces</div>
           <div class="pilar-tipo">Aspiracional · Restaurante</div>
@@ -884,7 +718,6 @@
     <!-- Te lo mereces entrenar -->
     <div class="pilar-card">
       <div class="pilar-top">
-        <div class="pilar-icon">💪</div>
         <div>
           <div class="pilar-name">Te lo mereces</div>
           <div class="pilar-tipo">Aspiracional · Entrenar</div>
@@ -902,7 +735,6 @@
     <!-- Más oportunidades -->
     <div class="pilar-card">
       <div class="pilar-top">
-        <div class="pilar-icon">🔄</div>
         <div>
           <div class="pilar-name">Más Oportunidades</div>
           <div class="pilar-tipo">Transaccional</div>
@@ -915,7 +747,6 @@
     <!-- Urgencia acumulado -->
     <div class="pilar-card">
       <div class="pilar-top">
-        <div class="pilar-icon">⚡</div>
         <div>
           <div class="pilar-name">Urgencia Acumulado</div>
           <div class="pilar-tipo">Urgencia</div>
@@ -928,7 +759,6 @@
     <!-- Seguir intentando -->
     <div class="pilar-card">
       <div class="pilar-top">
-        <div class="pilar-icon">🔁</div>
         <div>
           <div class="pilar-name">Seguir Intentando</div>
           <div class="pilar-tipo">Urgencia · Retención</div>
@@ -946,7 +776,6 @@
 <!-- SLIDE 7 — TENDENCIA -->
 <div class="slide" id="s7">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Tendencia Mensual · <strong>Inversión vs. Resultados</strong></span>
     <span class="header-badge">Enero – Abril 2026</span>
   </div>
@@ -983,19 +812,19 @@
     </div>
     <div class="hl-list" style="justify-content:center;">
       <div class="hl-item">
-        <strong>Feb vs Ene: inversión +266%, resultados +89% ⚠️</strong>
+        <strong>Feb vs Ene: inversión +266%, resultados +89% ▲</strong>
         La inversión creció 3x más rápido que los resultados. Inicio de campaña con alto costo de aprendizaje.
       </div>
       <div class="hl-item">
-        <strong>Mar vs Feb: inversión +81%, resultados +25% ⚠️</strong>
+        <strong>Mar vs Feb: inversión +81%, resultados +25% ▲</strong>
         Escala sin eficiencia proporcional. Mes de mayor volumen absoluto.
       </div>
       <div class="hl-item">
-        <strong style="color:var(--green);">Abr vs Mar: inversión -33%, resultados -18% ✅</strong>
+        <strong style="color:var(--green);">Abr vs Mar: inversión -33%, resultados -18% √</strong>
         La caída de resultados fue menor que la caída de inversión. Señal de optimización real.
       </div>
-      <div class="hl-item" style="border-left-color: #1565C0; background:#E3F2FD;">
-        <strong style="color:#1565C0;">💡 Insight emocional</strong>
+      <div class="hl-item" style="border-left-color:var(--sumi); background:var(--crema);">
+        <strong style="color:var(--sumi);">Insight emocional</strong>
         Abril mantuvo eficiencia porque las piezas con mayor beneficio emocional (Te lo mereces, Entretenimiento) siguieron activas y maduras.
       </div>
     </div>
@@ -1011,7 +840,6 @@
 <!-- SLIDE 8 — MARZO COMPARATIVA -->
 <div class="slide" id="s8">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Comparativa Interna · <strong>Tanda Marzo 2026</strong></span>
     <span class="header-badge">Sin Campaña de Acumulado</span>
   </div>
@@ -1020,11 +848,11 @@
   <div class="grid-3" style="gap:10px; flex:1;">
     <!-- Top CTR -->
     <div>
-      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:9px; font-weight:700; display:flex; align-items:center; gap:6px;"><span style="background:var(--yellow); color:var(--black); border-radius:4px; padding:1px 6px;">CTR</span> Top 5 por CTR</div>
+      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:13px; font-weight:500; display:flex; align-items:center; gap:6px;"><span style="background:var(--papel); color:var(--sumi); border-radius:4px; padding:1px 6px;">CTR</span> Top 5 por CTR</div>
       <table class="data-table">
         <thead><tr><th>#</th><th>Anuncio</th><th>Formato</th><th class="yellow">CTR</th><th>CPR</th></tr></thead>
         <tbody>
-          <tr class="highlight"><td>1</td><td>dostiposdepersonas_reg.</td><td><span class="badge badge-blue">Reel</span></td><td style="color:#1565C0; font-weight:700;">11.01%</td><td>$39</td></tr>
+          <tr class="highlight"><td>1</td><td>dostiposdepersonas_reg.</td><td><span class="badge badge-blue">Reel</span></td><td style="color:var(--sumi); font-weight:500;">11.01%</td><td>$39</td></tr>
           <tr><td>2</td><td>dostiposdepersonas_14-11</td><td><span class="badge badge-blue">Reel</span></td><td>6.65%</td><td>$67</td></tr>
           <tr><td>3</td><td>modomultiacti</td><td><span class="badge badge-gray">Estático</span></td><td>6.32%</td><td>$233</td></tr>
           <tr><td>4</td><td>activaelmodoexc</td><td><span class="badge badge-gray">Estático</span></td><td>4.09%</td><td>$38</td></tr>
@@ -1034,7 +862,7 @@
     </div>
     <!-- Top Resultados -->
     <div>
-      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:9px; font-weight:700; display:flex; align-items:center; gap:6px;"><span style="background:var(--yellow); color:var(--black); border-radius:4px; padding:1px 6px;">Vol.</span> Top 5 por Resultados</div>
+      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:13px; font-weight:500; display:flex; align-items:center; gap:6px;"><span style="background:var(--papel); color:var(--sumi); border-radius:4px; padding:1px 6px;">Vol.</span> Top 5 por Resultados</div>
       <table class="data-table">
         <thead><tr><th>#</th><th>Anuncio</th><th>Formato</th><th class="yellow">Resultados</th><th>CTR</th></tr></thead>
         <tbody>
@@ -1048,12 +876,12 @@
     </div>
     <!-- Top CPR -->
     <div>
-      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:9px; font-weight:700; display:flex; align-items:center; gap:6px;"><span style="background:var(--green); color:#fff; border-radius:4px; padding:1px 6px;">$</span> Top 5 más Eficientes (CPR)</div>
+      <div style="background:var(--black); color:#fff; padding:6px 10px; border-radius:6px 6px 0 0; font-size:13px; font-weight:500; display:flex; align-items:center; gap:6px;"><span style="background:var(--green); color:#fff; border-radius:4px; padding:1px 6px;">$</span> Top 5 más Eficientes (CPR)</div>
       <table class="data-table">
         <thead><tr><th>#</th><th>Anuncio</th><th>Formato</th><th class="yellow">CPR</th><th>CTR</th></tr></thead>
         <tbody>
-          <tr class="highlight-green"><td>1</td><td>dostiposdepersonas_reg.</td><td><span class="badge badge-blue">Reel</span></td><td style="color:var(--green); font-weight:700;"><strong>$39</strong></td><td>11.01%</td></tr>
-          <tr class="highlight-green"><td>2</td><td>activaelmodoexc</td><td><span class="badge badge-gray">Estático</span></td><td style="color:var(--green); font-weight:700;"><strong>$38</strong></td><td>4.09%</td></tr>
+          <tr class="highlight-green"><td>1</td><td>dostiposdepersonas_reg.</td><td><span class="badge badge-blue">Reel</span></td><td style="color:var(--green); font-weight:500;"><strong>$39</strong></td><td>11.01%</td></tr>
+          <tr class="highlight-green"><td>2</td><td>activaelmodoexc</td><td><span class="badge badge-gray">Estático</span></td><td style="color:var(--green); font-weight:500;"><strong>$38</strong></td><td>4.09%</td></tr>
           <tr><td>3</td><td>ysiestaveztetocaati2</td><td><span class="badge badge-gray">Estático</span></td><td>$120</td><td>3.09%</td></tr>
           <tr><td>4</td><td>telomereces_selfie</td><td><span class="badge badge-green">Orgánico</span></td><td>$247</td><td>3.06%</td></tr>
           <tr><td>5</td><td>telomereces_entrenar</td><td><span class="badge badge-gray">Video</span></td><td>$238</td><td>3.61%</td></tr>
@@ -1072,7 +900,6 @@
 <!-- SLIDE PREVIEWS — TOP ANUNCIOS -->
 <div class="slide" id="sp" style="min-height:600px;">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Vista Previa · <strong>Top Anuncios por CTR</strong></span>
     <span class="header-badge">7 Creativos · Meta Ads</span>
   </div>
@@ -1084,21 +911,20 @@
     <a href="https://fb.me/adspreview/facebook/24XcT0SElbjCljt" target="_blank" style="text-decoration:none;">
       <div class="card" style="cursor:pointer; transition: transform 0.15s; height:100%;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
         <div style="background:var(--black); border-radius:6px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin-bottom:10px; position:relative; overflow:hidden;">
-          <div style="position:absolute; top:6px; left:6px; background:var(--yellow); color:var(--black); font-size:7px; font-weight:700; padding:2px 7px; border-radius:10px;">🥇 CTR 8.45%</div>
-          <div style="font-size:28px;">🎭</div>
-          <div style="color:#fff; font-size:8px; font-weight:600;">Ver en Meta →</div>
+          <div style="position:absolute; top:6px; left:6px; background:var(--papel); color:var(--sumi); font-size:12px; font-weight:500; padding:2px 7px; border-radius:999px;">Primero · CTR 8.45%</div>
+          <div style="color:#fff; font-size:13px; font-weight:500;">Ver en Meta →</div>
         </div>
-        <div style="font-size:9px; font-weight:700; color:var(--t1); margin-bottom:3px;">algo_esta_pasando</div>
+        <div style="font-size:13px; font-weight:500; color:var(--t1); margin-bottom:3px;">algo_esta_pasando</div>
         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
           <span class="badge badge-blue">Reel</span>
           <span class="badge badge-gray">Vista pág.</span>
         </div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Entretenimiento</div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Acumulado más grande de Colombia</div>
-        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:0.5px solid var(--border);">
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:#1565C0;">8.45%</div><div style="font-size:7px; color:var(--t3);">CTR</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">33.170</div><div style="font-size:7px; color:var(--t3);">Resultados</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--green);">$35</div><div style="font-size:7px; color:var(--t3);">CPR</div></div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Entretenimiento</div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Acumulado más grande de Colombia</div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--sumi);">8.45%</div><div style="font-size:12px; color:var(--t3);">CTR</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">33.170</div><div style="font-size:12px; color:var(--t3);">Resultados</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--green);">$35</div><div style="font-size:12px; color:var(--t3);">CPR</div></div>
         </div>
       </div>
     </a>
@@ -1107,21 +933,20 @@
     <a href="https://fb.me/adspreview/facebook/256G4ySUs138wSR" target="_blank" style="text-decoration:none;">
       <div class="card" style="cursor:pointer; transition: transform 0.15s; height:100%;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
         <div style="background:var(--black); border-radius:6px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin-bottom:10px; position:relative; overflow:hidden;">
-          <div style="position:absolute; top:6px; left:6px; background:var(--yellow); color:var(--black); font-size:7px; font-weight:700; padding:2px 7px; border-radius:10px;">CTR 5.64%</div>
-          <div style="font-size:28px;">🍽️</div>
-          <div style="color:#fff; font-size:8px; font-weight:600;">Ver en Meta →</div>
+          <div style="position:absolute; top:6px; left:6px; background:var(--papel); color:var(--sumi); font-size:12px; font-weight:500; padding:2px 7px; border-radius:999px;">CTR 5.64%</div>
+          <div style="color:#fff; font-size:13px; font-weight:500;">Ver en Meta →</div>
         </div>
-        <div style="font-size:9px; font-weight:700; color:var(--t1); margin-bottom:3px;">telomereces_restaurante</div>
+        <div style="font-size:13px; font-weight:500; color:var(--t1); margin-bottom:3px;">telomereces_restaurante</div>
         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
           <span class="badge badge-green">Orgánico</span>
           <span class="badge badge-yellow">Compra</span>
         </div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Te lo mereces</div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Aspiracional · Restaurante</div>
-        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:0.5px solid var(--border);">
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:#1565C0;">5.64%</div><div style="font-size:7px; color:var(--t3);">CTR</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">6.015</div><div style="font-size:7px; color:var(--t3);">Resultados</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--green);">$290</div><div style="font-size:7px; color:var(--t3);">CPR</div></div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Te lo mereces</div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Aspiracional · Restaurante</div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--sumi);">5.64%</div><div style="font-size:12px; color:var(--t3);">CTR</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">6.015</div><div style="font-size:12px; color:var(--t3);">Resultados</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--green);">$290</div><div style="font-size:12px; color:var(--t3);">CPR</div></div>
         </div>
       </div>
     </a>
@@ -1130,21 +955,20 @@
     <a href="https://fb.me/adspreview/facebook/253rIZx52m6TuSk" target="_blank" style="text-decoration:none;">
       <div class="card" style="cursor:pointer; transition: transform 0.15s; height:100%;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
         <div style="background:var(--black); border-radius:6px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin-bottom:10px; position:relative; overflow:hidden;">
-          <div style="position:absolute; top:6px; left:6px; background:var(--yellow); color:var(--black); font-size:7px; font-weight:700; padding:2px 7px; border-radius:10px;">CTR 5.44%</div>
-          <div style="font-size:28px;">🔄</div>
-          <div style="color:#fff; font-size:8px; font-weight:600;">Ver en Meta →</div>
+          <div style="position:absolute; top:6px; left:6px; background:var(--papel); color:var(--sumi); font-size:12px; font-weight:500; padding:2px 7px; border-radius:999px;">CTR 5.44%</div>
+          <div style="color:#fff; font-size:13px; font-weight:500;">Ver en Meta →</div>
         </div>
-        <div style="font-size:9px; font-weight:700; color:var(--t1); margin-bottom:3px;">modomultiacti</div>
+        <div style="font-size:13px; font-weight:500; color:var(--t1); margin-bottom:3px;">modomultiacti</div>
         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
           <span class="badge badge-gray">Estático</span>
           <span class="badge badge-yellow">Compra</span>
         </div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Más oportunidades</div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Transaccional</div>
-        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:0.5px solid var(--border);">
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:#1565C0;">5.44%</div><div style="font-size:7px; color:var(--t3);">CTR</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">2.547</div><div style="font-size:7px; color:var(--t3);">Resultados</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">$340</div><div style="font-size:7px; color:var(--t3);">CPR</div></div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Más oportunidades</div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Transaccional</div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--sumi);">5.44%</div><div style="font-size:12px; color:var(--t3);">CTR</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">2.547</div><div style="font-size:12px; color:var(--t3);">Resultados</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">$340</div><div style="font-size:12px; color:var(--t3);">CPR</div></div>
         </div>
       </div>
     </a>
@@ -1153,21 +977,20 @@
     <a href="https://fb.me/adspreview/facebook/1U8WvgJjDNNSKeQ" target="_blank" style="text-decoration:none;">
       <div class="card" style="cursor:pointer; transition: transform 0.15s; height:100%;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
         <div style="background:var(--black); border-radius:6px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin-bottom:10px; position:relative; overflow:hidden;">
-          <div style="position:absolute; top:6px; left:6px; background:var(--yellow); color:var(--black); font-size:7px; font-weight:700; padding:2px 7px; border-radius:10px;">CTR 5.11%</div>
-          <div style="font-size:28px;">⚡</div>
-          <div style="color:#fff; font-size:8px; font-weight:600;">Ver en Meta →</div>
+          <div style="position:absolute; top:6px; left:6px; background:var(--papel); color:var(--sumi); font-size:12px; font-weight:500; padding:2px 7px; border-radius:999px;">CTR 5.11%</div>
+          <div style="color:#fff; font-size:13px; font-weight:500;">Ver en Meta →</div>
         </div>
-        <div style="font-size:9px; font-weight:700; color:var(--t1); margin-bottom:3px;">millonesenjuego_jugar</div>
+        <div style="font-size:13px; font-weight:500; color:var(--t1); margin-bottom:3px;">millonesenjuego_jugar</div>
         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
           <span class="badge badge-gray">Estático</span>
           <span class="badge badge-yellow">Compra</span>
         </div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Urgencia acumulado</div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Millones en juego</div>
-        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:0.5px solid var(--border);">
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:#1565C0;">5.11%</div><div style="font-size:7px; color:var(--t3);">CTR</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">2.104</div><div style="font-size:7px; color:var(--t3);">Resultados</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">$374</div><div style="font-size:7px; color:var(--t3);">CPR</div></div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Urgencia acumulado</div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Millones en juego</div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--sumi);">5.11%</div><div style="font-size:12px; color:var(--t3);">CTR</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">2.104</div><div style="font-size:12px; color:var(--t3);">Resultados</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">$374</div><div style="font-size:12px; color:var(--t3);">CPR</div></div>
         </div>
       </div>
     </a>
@@ -1176,21 +999,20 @@
     <a href="https://fb.me/adspreview/facebook/225knipZmKyHtWP" target="_blank" style="text-decoration:none;">
       <div class="card" style="cursor:pointer; transition: transform 0.15s; height:100%;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
         <div style="background:var(--black); border-radius:6px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin-bottom:10px; position:relative; overflow:hidden;">
-          <div style="position:absolute; top:6px; left:6px; background:var(--yellow); color:var(--black); font-size:7px; font-weight:700; padding:2px 7px; border-radius:10px;">CTR 4.84%</div>
-          <div style="font-size:28px;">🔁</div>
-          <div style="color:#fff; font-size:8px; font-weight:600;">Ver en Meta →</div>
+          <div style="position:absolute; top:6px; left:6px; background:var(--papel); color:var(--sumi); font-size:12px; font-weight:500; padding:2px 7px; border-radius:999px;">CTR 4.84%</div>
+          <div style="color:#fff; font-size:13px; font-weight:500;">Ver en Meta →</div>
         </div>
-        <div style="font-size:9px; font-weight:700; color:var(--t1); margin-bottom:3px;">sigueparticipando</div>
+        <div style="font-size:13px; font-weight:500; color:var(--t1); margin-bottom:3px;">sigueparticipando</div>
         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
           <span class="badge badge-gray">Estático</span>
           <span class="badge badge-yellow">Compra</span>
         </div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Seguir intentando</div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Urgencia · Retención</div>
-        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:0.5px solid var(--border);">
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:#1565C0;">4.84%</div><div style="font-size:7px; color:var(--t3);">CTR</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">4.501</div><div style="font-size:7px; color:var(--t3);">Resultados</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">$378</div><div style="font-size:7px; color:var(--t3);">CPR</div></div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Seguir intentando</div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Urgencia · Retención</div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--sumi);">4.84%</div><div style="font-size:12px; color:var(--t3);">CTR</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">4.501</div><div style="font-size:12px; color:var(--t3);">Resultados</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">$378</div><div style="font-size:12px; color:var(--t3);">CPR</div></div>
         </div>
       </div>
     </a>
@@ -1199,21 +1021,20 @@
     <a href="https://fb.me/adspreview/facebook/1QEXI2cTWwdxN6s" target="_blank" style="text-decoration:none;">
       <div class="card" style="cursor:pointer; transition: transform 0.15s; height:100%;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
         <div style="background:var(--black); border-radius:6px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin-bottom:10px; position:relative; overflow:hidden;">
-          <div style="position:absolute; top:6px; left:6px; background:var(--yellow); color:var(--black); font-size:7px; font-weight:700; padding:2px 7px; border-radius:10px;">CTR 4.53%</div>
-          <div style="font-size:28px;">🚗</div>
-          <div style="color:#fff; font-size:8px; font-weight:600;">Ver en Meta →</div>
+          <div style="position:absolute; top:6px; left:6px; background:var(--papel); color:var(--sumi); font-size:12px; font-weight:500; padding:2px 7px; border-radius:999px;">CTR 4.53%</div>
+          <div style="color:#fff; font-size:13px; font-weight:500;">Ver en Meta →</div>
         </div>
-        <div style="font-size:9px; font-weight:700; color:var(--t1); margin-bottom:3px;">telomereces_carros</div>
+        <div style="font-size:13px; font-weight:500; color:var(--t1); margin-bottom:3px;">telomereces_carros</div>
         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
           <span class="badge badge-gray">Video</span>
           <span class="badge badge-yellow">Compra</span>
         </div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Te lo mereces</div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Aspiracional · Carros</div>
-        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:0.5px solid var(--border);">
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:#1565C0;">4.53%</div><div style="font-size:7px; color:var(--t3);">CTR</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">1.609</div><div style="font-size:7px; color:var(--t3);">Resultados</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">$359</div><div style="font-size:7px; color:var(--t3);">CPR</div></div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Te lo mereces</div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Aspiracional · Carros</div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--sumi);">4.53%</div><div style="font-size:12px; color:var(--t3);">CTR</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">1.609</div><div style="font-size:12px; color:var(--t3);">Resultados</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">$359</div><div style="font-size:12px; color:var(--t3);">CPR</div></div>
         </div>
       </div>
     </a>
@@ -1222,35 +1043,34 @@
     <a href="https://fb.me/adspreview/facebook/2ds39Q5ETB7TDJd" target="_blank" style="text-decoration:none;">
       <div class="card" style="cursor:pointer; transition: transform 0.15s; height:100%;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
         <div style="background:var(--black); border-radius:6px; height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; margin-bottom:10px; position:relative; overflow:hidden;">
-          <div style="position:absolute; top:6px; left:6px; background:var(--yellow); color:var(--black); font-size:7px; font-weight:700; padding:2px 7px; border-radius:10px;">CTR 3.61%</div>
-          <div style="font-size:28px;">💪</div>
-          <div style="color:#fff; font-size:8px; font-weight:600;">Ver en Meta →</div>
+          <div style="position:absolute; top:6px; left:6px; background:var(--papel); color:var(--sumi); font-size:12px; font-weight:500; padding:2px 7px; border-radius:999px;">CTR 3.61%</div>
+          <div style="color:#fff; font-size:13px; font-weight:500;">Ver en Meta →</div>
         </div>
-        <div style="font-size:9px; font-weight:700; color:var(--t1); margin-bottom:3px;">telomereces_entrenar</div>
+        <div style="font-size:13px; font-weight:500; color:var(--t1); margin-bottom:3px;">telomereces_entrenar</div>
         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
           <span class="badge badge-gray">Video</span>
           <span class="badge badge-yellow">Compra</span>
         </div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Te lo mereces</div>
-        <div style="font-size:7.5px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Aspiracional · Entrenar</div>
-        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:0.5px solid var(--border);">
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:#1565C0;">3.61%</div><div style="font-size:7px; color:var(--t3);">CTR</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--t1);">1.784</div><div style="font-size:7px; color:var(--t3);">Resultados</div></div>
-          <div style="text-align:center;"><div style="font-size:11px; font-weight:700; color:var(--green);">$238</div><div style="font-size:7px; color:var(--t3);">CPR</div></div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Pilar:</strong> Te lo mereces</div>
+        <div style="font-size:12px; color:var(--t3); margin-bottom:4px;"><strong style="color:var(--t2);">Mensaje:</strong> Aspiracional · Entrenar</div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--sumi);">3.61%</div><div style="font-size:12px; color:var(--t3);">CTR</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--t1);">1.784</div><div style="font-size:12px; color:var(--t3);">Resultados</div></div>
+          <div style="text-align:center;"><div style="font-size:14px; font-weight:500; color:var(--green);">$238</div><div style="font-size:12px; color:var(--t3);">CPR</div></div>
         </div>
       </div>
     </a>
 
     <!-- Insight card -->
-    <div style="background:var(--black); border-radius:8px; padding:14px; display:flex; flex-direction:column; gap:10px; justify-content:center;">
-      <div style="color:var(--yellow); font-size:11px; font-weight:700;">💡 Patrón de los top anuncios</div>
-      <div style="color:#ccc; font-size:8px; line-height:1.6;">Los 7 creativos con mejor CTR comparten estas características:</div>
+    <div style="background:var(--black); border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:10px; justify-content:center;">
+      <div style="color:var(--sobre-oscuro-100); font-size:14px; font-weight:500;">Patrón de los top anuncios</div>
+      <div style="color:var(--sobre-oscuro-200); font-size:13px; line-height:1.6;">Los 7 creativos con mejor CTR comparten estas características:</div>
       <div style="display:flex; flex-direction:column; gap:6px;">
-        <div style="background:rgba(255,192,0,0.1); border:0.5px solid rgba(255,192,0,0.3); border-radius:6px; padding:6px 9px; font-size:8px; color:#FFC000; font-weight:600;">✓ Beneficio emocional explícito</div>
-        <div style="background:rgba(255,192,0,0.1); border:0.5px solid rgba(255,192,0,0.3); border-radius:6px; padding:6px 9px; font-size:8px; color:#FFC000; font-weight:600;">✓ Narrativa o contexto aspiracional</div>
-        <div style="background:rgba(255,192,0,0.1); border:0.5px solid rgba(255,192,0,0.3); border-radius:6px; padding:6px 9px; font-size:8px; color:#FFC000; font-weight:600;">✓ Formato Reel u Orgánico</div>
-        <div style="background:rgba(255,192,0,0.1); border:0.5px solid rgba(255,192,0,0.3); border-radius:6px; padding:6px 9px; font-size:8px; color:#FFC000; font-weight:600;">✓ CTA natural dentro del contexto</div>
-        <div style="background:rgba(255,192,0,0.1); border:0.5px solid rgba(255,192,0,0.3); border-radius:6px; padding:6px 9px; font-size:8px; color:#FFC000; font-weight:600;">✓ Sueño concreto y tangible</div>
+        <div style="background:rgba(247,246,242,.06); border:1px solid rgba(247,246,242,.18); border-radius:6px; padding:6px 9px; font-size:13px; color:var(--sobre-oscuro-100); font-weight:500;">√ Beneficio emocional explícito</div>
+        <div style="background:rgba(247,246,242,.06); border:1px solid rgba(247,246,242,.18); border-radius:6px; padding:6px 9px; font-size:13px; color:var(--sobre-oscuro-100); font-weight:500;">√ Narrativa o contexto aspiracional</div>
+        <div style="background:rgba(247,246,242,.06); border:1px solid rgba(247,246,242,.18); border-radius:6px; padding:6px 9px; font-size:13px; color:var(--sobre-oscuro-100); font-weight:500;">√ Formato Reel u Orgánico</div>
+        <div style="background:rgba(247,246,242,.06); border:1px solid rgba(247,246,242,.18); border-radius:6px; padding:6px 9px; font-size:13px; color:var(--sobre-oscuro-100); font-weight:500;">√ CTA natural dentro del contexto</div>
+        <div style="background:rgba(247,246,242,.06); border:1px solid rgba(247,246,242,.18); border-radius:6px; padding:6px 9px; font-size:13px; color:var(--sobre-oscuro-100); font-weight:500;">√ Sueño concreto y tangible</div>
       </div>
     </div>
 
@@ -1266,7 +1086,6 @@
 <!-- SLIDE 9 — CONCLUSIONES -->
 <div class="slide" id="s9">
   <div class="header">
-    <div class="header-logo">A</div>
     <span class="header-title">Conclusiones y <strong>Recomendaciones</strong></span>
     <span class="header-badge">Próximos Pasos</span>
   </div>
@@ -1274,10 +1093,9 @@
 
   <!-- Insight emocional destacado -->
   <div class="emotional-banner" style="margin-bottom:12px;">
-    <div class="eb-icon">🎯</div>
     <div class="eb-text">
       <div class="eb-title">Lineamiento estratégico: el beneficio emocional debe ser el punto de partida creativo</div>
-      <div class="eb-body">El análisis demuestra que los anuncios con <strong style="color:var(--yellow)">mayor CTR y menor CPR son consistentemente los que conectan primero emocionalmente</strong> antes de comunicar el producto. Las futuras piezas deben incorporar un beneficio emocional explícito: ¿qué siente el usuario al ganar? ¿Qué sueño concreto se cumple?</div>
+      <div class="eb-body">El análisis demuestra que los anuncios con <strong style="color:var(--sobre-oscuro-100)">mayor CTR y menor CPR son consistentemente los que conectan primero emocionalmente</strong> antes de comunicar el producto. Las futuras piezas deben incorporar un beneficio emocional explícito: ¿qué siente el usuario al ganar? ¿Qué sueño concreto se cumple?</div>
     </div>
   </div>
 
@@ -1313,14 +1131,21 @@
         <strong>7. Mantener el estático como base, potenciar con emoción</strong>
         El estático convierte en volumen pero a mayor costo. Probar versiones A/B añadiendo un beneficio emocional al mensaje transaccional.
       </div>
-      <div class="hl-item" style="border-left-color: var(--yellow); background:#FFF8E1;">
-        <strong>🏆 La fórmula ganadora del período</strong>
+      <div class="hl-item" style="border-left-color:var(--sumi); background:var(--crema);">
+        <strong>La fórmula ganadora del período</strong>
         Reel + narrativa/presentadora + beneficio emocional concreto + objetivo Vista de Página = mayor CTR, menor CPR y mejor eficiencia global. Replicar en cada tanda.
       </div>
     </div>
   </div>
   <div class="slide-number">12 / 12</div>
 </div>
+
+</div>
+<footer class="ad-foot">
+  <div class="ad-foot__in">
+    <span>Adcom &middot; &Aacute;rea digital</span>
+  </div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
@@ -1339,29 +1164,29 @@ new Chart(ctx, {
       {
         label: 'Compras',
         data: [58209, 88774, 118539, 92329],
-        backgroundColor: '#FFC000',
+        backgroundColor: '#141414',
         stack: 'res'
       },
       {
         label: 'Registros',
         data: [139, 5907, 14961, 8314],
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#8A8A84',
         stack: 'res'
       },
       {
         label: 'Vistas pág.',
         data: [49, 15504, 4775, 12828],
-        backgroundColor: '#CCCCCC',
+        backgroundColor: '#C9C9C4',
         stack: 'res'
       },
       {
         label: 'Inversión (M COP)',
         data: [12.7, 46.3, 83.6, 56.3],
         type: 'line',
-        borderColor: '#FF6B35',
+        borderColor: '#3b5bc9',
         backgroundColor: 'transparent',
         borderWidth: 2,
-        pointBackgroundColor: '#FF6B35',
+        pointBackgroundColor: '#3b5bc9',
         pointRadius: 4,
         yAxisID: 'y2',
         tension: 0.3
@@ -1375,12 +1200,12 @@ new Chart(ctx, {
       legend: { display: false }
     },
     scales: {
-      x: { stacked: true, ticks: { font: { family: 'Poppins', size: 9 } }, grid: { display: false } },
-      y: { stacked: true, ticks: { font: { family: 'Poppins', size: 8 } }, grid: { color: '#EEEEEE' } },
+      x: { stacked: true, ticks: { font: { family: 'Inter', size: 9 } }, grid: { display: false } },
+      y: { stacked: true, ticks: { font: { family: 'Inter', size: 8 } }, grid: { color: '#E4E2DC' } },
       y2: {
         position: 'right',
         ticks: {
-          font: { family: 'Poppins', size: 8 },
+          font: { family: 'Inter', size: 8 },
           callback: v => '$' + v + 'M'
         },
         grid: { display: false }
