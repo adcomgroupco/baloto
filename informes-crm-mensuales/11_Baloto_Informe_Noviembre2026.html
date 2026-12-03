@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Baloto] Informe de gestión CRM - Noviembre 2026</title>
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
+<style>
+/* Informe de gestión CRM mensual en láminas 16:9 (mismo formato del reporte general). Solo tokens del sistema v2. */
+:root{
+  --pos-claro:color-mix(in srgb,var(--pos) 38%,var(--washi));
+  --neg-claro:color-mix(in srgb,var(--neg) 40%,var(--washi));
+}
+body{margin:0}
+:where(.deck,.deck *){margin:0;padding:0;box-sizing:border-box}
+.deck{max-width:1180px;margin:0 auto;padding:var(--space-8) 16px var(--space-16)}
+.slide{position:relative;width:100%;aspect-ratio:16/9;background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);margin:0 auto 26px;overflow:hidden;container-type:inline-size;color:var(--sumi);font-family:var(--font-body);line-height:1.4}
+.top{position:absolute;top:1.6cqw;left:2cqw;right:2cqw;display:flex;align-items:center;justify-content:space-between;font-size:.85cqw;color:var(--tinta-suave)}
+.card{position:absolute;top:4cqw;left:4cqw;right:4cqw;bottom:2.6cqw;display:flex;flex-direction:column}
+.h{display:flex;align-items:flex-end;gap:2cqw;margin-bottom:1.1cqw;padding-bottom:.8cqw;border-bottom:1px solid var(--piedra)}
+.h .eb{font-size:1.02cqw;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:.3cqw}
+.h h2{font-family:var(--font-display);font-weight:500;font-size:2.46cqw;letter-spacing:-.03em;line-height:1.12}
+.h .hs{font-size:1.2cqw;line-height:1.35;color:var(--tinta-secundaria);margin-top:.35cqw}
+.grow{flex:1;min-height:0}
+.k{text-align:center}
+.tiles{display:grid;gap:.8cqw;align-content:start}
+.tile{background:var(--washi);border:1px solid var(--piedra);border-radius:var(--radius-card);padding:.75cqw .8cqw;text-align:center}
+.tile .l{font-size:1.14cqw;color:var(--tinta-suave);line-height:1.25}
+.tile .v{font-family:var(--font-display);font-size:2.64cqw;font-weight:400;line-height:1.15;letter-spacing:-.03em}
+.tile .d{font-size:1.01cqw;font-weight:500;color:var(--tinta-secundaria);line-height:1.3}
+.tile.dark{background:var(--sumi);border-color:var(--sumi);color:var(--washi)}
+.tile.dark .l,.tile.dark .d{color:var(--sobre-oscuro-200)}
+table{width:100%;border-collapse:collapse;font-size:1.22cqw}
+th{background:var(--crema);font-weight:500;padding:.4cqw .45cqw;border-bottom:1px solid var(--sumi);text-align:center}
+th:first-child,td:first-child{text-align:left}
+td{padding:.34cqw .45cqw;text-align:center;border-bottom:1px solid var(--piedra)}
+td b{font-weight:500}
+tr.tt td{background:var(--sumi);color:var(--washi);font-weight:500;border-bottom-color:var(--sumi)}
+tr.hl td{background:var(--crema);font-weight:500}
+.txt{font-size:1.2cqw;line-height:1.5;color:var(--tinta-secundaria)}
+.txt b{font-weight:500;color:var(--sumi)}
+.txt p+p{margin-top:.7cqw}
+.cols{display:flex;gap:2cqw;flex:0 1 auto;min-height:0;margin:auto 0}
+.seg td,.seg th{font-size:1.05cqw;padding-top:.28cqw;padding-bottom:.28cqw}
+.seg td:first-child{white-space:nowrap}
+.box{background:var(--washi);border:1px solid var(--piedra);border-radius:var(--radius-card);padding:.9cqw 1.1cqw}
+.box h4{font-family:var(--font-display);font-size:1.42cqw;font-weight:500;margin-bottom:.4cqw}
+.box p,.box li{font-size:1.22cqw;line-height:1.45;color:var(--tinta-secundaria)}
+.box li{margin-left:1.1cqw}
+.box b{font-weight:500;color:var(--sumi)}
+.box+.box{margin-top:.8cqw}
+.box.next{border-left:3px solid var(--sumi)}
+.src{font-size:0.94cqw;color:var(--tinta-suave);margin-top:auto;padding-top:.6cqw;line-height:1.35}
+.src a{color:var(--sumi)}
+.lnk{display:inline-block;margin-top:.5cqw;font-size:1.02cqw;font-weight:500;color:var(--sumi);border:1px solid var(--sumi);border-radius:var(--radius-pill);padding:.2cqw 1cqw;text-decoration:none}
+.lnk:hover{background:var(--sumi);color:var(--washi)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.6cqw}
+.step{background:var(--washi);border:1px solid var(--piedra);border-radius:var(--radius-card);padding:.7cqw;text-align:center;position:relative}
+.step .v{font-family:var(--font-display);font-size:2.34cqw;letter-spacing:-.03em}
+.step .l{font-size:1.14cqw;font-weight:500}
+.step .r{font-size:1.02cqw;color:var(--tinta-suave)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font-body)}
+.legend{display:flex;gap:1.4cqw;font-size:1.1cqw;color:var(--tinta-secundaria);margin:.3cqw 0}
+.legend i{display:inline-block;width:.9cqw;height:.9cqw;border-radius:2px;margin-right:.35cqw;vertical-align:-.12cqw}
+.ctitle{font-size:1.22cqw;font-weight:500;margin-bottom:.3cqw}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw;margin-bottom:.9cqw}
+.timeline div{border-top:3px solid var(--piedra-borde);padding-top:.35cqw;font-size:1.1cqw;color:var(--tinta-secundaria)}
+.timeline div.on{border-top-color:var(--sumi)}
+.timeline b{display:block;font-weight:500;color:var(--sumi)}
+.nexts{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;flex:1;align-content:center}
+.nexts .box{margin:0}
+.nexts .n{font-family:var(--font-display);font-size:1.8cqw;font-weight:300;color:var(--tinta-tenue)}
+/* portada y cierre */
+.cover{background:var(--papel)}
+.cover .inner{position:absolute;inset:2.4cqw;border-radius:var(--radius-panel);background:var(--negro-escena);color:var(--sobre-oscuro-100);display:flex;flex-direction:column;justify-content:center;padding-left:7cqw}
+.cover .eb{font-size:1.1cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--sobre-oscuro-300);margin-bottom:1.2cqw}
+.cover h1{color:var(--sobre-oscuro-100);font-family:var(--font-display);font-size:4.2cqw;font-weight:500;line-height:1.08;letter-spacing:-.035em}
+.cover .pill{display:inline-block;margin-top:1.6cqw;font-family:var(--font-display);font-weight:500;font-size:2.4cqw;padding:.35cqw 2.4cqw;align-self:flex-start;background:var(--lima);color:var(--sumi);border-radius:var(--radius-pill)}
+.cover .per{margin-top:2cqw;font-size:1.05cqw;color:var(--sobre-oscuro-300)}
+.gracias .inner{align-items:center;padding-left:0}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  .ad-nav,.ad-foot,.skip-link{display:none}
+  body.ad-root{background:var(--papel)}
+  .deck{max-width:none;padding:0}
+  .slide{width:1280px;margin:0;border:0;border-radius:0;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck,.deck *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body class="ad-root">
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="ad-nav"><nav class="ad-nav__in" aria-label="Principal"><a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Baloto · Informe CRM</i></a></nav></header>
+<main id="contenido"><div class="deck">
+
+<!-- 1 · Portada -->
+<section class="slide cover"><div class="inner">
+  <div class="eb">Baloto · Canal digital</div>
+  <h1>INFORME DE GESTIÓN CRM<br>NOVIEMBRE 2026</h1>
+  <div class="pill">BALOTO</div>
+  <div class="per">ADCOM · Equipo CRM y Analítica · Periodo: 1 al 30 de noviembre de 2026</div>
+</div></section>
+
+<!-- 2 · Resumen -->
+<section class="slide"><div class="top"><span>Resumen del mes</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">Resumen del mes</div><h2>Los correos que le sirven a la persona (resultados y cobro de premios) fueron los que más vendieron</h2>
+  <div class="hs">Noviembre en cifras: correo, notificaciones de cobro, premios pendientes y cierre de Promo Italia.</div></div></div>
+  <div class="cols">
+    <div class="tiles grow" style="grid-template-columns:repeat(4,1fr)">
+      <div class="tile"><div class="l">Correos enviados</div><div class="v">6.905.743</div><div class="d">Todas las campañas de correo</div></div>
+      <div class="tile"><div class="l">Sesiones desde el correo</div><div class="v">158.835</div><div class="d">Visitas a baloto.com</div></div>
+      <div class="tile"><div class="l">Compras desde el correo</div><div class="v">56.961</div><div class="d">36% de las sesiones</div></div>
+      <div class="tile dark"><div class="l">Ingresos desde el correo</div><div class="v">$300,67 M</div><div class="d">$5.276 por compra</div></div>
+      <div class="tile"><div class="l">Envíos de cobro de premios</div><div class="v">3.586.986</div><div class="d">SMS 1.842.064 · correo 1.744.922</div></div>
+      <div class="tile dark"><div class="l">Premios pendientes de la base</div><div class="v">−50%</div><div class="d">546.778 (22 oct) → 273.999 (1 dic)</div></div>
+      <div class="tile"><div class="l">Promo Italia · registros</div><div class="v">146%</div><div class="d">de la meta de personas</div></div>
+      <div class="tile"><div class="l">Promo Italia · tiquetes</div><div class="v">108%</div><div class="d">de la meta de tiquetes</div></div>
+      <div class="box" style="grid-column:span 4;margin-top:.4cqw">
+        <h4>Qué hizo el equipo en noviembre</h4>
+        <p><b>Correo:</b> resultados, promociones por segmento, cobro de premios y Promo Italia saliendo al mismo tiempo, con lineamientos técnicos nuevos para las piezas. <b>Cobro de premios:</b> envío diario por SMS y correo hasta el 20 de noviembre y medición de su efecto en el cobro y en las apuestas. <b>Analítica:</b> análisis de la caída del acumulado de Baloto (¿migraron los jugadores?).</p>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuentes: tablero Medición de KPIs CRM Mailing (1 al 30 nov; compras = indicador Compras - P); registro de envíos de cobro de premios (Juan José Sierra); bases de premios por cobrar enviadas por Baloto el 22 oct y el 1 dic; cierre de Promo Italia reportado por Baloto en Tráfico.</div>
+</div></section>
+
+<!-- 3 · Email: resultados del canal -->
+<section class="slide"><div class="top"><span>01 · Canal email</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">01 · Canal email</div><h2>4 de cada 10 visitas que llegan desde el correo terminan en compra; el margen está en el clic</h2>
+  <div class="hs">Primer mes completo con el evento de compra de GA4 activo (desde el 28 de octubre).</div></div></div>
+  <div class="cols">
+    <div style="flex:.85">
+      <table>
+        <tr><th>Indicador</th><th>Noviembre 2026</th></tr>
+        <tr><td>Envíos de correo (SES)</td><td>6.905.743</td></tr>
+        <tr><td>Sesiones</td><td>158.835</td></tr>
+        <tr><td>Compras</td><td>56.961</td></tr>
+        <tr class="hl"><td>Ingresos</td><td>$300,67 M</td></tr>
+        <tr><td>Compras sobre sesiones</td><td>36%</td></tr>
+        <tr><td>Compras sobre envíos</td><td>0,5%</td></tr>
+        <tr><td>Valor promedio por compra</td><td>$5.276</td></tr>
+        <tr><td>Registros</td><td>91</td></tr>
+      </table>
+    </div>
+    <div style="flex:1.15;display:flex;flex-direction:column">
+      <div class="ctitle">Recorrido del correo: campañas promocionales y de cobro de premios</div>
+      <div class="steps">
+        <div class="step"><div class="l">Envíos</div><div class="v">5.034.895</div><div class="r">Base de comparación</div></div>
+        <div class="step"><div class="l">Sesiones</div><div class="v">19.751</div><div class="r">≈ 4 por cada 1.000 correos</div></div>
+        <div class="step"><div class="l">Compras</div><div class="v">8.199</div><div class="r">≈ 4 de cada 10 sesiones</div></div>
+        <div class="step"><div class="l">Ingresos</div><div class="v">$42,9 M</div><div class="r">$5.227 por compra</div></div>
+      </div>
+      <div class="box" style="margin-top:.9cqw"><h4>Qué muestra</h4>
+        <p>Quien llega al sitio compra: el sitio y la oferta funcionan. Donde más se puede ganar es en que <b>más personas den clic</b>.</p>
+        <p style="margin-top:.4cqw"><b>Tamaño de la oportunidad (ilustrativo):</b> 1 sesión más por cada 1.000 correos = ≈ 5.000 sesiones más al mes → ≈ 2.100 compras y ≈ $10,9 M adicionales, con la misma conversión de hoy.</p></div>
+      <div class="box next"><h4>Siguiente paso</h4><p>Más clics: asuntos conectados con la pieza, mensaje por segmento y llamado a la acción visible.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuente: tablero Medición de KPIs CRM Mailing, 1 al 30 nov 2026. Recorrido: suma de las campañas Cobro de premios, M1, M2, M3, M5 y M7; Resultados, Light y Medium no registran envíos SES y no entran en ese cálculo.</div>
+</div></section>
+
+<!-- 4 · Email: correos de resultados -->
+<section class="slide"><div class="top"><span>01 · Canal email</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">01 · Correos de resultados</div><h2>El correo de resultados genera el 44% de los ingresos del canal</h2>
+  <div class="hs">Es la campaña con más sesiones del mes y está muy por encima de las demás.</div></div></div>
+  <div class="cols">
+    <div style="flex:1;display:flex;flex-direction:column">
+      <table>
+        <tr><th>Indicador</th><th>Resultados</th><th>Participación en el canal</th></tr>
+        <tr><td>Usuarios</td><td>42.744</td><td>—</td></tr>
+        <tr><td>Sesiones</td><td>53.904</td><td>34%</td></tr>
+        <tr><td>Compras</td><td>21.863</td><td>38%</td></tr>
+        <tr class="hl"><td>Ingresos</td><td>$131,1 M</td><td>44%</td></tr>
+        <tr><td>Compras sobre sesiones</td><td>40,6%</td><td>—</td></tr>
+      </table>
+      <div class="chart" style="margin-top:1cqw">
+        <div class="ctitle">Peso del correo de resultados en el total del canal</div>
+        <svg viewBox="0 0 520 120" role="img" aria-label="Participación del correo de resultados: sesiones 34%, compras 38%, ingresos 44%">
+          <g font-size="12" fill="#4A4A46">
+            <text x="0" y="24">Sesiones</text><text x="0" y="62">Compras</text><text x="0" y="100">Ingresos</text>
+          </g>
+          <g>
+            <rect x="80" y="10" width="400" height="22" rx="4" fill="#EFEDE7"/><rect x="80" y="10" width="136" height="22" rx="4" fill="#141414"><title>Sesiones: 34% (53.904 de 158.835)</title></rect>
+            <rect x="80" y="48" width="400" height="22" rx="4" fill="#EFEDE7"/><rect x="80" y="48" width="152" height="22" rx="4" fill="#141414"><title>Compras: 38% (21.863 de 56.961)</title></rect>
+            <rect x="80" y="86" width="400" height="22" rx="4" fill="#EFEDE7"/><rect x="80" y="86" width="176" height="22" rx="4" fill="#141414"><title>Ingresos: 44% ($131,1 M de $300,67 M)</title></rect>
+          </g>
+          <g font-size="12" font-weight="500" fill="#141414"><text x="222" y="26">34%</text><text x="238" y="64">38%</text><text x="262" y="102">44%</text></g>
+        </svg>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="box"><h4>Por qué funciona</h4><p>El resultado del sorteo es una información que la persona <b>espera y busca</b>. Por eso este correo recibe más visitas que cualquier campaña promocional, y quienes llegan desde él compran en una proporción alta (40,6%).</p></div>
+      <div class="box"><h4>La oportunidad que dejó la Promo Italia</h4><p>El registro de tiquetes era el mensaje que más necesitaba llegar a la base. Comunicarlo dentro del correo de resultados, de forma informativa, habría llegado a más personas; no fue posible porque no hubo disponibilidad de diseño a tiempo para ajustar el HTML.</p></div>
+      <div class="box next"><h4>Propuesta: correo de resultados por módulos</h4><p>Un menú de botones arriba del correo (Resultados, Promoción vigente, Cobra tus premios, Registra tus tiquetes) que lleva a páginas del sitio. Lo que se edita es la <b>página de destino</b>, no la pieza: se actualiza en tiempo real y cada botón se mide por separado. Ya se acordó recrear las plantillas HTML de resultados de Baloto, MiLoto y ColorLoto con tecnología.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuente: tablero Medición de KPIs CRM Mailing, tabla por campaña, 1 al 30 nov 2026. Participación calculada sobre el total del canal (158.835 sesiones, 56.961 compras y $300,67 M).</div>
+</div></section>
+
+<!-- 5 · Email: segmentos -->
+<section class="slide"><div class="top"><span>01 · Canal email</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">01 · Campañas promocionales por segmento</div><h2>Personas que antes solo leían los correos ya compran: 2.442 compras de Élite lectora y Lectores fieles</h2>
+  <div class="hs">Cada subsegmento recibe un asunto y un mensaje pensados para su perfil.</div></div></div>
+  <div class="cols">
+    <div style="flex:1.2">
+      <table class="seg">
+        <tr><th>Subsegmento</th><th>Envíos</th><th>Sesiones</th><th>Compras</th><th>Compras / sesiones</th><th>Valor por compra</th></tr>
+        <tr><td>M1 · Élite lectora</td><td>28.999</td><td>2.874</td><td>1.556</td><td>54,1%</td><td>$4.942</td></tr>
+        <tr><td>M2 · Lectores fieles</td><td>594.295</td><td>1.763</td><td>886</td><td>50,3%</td><td>$6.274</td></tr>
+        <tr><td>M3 · Ballenas silenciosas</td><td>377.640</td><td>1.091</td><td>514</td><td>47,1%</td><td>$4.990</td></tr>
+        <tr class="hl"><td>M5 · Mono-Baloto ligeros</td><td>1.290.058</td><td>3.279</td><td>1.836</td><td>56,0%</td><td>$4.655</td></tr>
+        <tr><td>M7 · Dormidos recuperables</td><td>1.040.455</td><td>578</td><td>200</td><td>34,6%</td><td>$4.748</td></tr>
+        <tr><td>Light</td><td>—</td><td>1.936</td><td>942</td><td>48,7%</td><td>$4.401</td></tr>
+        <tr><td>Medium</td><td>—</td><td>1.408</td><td>641</td><td>45,5%</td><td>$6.899</td></tr>
+      </table>
+      <div class="box next" style="margin-top:.9cqw"><h4>Siguiente paso</h4><p>Venta cruzada de MiLoto y ColorLoto para Mono-Baloto ligeros, piezas propias para Ballenas silenciosas y seguimiento al paso de lector a comprador en M1 y M2.</p></div>
+    </div>
+    <div style="flex:1">
+      <div class="box"><h4>Élite lectora y Lectores fieles: de leer a comprar</h4><p>Antes abrían y se informaban, pero no compraban. En noviembre sumaron <b>2.442 compras y $13,2 M</b>, y más de la mitad de sus visitas terminó en compra. El bajo volumen de Élite lectora es buena señal: quien empieza a comprar pasa a su segmento de compra.</p></div>
+      <div class="box"><h4>Mono-Baloto ligeros: el que más compras aporta</h4><p>Juegan solo Baloto y con poca frecuencia. <b>1.836 compras</b> y la mayor proporción de compra por sesión (56%).</p></div>
+      <div class="box"><h4>Ballenas silenciosas y Dormidos recuperables</h4><p>794 Ballenas (alto valor, casi no interactúan con el correo) llegaron al sitio y hicieron 514 compras. De los Dormidos, 488 volvieron al sitio y compraron 200 veces: en un grupo inactivo cada compra es un cliente que vuelve.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuente: tablero Medición de KPIs CRM Mailing, tabla por campaña, 1 al 30 nov 2026. Tasas y valor por compra calculados con los datos del tablero. El tablero no registra envíos SES para Light y Medium.</div>
+</div></section>
+
+<!-- 6 · Cobro de premios: comunicación -->
+<section class="slide"><div class="top"><span>02 · Cobro de premios</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">02 · Cobro de premios · comunicación</div><h2>3,6 millones de avisos de cobro en el mes, y el correo de cobro vendió sin buscar vender</h2>
+  <div class="hs">Estrategia permanente, separada de las promociones: envío diario hasta el 20 de noviembre y luego aviso solo de los premios del día anterior.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="ctitle">Envíos de cobro de premios, 1 al 30 de noviembre</div>
+      <table>
+        <tr><th>Canal</th><th>Envíos</th><th>Días con envío</th></tr>
+        <tr><td>SMS</td><td>1.842.064</td><td>16</td></tr>
+        <tr><td>Correo</td><td>1.744.922</td><td>15</td></tr>
+        <tr class="tt"><td>Total</td><td>3.586.986</td><td></td></tr>
+      </table>
+      <div class="box" style="margin-top:1cqw"><h4>Cómo funcionó</h4><p>La operación se sostuvo con la base de premios pendientes que comparte Baloto, así que los envíos no se detuvieron. En Tráfico se acordó el envío diario hasta el 20 de noviembre para reducir la base pendiente.</p></div>
+    </div>
+    <div style="flex:1.1">
+      <div class="ctitle">Resultado del correo de cobro de premios (tablero de correo)</div>
+      <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+        <div class="tile"><div class="l">Usuarios</div><div class="v">8.038</div></div>
+        <div class="tile"><div class="l">Sesiones</div><div class="v">10.166</div></div>
+        <div class="tile"><div class="l">Compras</div><div class="v">3.207</div></div>
+        <div class="tile"><div class="l">Ingresos</div><div class="v">$17,5 M</div></div>
+        <div class="tile dark" style="grid-column:span 2"><div class="l">Ingresos por cada 1.000 correos</div><div class="v">≈ $10.300</div><div class="d">vs ≈ $6.600 de Mono-Baloto ligeros</div></div>
+      </div>
+      <div class="box" style="margin-top:.9cqw"><h4>Qué muestra</h4><p>Después de resultados, fue la campaña con más usuarios y sesiones del mes, y la que más ingresos dejó por cada mil correos entre las de alto volumen. Cuando el correo le sirve a la persona, ella entra al sitio y aprovecha para volver a jugar.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: registro de envíos de cobro de premios (SMS y correo, Juan José Sierra); tablero Medición de KPIs CRM Mailing, campaña CRM_envios_COBRO_DE_PREMIOS (1.703.448 envíos SES; la diferencia con 1.744.922 viene de que son dos fuentes distintas). Ingresos por mil envíos calculados con el tablero.</div>
+</div></section>
+
+<!-- 7 · Cobro de premios: efecto en el cobro -->
+<section class="slide"><div class="top"><span>02 · Cobro de premios</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">02 · Cobro de premios · análisis</div><h2>Después de las notificaciones cobró el 61% de la base, frente al 10% antes</h2>
+  <div class="hs">Base de premios por cobrar del 22 de octubre (149.999 clientes). Se comparan 40 días antes y 40 días después del inicio de las notificaciones.</div></div></div>
+  <div class="timeline">
+    <div><b>Antes</b>12 sep – 21 oct (40 días)</div>
+    <div class="on"><b>22 de octubre</b>Empiezan las notificaciones por SMS y correo</div>
+    <div class="on"><b>Después</b>22 oct – 30 nov (40 días)</div>
+  </div>
+  <div class="cols">
+    <div style="flex:1" class="chart">
+      <div class="ctitle">% de la base que cobró al menos un premio</div>
+      <svg viewBox="0 0 460 150" role="img" aria-label="Antes cobró el 10% de la base; después el 61%">
+        <line x1="70" y1="10" x2="70" y2="130" stroke="#E4E2DC"/>
+        <g font-size="12" fill="#4A4A46"><text x="0" y="45">Antes</text><text x="0" y="105">Después</text></g>
+        <rect x="70" y="26" width="36" height="30" rx="4" fill="#D6D3CB"><title>Antes: 10% de la base cobró (9,6%)</title></rect>
+        <rect x="70" y="86" width="220" height="30" rx="4" fill="#141414"><title>Después: 61% de la base cobró (91.557 clientes)</title></rect>
+        <g font-size="13" font-weight="500" fill="#141414"><text x="114" y="46">10%</text><text x="298" y="106">61% · 91.557 clientes</text></g>
+      </svg>
+      <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:.6cqw">
+        <div class="tile"><div class="l">Premios cobrados por esos clientes</div><div class="v">435.637</div></div>
+        <div class="tile"><div class="l">Valor cobrado</div><div class="v">$2,7 mil M</div></div>
+        <div class="tile"><div class="l">Premios por persona</div><div class="v">4,8</div></div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="ctitle">En todos los clientes (no solo la base), promedio por día</div>
+      <table>
+        <tr><th>Indicador</th><th>Antes</th><th>Después</th><th>Cambio</th></tr>
+        <tr><td>Personas que cobran por día</td><td>3.872</td><td>7.221</td><td><b>+86%</b></td></tr>
+        <tr><td>Valor pagado por día</td><td>$54 M</td><td>$97 M</td><td><b>+81%</b></td></tr>
+      </table>
+      <div class="box" style="margin-top:.9cqw"><h4>Premios pendientes</h4><p>Bajaron <b>50%</b>: de 546.778 en la base del 22 de octubre a 273.999 en la base del 1 de diciembre.</p></div>
+      <div class="box"><h4>Cómo leer</h4><p>"Cobró" = pagó al menos un premio en la ventana. La base no trae el número del premio, así que no siempre es el premio que estaba pendiente.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: base de premios por cobrar enviada por Baloto el 22 oct y base del 1 dic; ORACLE_PREMIOS en Zoho Analytics (pagos por cliente y por día). Análisis ADCOM (Jonnathan Prieto).</div>
+</div></section>
+
+<!-- 8 · Cobro de premios: comportamiento -->
+<section class="slide"><div class="top"><span>02 · Cobro de premios</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">02 · Cobro de premios · comportamiento</div><h2>Quien cobró apostó 15% más; quien no cobró apostó 23% menos</h2>
+  <div class="hs">Misma base del 22 de octubre y mismas ventanas de 40 días antes y después.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="ctitle">Apuestas antes y después</div>
+      <table>
+        <tr><th>Grupo</th><th>Antes</th><th>Después</th><th>Cambio</th></tr>
+        <tr class="hl"><td>Cobraron</td><td>1.363.960</td><td>1.563.838</td><td>+15%</td></tr>
+        <tr><td>No cobraron</td><td>381.433</td><td>293.195</td><td>−23%</td></tr>
+        <tr><td>Jugadores fuera de la base (referencia)</td><td>—</td><td>—</td><td>+3%</td></tr>
+      </table>
+      <div class="ctitle" style="margin-top:1cqw">Cambio de segmento, octubre → diciembre</div>
+      <table>
+        <tr><th>Grupo</th><th>Subió de segmento</th><th>Bajó de segmento</th></tr>
+        <tr class="hl"><td>Cobraron</td><td>18%</td><td>13%</td></tr>
+        <tr><td>No cobraron</td><td>6%</td><td>24%</td></tr>
+      </table>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column" class="chart">
+      <div class="ctitle">Qué pasó con los 149.999 clientes de la primera base (al 1 de diciembre)</div>
+      <svg viewBox="0 0 460 60" role="img" aria-label="54% ya no tiene premios pendientes, 11% cobró pero tiene otro pendiente, 35% no ha cobrado">
+        <rect x="0" y="8" width="246" height="34" rx="4" fill="#141414"><title>Ya no tienen premios pendientes: 80.739 (54%)</title></rect>
+        <rect x="248" y="8" width="49" height="34" fill="#8A8A84"><title>Cobraron pero tienen otro premio pendiente: 17.133 (11%)</title></rect>
+        <rect x="299" y="8" width="161" height="34" rx="4" fill="#D6D3CB"><title>No han cobrado: 52.127 (35%)</title></rect>
+        <g font-size="13" font-weight="500"><text x="10" y="30" fill="#F7F6F2">54%</text><text x="256" y="30" fill="#F7F6F2">11%</text><text x="309" y="30" fill="#141414">35%</text></g>
+      </svg>
+      <div class="legend" style="flex-direction:column;gap:.25cqw">
+        <span><i style="background:#141414"></i>Ya no tienen premios pendientes · 80.739</span>
+        <span><i style="background:#8A8A84"></i>Cobraron, pero tienen otro premio pendiente · 17.133</span>
+        <span><i style="background:#D6D3CB"></i>No han cobrado · 52.127</span>
+      </div>
+      <p class="txt" style="font-size:1.02cqw;margin-top:.4cqw">La base del 1 de diciembre (111.736 clientes) suma además 42.476 clientes nuevos con premios por cobrar.</p>
+      <div class="box" style="margin-top:.7cqw"><h4>Conclusión</h4><p>Las notificaciones de cobro <b>multiplicaron por seis</b> el cobro dentro de la base, y cobrar va de la mano con apostar más y con mantenerse o subir de segmento.</p>
+      <a class="lnk" href="../informes/analisis-cobro-premios-2026-11.html">Ver el análisis completo →</a></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: ORACLE_APUESTAS y ORACLE_PREMIOS en Zoho Analytics; segmento por cliente de octubre y de diciembre (Usuarios_Mes_Segmento). Análisis ADCOM (Jonnathan Prieto). Dash publicado en el index, sección Informes detallados CRM.</div>
+</div></section>
+
+<!-- 9 · Caída de Baloto -->
+<section class="slide"><div class="top"><span>03 · Analítica</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">03 · Análisis de la caída de Baloto</div><h2>Tras la caída del acumulado, los jugadores de Baloto no se pasaron a otros juegos: apostaron menos</h2>
+  <div class="hs">Pedido de Andrés Vargas y Felipe Camacho (25 nov): ¿los jugadores migraron a MiLoto o ColorLoto después del 3 de octubre?</div></div></div>
+  <div class="timeline">
+    <div><b>Periodo 1 · 20 jun – 11 ago</b>Referencia sin caída: separa lo normal del efecto de la caída</div>
+    <div class="on"><b>Periodo 2 · 12 ago – 3 oct</b>Antes de la caída</div>
+    <div class="on"><b>Periodo 3 · 4 oct – 25 nov</b>Después de la caída</div>
+  </div>
+  <div class="cols">
+    <div class="tiles" style="flex:1.1;grid-template-columns:repeat(2,1fr)">
+      <div class="tile dark"><div class="l">Jugadores de Baloto que empezaron a jugar MiLoto o ColorLoto</div><div class="v">9,2%</div><div class="d">de 295.315 · sin caída fue 5,6%</div></div>
+      <div class="tile"><div class="l">Apuestas de Baloto perdidas que se pasaron a otro juego</div><div class="v">4%</div><div class="d">Baloto: 4.534.690 → 4.008.459 apuestas (P2 → P3)</div></div>
+      <div class="tile"><div class="l">Dejaron de apostar / apostaron menos</div><div class="v">29% / 27%</div><div class="d">sin pasarse a otro juego</div></div>
+      <div class="tile"><div class="l">Aumento de MiLoto que viene de reactivados y nuevos</div><div class="v">74%</div><div class="d">de +164.921 apuestas</div></div>
+    </div>
+    <div style="flex:1">
+      <div class="box"><h4>Por qué los clientes se ven estables</h4><p>Por rotación: 295.315 − 94.467 que salieron + 100.752 que entraron = <b>301.600</b>. ColorLoto ya venía creciendo antes de la caída (+24% del periodo 1 al 2).</p></div>
+      <div class="box"><h4>Conclusión</h4><p>La caída del acumulado no llevó a los jugadores a otros juegos; se tradujo en <b>menos apuestas o en abandono</b> de Baloto.</p>
+      <a class="lnk" href="../informes/analisis-caida-baloto-octubre-2026.html">Ver la presentación (7 láminas) →</a></div>
+    </div>
+  </div>
+  <div class="src">Fuente: apuestas del CRM (Apuestas All en Zoho Analytics), tres periodos de 53 días. Baloto incluye Revancha; la medida principal es el número de apuestas. Análisis ADCOM (Jonnathan Prieto).</div>
+</div></section>
+
+<!-- 10 · Promo Italia y operación -->
+<section class="slide"><div class="top"><span>04 · Promo Italia y operación</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">04 · Promo Italia y operación</div><h2>Promo Italia cerró con 146% de la meta de registros, y la operación de correo quedó con reglas técnicas comunes</h2>
+  <div class="hs">La promoción terminó el 30 de noviembre.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="tiles" style="grid-template-columns:repeat(2,1fr)">
+        <div class="tile dark"><div class="l">Meta de personas registradas</div><div class="v">146%</div></div>
+        <div class="tile dark"><div class="l">Meta de tiquetes</div><div class="v">108%</div></div>
+      </div>
+      <div class="box" style="margin-top:.8cqw"><h4>Promo Italia en el correo</h4><p>El mensaje central era uno: jugar Baloto con Revancha y registrar los tiquetes. Las piezas por segmento no llegaron a tiempo; el asunto con la promoción se dejó de usar porque la pieza no hablaba de ella. El <b>30 de noviembre</b> salió el único envío dedicado, a los jugadores de Baloto registrados, y según Baloto ese día hubo un alza en los registros.</p></div>
+      <div class="box next"><h4>Aprendizaje</h4><p>Si un solo envío coincidió con un alza visible, una secuencia por etapas (registro, carga de tiquetes, cierre) puede tener más efecto. Para la próxima promoción: calendario de piezas por segmento desde el lanzamiento.</p></div>
+    </div>
+    <div style="flex:1">
+      <div class="box"><h4>Orden de la operación</h4><ul>
+        <li>Eventos de Promo Italia y Promo MiLoto sincronizados en la plataforma, con cerca de <b>nueve segmentos</b>.</li>
+        <li>Propuesta de programar al inicio del mes las salidas de todo el mes (los segmentos se actualizan a diario).</li>
+        <li>No registrados con apuestas de Baloto o Revancha: alternar cada semana <b>correo y SMS</b> para comparar canales.</li></ul></div>
+      <div class="box"><h4>Lineamientos técnicos acordados en Tráfico</h4><ul>
+        <li>Imágenes JPG de máximo <b>300 KB</b>, ancho de <b>1.200 px</b> y piezas divididas por secciones.</li>
+        <li>Solicitudes de piezas con segmento, objetivo, composición e imágenes con personas.</li></ul></div>
+      <div class="box"><h4>Propuesta para la marca</h4><p>Correo de presencia de marca para Navidad y Año Nuevo, sin costo adicional de volumen. En evaluación por Baloto.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: bitácora Baloto 2026 (Natalia Acero); cierre de Promo Italia reportado por Baloto en Tráfico; acuerdos de Tráfico de noviembre.</div>
+</div></section>
+
+<!-- 11 · Próximos pasos -->
+<section class="slide"><div class="top"><span>Próximos pasos</span><span>Informe CRM · Noviembre 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">Próximos pasos</div><h2>Para diciembre</h2>
+  <div class="hs">Diciembre tiene la meta de ventas más alta del año.</div></div></div>
+  <div class="nexts">
+    <div class="box"><div class="n">01</div><h4>Correo de resultados por módulos</h4><p>Presentar a Baloto el menú de temas y las páginas de destino que se actualizan sin cambiar la pieza.</p></div>
+    <div class="box"><div class="n">02</div><h4>Plantillas HTML de resultados</h4><p>Avanzar con tecnología en las plantillas de Baloto, MiLoto y ColorLoto con los estándares acordados.</p></div>
+    <div class="box"><div class="n">03</div><h4>Seguimiento por segmento</h4><p>Paso de lector a comprador en Élite lectora y Lectores fieles, y reactivación de Dormidos recuperables.</p></div>
+    <div class="box"><div class="n">04</div><h4>Piezas nuevas</h4><p>Venta cruzada de MiLoto y ColorLoto para Mono-Baloto ligeros y piezas propias para Ballenas silenciosas.</p></div>
+    <div class="box"><div class="n">05</div><h4>Cierre de Promo Italia</h4><p>Comunicación del sorteo y correo de cupos finales con la base depurada.</p></div>
+    <div class="box"><div class="n">06</div><h4>Navidad y Año Nuevo</h4><p>Definir con Baloto el correo de presencia de marca, de cara a la meta de diciembre.</p></div>
+  </div>
+  <div class="src">Fuente: bitácora Baloto 2026, propuestas del equipo para los próximos meses.</div>
+</div></section>
+
+<!-- 12 · Cierre -->
+<section class="slide cover gracias"><div class="inner">
+  <h1>GRACIAS</h1>
+  <div class="pill" style="align-self:center">BALOTO</div>
+</div></section>
+
+</div></main>
+<footer class="ad-foot"><div class="ad-foot__in"><span>Baloto · Informe de gestión CRM · Noviembre 2026</span><span>Adcom · Brand Group</span></div></footer>
+</body>
+</html>
