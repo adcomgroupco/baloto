@@ -1,6 +1,6 @@
 window.VIDEOS_NAVIDAD = {
- "actualizado": "2026-12-02",
- "hasta": "2026-11-30",
+ "actualizado": "2026-12-03",
+ "hasta": "2026-12-03",
  "semanas": [
   "S1 · 1–6 dic",
   "S2 · 7–13 dic",
@@ -219,7 +219,22 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P1_AWR_BAL_V1",
    "navidad": false,
-   "metricas": {}
+   "metricas": {
+    "Meta|AWR": {
+     "imp": 5743.0,
+     "inv": 4437.0,
+     "v_hook": 761.0,
+     "v_ret": 62.0,
+     "compras": 0.0
+    },
+    "TikTok|AWR": {
+     "imp": 6683.0,
+     "inv": 5185.62,
+     "v_hook": 5006.0,
+     "v_ret": 2038.0,
+     "compras": 0.0
+    }
+   }
   },
   {
    "cod": "N2",
@@ -233,7 +248,22 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "24 dic",
    "anuncio": "P1_AWR_BAL_N2",
    "navidad": true,
-   "metricas": {}
+   "metricas": {
+    "Meta|AWR": {
+     "imp": 4590.0,
+     "inv": 3751.0,
+     "v_hook": 379.0,
+     "v_ret": 60.0,
+     "compras": 0.0
+    },
+    "TikTok|AWR": {
+     "imp": 10466.0,
+     "inv": 5488.43,
+     "v_hook": 6140.0,
+     "v_ret": 3162.0,
+     "compras": 0.0
+    }
+   }
   },
   {
    "cod": "N3",
@@ -247,7 +277,22 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "7 dic",
    "anuncio": "P1_AWR_BAL_N3",
    "navidad": true,
-   "metricas": {}
+   "metricas": {
+    "Meta|AWR": {
+     "imp": 4723.0,
+     "inv": 3837.0,
+     "v_hook": 577.0,
+     "v_ret": 89.0,
+     "compras": 0.0
+    },
+    "TikTok|AWR": {
+     "imp": 12445.0,
+     "inv": 6288.54,
+     "v_hook": 8205.0,
+     "v_ret": 4458.0,
+     "compras": 0.0
+    }
+   }
   },
   {
    "cod": "V6",
@@ -261,7 +306,22 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P1_AWR_MIL_V6",
    "navidad": false,
-   "metricas": {}
+   "metricas": {
+    "Meta|AWR": {
+     "imp": 4627.0,
+     "inv": 3825.0,
+     "v_hook": 243.0,
+     "v_ret": 19.0,
+     "compras": 0.0
+    },
+    "TikTok|AWR": {
+     "imp": 6650.0,
+     "inv": 4875.09,
+     "v_hook": 4368.0,
+     "v_ret": 1864.0,
+     "compras": 0.0
+    }
+   }
   },
   {
    "cod": "V9",
@@ -275,7 +335,22 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P1_AWR_MIL_V9",
    "navidad": false,
-   "metricas": {}
+   "metricas": {
+    "Meta|AWR": {
+     "imp": 4862.0,
+     "inv": 3826.0,
+     "v_hook": 455.0,
+     "v_ret": 37.0,
+     "compras": 0.0
+    },
+    "TikTok|AWR": {
+     "imp": 9470.0,
+     "inv": 5580.2,
+     "v_hook": 5891.0,
+     "v_ret": 3245.0,
+     "compras": 0.0
+    }
+   }
   },
   {
    "cod": "V2",
