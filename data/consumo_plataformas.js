@@ -1,7 +1,7 @@
 window.SPEND_DATA = {
- "generated_at": "2026-12-01T09:56",
+ "generated_at": "2026-12-03T08:34",
  "since": "2025-09-01",
- "until": "2026-12-01",
+ "until": "2026-12-03",
  "clients": {
   "baloto": {
    "name": "Baloto",
@@ -95,9 +95,9 @@ window.SPEND_DATA = {
    "errors": [],
    "foreign_currency": {},
    "fechas": {
-    "meta": "2026-12-01",
-    "tiktok": "2026-12-01",
-    "google": "2026-12-01"
+    "meta": "2026-12-03",
+    "tiktok": "2026-12-03",
+    "google": "2026-12-03"
    },
    "spend": {
     "2025-09": {
@@ -166,13 +166,13 @@ window.SPEND_DATA = {
      "google": 90313050.4
     },
     "2026-11": {
-     "meta": 114598238.0,
+     "meta": 114604573.0,
      "tiktok": 70805603.6,
      "google": 71874294.08
     },
     "2026-12": {
-     "meta": 387176.0,
-     "tiktok": 449633.44
+     "meta": 6656185.0,
+     "tiktok": 4781057.45
     }
    },
    "campaigns": {
@@ -1469,19 +1469,19 @@ window.SPEND_DATA = {
       "meta",
       "120217605484200680",
       "adcom_baloto_fb_ret_conversion-rmkt-ret_acumulado",
-      33161350.0
+      33163340.0
      ],
      [
       "meta",
       "120223284865130680",
       "adcom_baloto_fb_acq_meta_conversion-acq_influencers_meta",
-      21372931.0
+      21373394.0
      ],
      [
       "meta",
       "120237089274450680",
       "adcom_miloto_fb_ret_conversion-rmkt-ret_acumulado",
-      18831589.0
+      18835028.0
      ],
      [
       "google",
@@ -1493,7 +1493,7 @@ window.SPEND_DATA = {
       "meta",
       "120248278061500680",
       "adcom_baloto_fb_act_conversion_cali",
-      12935321.0
+      12935360.0
      ],
      [
       "google",
@@ -1547,7 +1547,7 @@ window.SPEND_DATA = {
       "meta",
       "120238152745210680",
       "adcom_colorloto_fb_ret_conversion-rmkt-ret_acumulado",
-      3668742.0
+      3669146.0
      ],
      [
       "meta",
@@ -1573,37 +1573,55 @@ window.SPEND_DATA = {
       "meta",
       "120237089274450680",
       "adcom_miloto_fb_ret_conversion-rmkt-ret_acumulado",
-      334724.0
+      3446552.0
      ],
      [
       "tiktok",
       "1856779037881585",
       "adcom_baloto_tiktok_acq_conversion-registros",
-      279466.3
+      3078861.11
      ],
      [
-      "tiktok",
-      "1868190541111394",
-      "adcom_miloto_tiktok_ret_conversion-rmkt-ret_miloto",
-      86677.34
-     ],
-     [
-      "tiktok",
-      "1879410124717122",
-      "adcom_baloto_tiktok_ret_conversion-rmkt-ret_acumulado",
-      65975.68
+      "meta",
+      "120217605484200680",
+      "adcom_baloto_fb_ret_conversion-rmkt-ret_acumulado",
+      2248907.0
      ],
      [
       "meta",
       "120223284865130680",
       "adcom_baloto_fb_acq_meta_conversion-acq_influencers_meta",
-      52452.0
+      943222.0
+     ],
+     [
+      "tiktok",
+      "1868190541111394",
+      "adcom_miloto_tiktok_ret_conversion-rmkt-ret_miloto",
+      875065.62
+     ],
+     [
+      "tiktok",
+      "1879410124717122",
+      "adcom_baloto_tiktok_ret_conversion-rmkt-ret_acumulado",
+      785124.64
+     ],
+     [
+      "tiktok",
+      "1883494424293425",
+      "adcom_baloto_tiktok_awa_videoviews_videos-onj",
+      24491.96
      ],
      [
       "tiktok",
       "1878953146799489",
       "adcom_baloto_tiktok_act_conversion_promocional-italia_2",
       17514.12
+     ],
+     [
+      "meta",
+      "120247968281870680",
+      "adcom_baloto_fb_awa_alcance_recordaciondemarca",
+      17504.0
      ]
     ]
    }
