@@ -221,20 +221,21 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 5743.0,
-     "inv": 4437.0,
-     "v_hook": 761.0,
-     "v_ret": 62.0,
+     "imp": 6129.0,
+     "inv": 4740.0,
+     "v_hook": 811.0,
+     "v_ret": 65.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 6683.0,
-     "inv": 5185.62,
-     "v_hook": 5006.0,
-     "v_ret": 2038.0,
+     "imp": 7299.0,
+     "inv": 5791.22,
+     "v_hook": 5461.0,
+     "v_ret": 2223.0,
      "compras": 0.0
     }
-   }
+   },
+   "preview": "../assets/videos-navidad/V1"
   },
   {
    "cod": "N2",
@@ -250,20 +251,21 @@ window.VIDEOS_NAVIDAD = {
    "navidad": true,
    "metricas": {
     "Meta|AWR": {
-     "imp": 4590.0,
-     "inv": 3751.0,
-     "v_hook": 379.0,
-     "v_ret": 60.0,
+     "imp": 4913.0,
+     "inv": 4022.0,
+     "v_hook": 422.0,
+     "v_ret": 64.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 10466.0,
-     "inv": 5488.43,
-     "v_hook": 6140.0,
-     "v_ret": 3162.0,
+     "imp": 11211.0,
+     "inv": 6008.17,
+     "v_hook": 6529.0,
+     "v_ret": 3389.0,
      "compras": 0.0
     }
-   }
+   },
+   "preview": "../assets/videos-navidad/N2"
   },
   {
    "cod": "N3",
@@ -279,20 +281,21 @@ window.VIDEOS_NAVIDAD = {
    "navidad": true,
    "metricas": {
     "Meta|AWR": {
-     "imp": 4723.0,
-     "inv": 3837.0,
-     "v_hook": 577.0,
-     "v_ret": 89.0,
+     "imp": 5174.0,
+     "inv": 4209.0,
+     "v_hook": 638.0,
+     "v_ret": 95.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 12445.0,
-     "inv": 6288.54,
-     "v_hook": 8205.0,
-     "v_ret": 4458.0,
+     "imp": 13477.0,
+     "inv": 6690.9,
+     "v_hook": 8876.0,
+     "v_ret": 4797.0,
      "compras": 0.0
     }
-   }
+   },
+   "preview": "../assets/videos-navidad/N3"
   },
   {
    "cod": "V6",
@@ -308,20 +311,21 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 4627.0,
-     "inv": 3825.0,
-     "v_hook": 243.0,
-     "v_ret": 19.0,
+     "imp": 5034.0,
+     "inv": 4168.0,
+     "v_hook": 276.0,
+     "v_ret": 23.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 6650.0,
-     "inv": 4875.09,
-     "v_hook": 4368.0,
-     "v_ret": 1864.0,
+     "imp": 7123.0,
+     "inv": 5364.54,
+     "v_hook": 4712.0,
+     "v_ret": 2015.0,
      "compras": 0.0
     }
-   }
+   },
+   "preview": "../assets/videos-navidad/V6"
   },
   {
    "cod": "V9",
@@ -337,20 +341,21 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 4862.0,
-     "inv": 3826.0,
-     "v_hook": 455.0,
-     "v_ret": 37.0,
+     "imp": 5322.0,
+     "inv": 4196.0,
+     "v_hook": 526.0,
+     "v_ret": 43.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 9470.0,
-     "inv": 5580.2,
-     "v_hook": 5891.0,
-     "v_ret": 3245.0,
+     "imp": 10334.0,
+     "inv": 6148.68,
+     "v_hook": 6376.0,
+     "v_ret": 3511.0,
      "compras": 0.0
     }
-   }
+   },
+   "preview": "../assets/videos-navidad/V9"
   },
   {
    "cod": "V2",
@@ -364,7 +369,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P2_AWR_BAL_V2",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "V3",
@@ -378,7 +384,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P2_AWR_BAL_V3",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "V4",
@@ -392,7 +399,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P2_AWR_BAL_V4",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "V5",
@@ -406,7 +414,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P2_AWR_BAL_V5",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "N4",
@@ -420,7 +429,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "20 dic",
    "anuncio": "P2_AWR_BAL_N4",
    "navidad": true,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "N5",
@@ -434,7 +444,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "24 dic",
    "anuncio": "P2_AWR_BAL_N5",
    "navidad": true,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "V7",
@@ -448,7 +459,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P2_AWR_MIL_V7",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "V8",
@@ -462,7 +474,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si deja de rendir",
    "anuncio": "P2_AWR_MIL_V8",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "V10",
@@ -476,7 +489,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Si no le gana a V7/V8",
    "anuncio": "P3_AWR_MIL_V10",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "N1",
@@ -490,7 +504,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "24 dic",
    "anuncio": "P3_AWR_BAL_N1",
    "navidad": true,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "N8",
@@ -504,7 +519,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "24 dic",
    "anuncio": "P3_AWR_MIL_N8",
    "navidad": true,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "N9",
@@ -518,7 +534,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "25 dic",
    "anuncio": "P3_AWR_MIL_N9",
    "navidad": true,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "N6",
@@ -532,7 +549,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "31 dic",
    "anuncio": "P3_AWR_BAL_N6",
    "navidad": true,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "N7",
@@ -546,7 +564,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "31 dic",
    "anuncio": "P3_AWR_BAL_N7",
    "navidad": true,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "N10",
@@ -560,7 +579,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "31 dic",
    "anuncio": "P3_AWR_MIL_N10",
    "navidad": true,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "I1",
@@ -574,7 +594,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Enero",
    "anuncio": "P4_AWR_BAL_I1",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "I2",
@@ -588,7 +609,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Enero",
    "anuncio": "P3_AWR_BAL_I2",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "I3",
@@ -602,7 +624,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Enero",
    "anuncio": "P4_AWR_BAL_I3",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "I5",
@@ -616,7 +639,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Enero",
    "anuncio": "P4_AWR_BAL_I5",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "I7",
@@ -630,7 +654,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Enero",
    "anuncio": "P4_AWR_MIL_I7",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "I8",
@@ -644,7 +669,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Enero",
    "anuncio": "P4_AWR_MIL_I8",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "I9",
@@ -658,7 +684,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Enero",
    "anuncio": "P4_AWR_MIL_I9",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   },
   {
    "cod": "I10",
@@ -672,7 +699,8 @@ window.VIDEOS_NAVIDAD = {
    "apaga": "Enero",
    "anuncio": "P4_AWR_MIL_I10",
    "navidad": false,
-   "metricas": {}
+   "metricas": {},
+   "preview": null
   }
  ]
 };

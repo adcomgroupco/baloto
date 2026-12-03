@@ -40,6 +40,17 @@
   .st-gana { background: #D9EAD3; color: #274E13; } .st-off { background: #F4CCCC; color: #990000; } .st-aire { background: #FFF2CC; color: #7F6000; }
   tr.nav td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
   .num { text-align: right; white-space: nowrap; }
+  .vid { display: flex; gap: 12px; align-items: flex-start; }
+  .thumb { flex: none; width: 54px; height: 96px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #EEE; padding: 0; cursor: pointer; position: relative; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 18px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  .thumb.sin { cursor: default; display: grid; place-items: center; font-size: 10px; color: #999; }
+  .thumb.sin::after { content: none; }
+  dialog.player { border: 0; border-radius: 16px; padding: 0; background: #000; max-width: min(92vw, 400px); }
+  dialog.player::backdrop { background: rgba(0,0,0,.7); }
+  dialog.player video { display: block; width: 100%; max-height: 82vh; }
+  dialog.player .cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; color: #fff; font-size: 13px; }
+  dialog.player button { font: inherit; background: none; border: 0; color: #fff; font-size: 20px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -121,6 +132,7 @@
 
 <footer>ADCOM · Baloto · Videos de Navidad · Fuente: plan de pauta y guiones de ONJ (25 nov 2026), flow de diciembre, Meta y TikTok</footer>
 </div>
+<dialog class="player" id="player"><div class="cab"><span id="player-t"></span><button type="button" id="player-x" aria-label="Cerrar">×</button></div><video id="player-v" controls playsinline preload="none"></video></dialog>
 <script src="../data/videos_navidad.js"></script>
 <script>
 (function () {
@@ -180,7 +192,10 @@
       return filtro === "Todos" || v.paquete.slice(0, 2) === filtro;
     }).map(function (v) {
       var e = estado(v), imp = suma(v, "imp"), inv = suma(v, "inv");
-      return '<tr' + (v.navidad ? ' class="nav"' : '') + '><td><b>' + v.cod + '</b> · ' + esc(v.video) + '<br><small class="muted">' + esc(v.paquete) + ' · ' + esc(v.anuncio) + '</small></td>' +
+      var th = v.preview
+        ? '<button type="button" class="thumb" data-v="' + esc(v.preview) + '" data-t="' + esc(v.cod + ' · ' + v.video) + '" aria-label="Ver video ' + esc(v.cod) + '"><img src="' + esc(v.preview) + '.jpg" alt="" loading="lazy"></button>'
+        : '<span class="thumb sin">Por llegar</span>';
+      return '<tr' + (v.navidad ? ' class="nav"' : '') + '><td><div class="vid">' + th + '<div><b>' + v.cod + '</b> · ' + esc(v.video) + '<br><small class="muted">' + esc(v.paquete) + ' · ' + esc(v.anuncio) + '</small></div></div></td>' +
         '<td>' + v.marca + '</td><td>' + esc(v.prueba) + '</td><td>' + esc(v.decision) + '</td><td><span class="estado ' + e[1] + '">' + esc(e[0]) + '</span></td>' +
         '<td class="num">' + hook(v, "Meta") + '</td><td class="num">' + hook(v, "TikTok") + '</td><td class="num">' + (imp ? n(imp) : "—") + '</td>' +
         '<td class="num">' + (inv ? "$" + n(inv) : "—") + '</td><td><small>' + esc(v.pasa_a) + '<br>Se apaga: ' + esc(v.apaga) + '</small></td></tr>';
@@ -195,6 +210,18 @@
     pinta();
   });
   pinta();
+
+  var dlg = document.getElementById("player"), vid = document.getElementById("player-v");
+  document.querySelector("#videos tbody").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button.thumb"); if (!b) return;
+    document.getElementById("player-t").textContent = b.dataset.t;
+    vid.poster = b.dataset.v + ".jpg"; vid.src = b.dataset.v + ".mp4";
+    dlg.showModal(); vid.play().catch(function () {});
+  });
+  function cerrar() { vid.pause(); vid.removeAttribute("src"); vid.load(); }
+  document.getElementById("player-x").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("close", cerrar);
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
 })();
 </script>
 </body>
