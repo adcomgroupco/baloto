@@ -5,27 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Tablero Baloto</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/adcom.css">
-<link rel="stylesheet" href="../assets/css/tablero.css">
-<link rel="stylesheet" href="../assets/css/seguimiento.css">
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="stylesheet" href="../assets/ds/adcom-dash.css">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tablero.css?v=20261203">
+<link rel="stylesheet" href="../assets/css/seguimiento.css?v=20261203">
 <style>
-/* pestañas del tablero */
-.tabs{display:flex;gap:4px;padding:0 4px;border-top:1px solid var(--gray-100);margin-top:6px;padding-top:6px;flex-wrap:wrap}
-.tab{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--gray-500);padding:7px 14px;border-radius:8px;cursor:pointer}
-.tab:hover{background:var(--gray-50);color:var(--black)}
-.tab.on{background:var(--black);color:#fff}
-.tab small{font-weight:400;opacity:.7;margin-left:4px}
+/* pestañas del tablero: lo que se toca es redondo; la pestaña abierta, en lima */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--piedra);margin-top:2px;padding-top:10px}
+.tab{border:1px solid transparent;background:transparent;font:inherit;font-size:14px;font-weight:500;color:var(--tinta-secundaria);min-height:40px;padding:0 16px;border-radius:var(--radius-pill);cursor:pointer}
+.tab:hover{border-color:var(--piedra-borde);color:var(--sumi)}
+.tab.on{background:var(--lima);border-color:var(--sumi);color:var(--sumi)}
+.tab small{font-size:13px;font-weight:400;color:var(--tinta-suave);margin-left:6px}
+.tab.on small{color:var(--sumi)}
 .tab-panel{display:none}.tab-panel.on{display:block}
 .tb-row.hide{display:none}
-.content .card.panel-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px}
-.lede-tab{font-size:12.5px;color:var(--gray-500);margin:0 0 12px}
-.cpx{display:block;font-size:10px;color:var(--gray-400);font-weight:400}
-.kpi-grid.kpi-4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:900px){.kpi-grid.kpi-4{grid-template-columns:repeat(2,1fr)}}
+.lede-tab{font-size:14px;color:var(--tinta-suave);margin:0 0 12px}
+.kpi-grid.kpi-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.kpi-grid.kpi-4{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap}}
+@media(max-width:560px){.kpi-grid.kpi-4{grid-template-columns:minmax(0,1fr)}}
 </style>
-<script defer src="../assets/js/adcom.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="../data/baloto_data.js"></script>
@@ -37,7 +38,7 @@
 <script src="../assets/js/hoja.js"></script>
 <script src="../assets/js/resultados.js"></script>
 </head>
-<body class="con-shell">
+<body class="con-shell dash">
 <div id="loading">
   <div class="spinner"></div>
   <div id="ld-msg">Cargando datos...</div>
@@ -45,7 +46,7 @@
 
 <nav class="app-sidebar">
   <div class="app-sidebar-top">
-    <a class="app-sidebar-brand" href="../index.html"><i></i>Master Baloto</a>
+    <a class="app-sidebar-brand ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Master Baloto</i></a>
     <div class="app-sidebar-client">
       <span class="app-sidebar-client-label">Cliente</span>
       <strong class="app-sidebar-client-name">Baloto, Miloto y Colorloto · presupuesto y resultados</strong>
@@ -205,7 +206,9 @@ const MESES = ['','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','n
 const MESES_L = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const ETAPAS = ['AWARENESS','ACQUISITION','ACTIVATION','RETENTION'];
 const ET_LBL = {AWARENESS:'Awareness', ACQUISITION:'Adquisición', ACTIVATION:'Activación', RETENTION:'Retención', OTRA:'Otra'};
-const ET_COL = {AWARENESS:'#ffd400', ACQUISITION:'#7dd3fc', ACTIVATION:'#a78bfa', RETENTION:'#4ade80', OTRA:'#d4d4d4'};
+// colores de gráfica: salen de los tokens de tablero.css (series --s-* del sistema)
+const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ET_COL = {AWARENESS:tok('--et-awa'), ACQUISITION:tok('--et-acq'), ACTIVATION:tok('--et-act'), RETENTION:tok('--et-ret'), OTRA:tok('--et-otra')};
 let CONECTADOS = ['Meta','TikTok'];
 let CHARTS = {}, EVO = 'mes', QUICK = 'mes', CURVA = null, SORT = {col:'inv', dir:-1};
 
@@ -605,12 +608,12 @@ function renderCurvas(f){
     k('Alcance nuevo por $1 M', fN(nuevo), 'últimos 7 días con datos del mes'),
   ].join('');
   document.getElementById('curva-note').textContent = 'TikTok a nivel cuenta · Meta sin campañas de awareness desde agosto';
-  const css = getComputedStyle(document.body), fg = css.getPropertyValue('--fg-muted').trim() || '#888';
-  const colors = ['#d4d4d4','#a3a3a3','#ffd400','#050505'], col = i => colors[colors.length - cv.length + i] || '#d4d4d4';
+  const css = getComputedStyle(document.body), fg = css.getPropertyValue('--fg-muted').trim() || '#4a4a46';
+  const colors = [tok('--s-otro'), tok('--tinta-tenue'), tok('--tinta-secundaria'), tok('--s-tiktok')], col = i => colors[colors.length - cv.length + i] || colors[0];
   const ds = (fn, extra) => cv.map((c, i) => ({label: MESES_L[+c.mes.slice(5,7)], data: c.tiktok.map(fn), borderColor: col(i), backgroundColor: col(i),
     borderWidth: c.mes === CURVA ? 3 : 1.6, tension: .25, pointRadius: c.tiktok.map(p => tfDias.has(p[0]) ? 3.5 : 0), ...extra}));
   const base = (yt, xt, tip) => ({responsive:true, maintainAspectRatio:false, interaction:{mode:'nearest', intersect:false}, parsing:false,
-    plugins:{legend:{labels:{boxWidth:10, font:{family:'Poppins', size:11}, color:fg}}, tooltip:{callbacks:{label: tip}}},
+    plugins:{legend:{labels:{boxWidth:10, font:{family:'Inter', size:11}, color:fg}}, tooltip:{callbacks:{label: tip}}},
     scales:{x:{type:'linear', ticks:{color:fg, font:{size:10}}, grid:{display:false}, title:{display:true, text:xt, color:fg, font:{size:10}}},
       y:{beginAtZero:true, ticks:{color:fg, font:{size:10}}, title:{display:true, text:yt, color:fg, font:{size:10}}}}});
   const day = p => +p[0].slice(8,10);
@@ -618,8 +621,8 @@ function renderCurvas(f){
   const sets = ds(p => ({x: p[1]/1e6, y: p[3]/1e6}));
   if(fit){ const sm = Math.max(fitFin / 1e6 * 1.3, pptoProy / 1e6 * 1.05), pts = [];
     for(let i = 0; i <= 40; i++){ const x = sm * i / 40; pts.push({x, y: fit.R(x)}) }
-    sets.push({label: 'Curva ' + fitLbl, data: pts, borderColor: '#050505', borderDash: [5,4], borderWidth: 1.5, pointRadius: 0, backgroundColor: '#050505'});
-    sets.push({label: 'Proyección', data: [{x: pptoProy / 1e6, y: fit.R(pptoProy / 1e6)}], borderColor: '#b91c1c', backgroundColor: '#b91c1c', pointRadius: 6, pointStyle: 'rectRot', showLine: false}) }
+    sets.push({label: 'Curva ' + fitLbl, data: pts, borderColor: tok('--sumi'), borderDash: [5,4], borderWidth: 1.5, pointRadius: 0, backgroundColor: tok('--sumi')});
+    sets.push({label: 'Proyección', data: [{x: pptoProy / 1e6, y: fit.R(pptoProy / 1e6)}], borderColor: tok('--s-prog'), backgroundColor: tok('--s-prog'), pointRadius: 6, pointStyle: 'rectRot', showLine: false}) }
   draw('ch-alc-inv', 'line', {datasets: sets}, base('Millones de personas', 'Inversión acumulada (millones COP)', c => `${c.dataset.label}: ${fD(c.raw.y, 2)} M personas con $${fD(c.raw.x, 1)} M`));
   draw('ch-frec', 'line', {datasets: ds(p => ({x: day(p), y: div(p[2], p[3]) || 0}))}, base('Frecuencia', 'Día del mes', c => `${c.dataset.label}, día ${c.raw.x}: ${fD(c.raw.y, 2)}`));
   const marg = cv.map((c, i) => { const pts = []; for(let j = 6; j < c.tiktok.length; j += 7){ const a = j >= 7 ? c.tiktok[j-7] : [0,0,0,0], b = c.tiktok[j];
@@ -672,13 +675,13 @@ function renderEvo(f){
   const lab = k => mes ? MESES[+k.slice(5,7)] + ' ' + k.slice(2,4) + (parcial(k) ? '*' : '') : fDate(k);
   document.getElementById('evo-note').textContent = mes ? `todos los meses hasta la fecha final, con los filtros de plataforma, etapa y marca${ks.some(parcial) ? ' · * mes en curso, al ' + fDate(D.hasta) : ''}` : 'semanas de lunes a domingo dentro del rango';
   const ge = {}; rows.forEach(r => { const k = key(r) + '|' + r.c.etapa; ge[k] = (ge[k] || 0) + r.inv });
-  const css = getComputedStyle(document.body), fg = css.getPropertyValue('--fg-muted').trim() || '#888';
+  const css = getComputedStyle(document.body), fg = css.getPropertyValue('--fg-muted').trim() || '#4a4a46';
   draw('ch-evo', 'bar', {labels: ks.map(lab), datasets: [
     ...ETAPAS.map(e => ({type:'bar', label: ET_LBL[e], data: ks.map(k => Math.round(ge[k + '|' + e] || 0)), backgroundColor: ET_COL[e], stack:'inv', yAxisID:'y1', order:3})),
-    {type:'line', label:'Compras', data: ks.map(k => g[k].com), borderColor:'#050505', backgroundColor:'#050505', tension:.25, yAxisID:'y', order:0},
-    {type:'line', label:'Registros', data: ks.map(k => g[k].reg), borderColor:'#b45309', backgroundColor:'#b45309', borderDash:[4,3], tension:.25, yAxisID:'y2', order:1}]},
+    {type:'line', label:'Compras', data: ks.map(k => g[k].com), borderColor:tok('--sumi'), backgroundColor:tok('--sumi'), tension:.25, yAxisID:'y', order:0},
+    {type:'line', label:'Registros', data: ks.map(k => g[k].reg), borderColor:tok('--tg-naranja'), backgroundColor:tok('--tg-naranja'), borderDash:[4,3], tension:.25, yAxisID:'y2', order:1}]},
     {responsive:true, maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
-      plugins:{legend:{labels:{boxWidth:10, font:{family:'Poppins', size:11}, color:fg}}, tooltip:{callbacks:{label: c => c.dataset.label + ': ' + (c.dataset.yAxisID === 'y1' ? fCOP(c.raw) : fN(c.raw))}}},
+      plugins:{legend:{labels:{boxWidth:10, font:{family:'Inter', size:11}, color:fg}}, tooltip:{callbacks:{label: c => c.dataset.label + ': ' + (c.dataset.yAxisID === 'y1' ? fCOP(c.raw) : fN(c.raw))}}},
       scales:{x:{stacked:true, ticks:{color:fg, font:{size:10}}, grid:{display:false}},
         y1:{stacked:true, position:'left', beginAtZero:true, ticks:{color:fg, font:{size:10}, callback: v => '$' + (v/1e6) + ' M'}, title:{display:true, text:'Inversión por etapa', color:fg, font:{size:10}}},
         y:{position:'right', beginAtZero:true, grid:{display:false}, ticks:{color:fg, font:{size:10}}, title:{display:true, text:'Compras', color:fg, font:{size:10}}},

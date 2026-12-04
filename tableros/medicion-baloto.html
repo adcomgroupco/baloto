@@ -5,30 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Baloto · Medición día a día</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/css/reportes.css">
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/reportes.css?v=20261203">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
-.chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 6px; }
-.chart-card h3 { font-size: 17px; }
-.chart-card .sub { font-size: 13px; color: var(--muted); }
-.chart-wrap { position: relative; height: 340px; }
+.chart-card { background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-panel); padding: var(--space-6); display: grid; gap: var(--space-2); }
+.chart-card h3 { font-size: 20px; letter-spacing: -.01em; }
+.chart-card .sub { font-size: 14px; color: var(--tinta-suave); max-width: 90ch; }
+.chart-wrap { position: relative; height: 340px; margin-top: var(--space-2); }
 .rangos { display: flex; gap: 8px; flex-wrap: wrap; }
-.rangos button { font: 600 13px var(--f); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; color: var(--ink); }
-.rangos button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-.kpi small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-.baja { color: #b91c1c; } .sube { color: #15803d; }
-#estado { font-size: 13px; color: var(--muted); }
+.rangos button { font: 500 14px var(--font-body); min-height: var(--target-min); padding: 0 20px; border-radius: var(--radius-pill); border: 1px solid var(--piedra-borde); background: transparent; cursor: pointer; color: var(--sumi); }
+.rangos button:hover { border-color: var(--sumi); }
+.rangos button.on { background: var(--lima); border-color: var(--sumi); color: var(--sumi); }
+.kpi small { display: block; font-size: 13px; color: var(--tinta-suave); margin-top: 2px; }
+/* variación: color de estado provisional + forma (triángulo), nunca solo color */
+.baja { color: var(--neg); } .sube { color: var(--pos); }
+.baja::before { content: "▼ "; } .sube::before { content: "▲ "; }
+#estado { font-size: 14px; color: var(--tinta-suave); }
 td.n, th.n { text-align: right; }
+@media (max-width: 640px) { .chart-wrap { height: 280px; } .chart-card { padding: var(--space-4); } }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Baloto · Medición día a día</i></a>
+    <a class="back" href="../index.html">← Master Baloto</a>
+  </nav>
+</header>
+<main class="wrap" id="contenido" tabindex="-1">
 
 <header class="top">
-  <a class="back" href="../index.html">← Master Baloto</a>
-  <div class="brand"><i></i>ADCOM <span class="sep">×</span> BALOTO</div>
   <h1>Medición <span>día a día</span></h1>
   <p>Compras, ingresos y registros que llegan a GA4 frente a lo que cuenta cada plataforma. Sirve para ver cuándo cambia un evento de medición y a qué fuentes afecta.</p>
 </header>
@@ -95,15 +106,16 @@ td.n, th.n { text-align: right; }
   <p class="note">Fuente: hoja "[Baloto] Fuente de datos" (pestañas GA4_BALOTO y RESUMEN GENERAL), leída en vivo. Valores en pesos colombianos.</p>
 </section>
 
-<footer>ADCOM · Baloto · Medición día a día</footer>
-</div>
+</main>
+
+<footer class="ad-foot"><div class="ad-foot__in"><span>ADCOM · Baloto · Medición día a día</span><span>Adcom &middot; &Aacute;rea digital</span></div></footer>
 
 <script>
 const SHEET_ID = '1zEv8npIyHnoaEXKZDRh-vpyo88RU0WmKUgSKwSYzaMU';
 const DESDE = '2026-08-01';
 const HITOS = [['2026-09-24', 'Cambio del evento de registro'], ['2026-10-29', 'Despliegue de ingresos']];
 const ANTES = ['2026-10-22', '2026-10-28'], DESPUES = '2026-10-30';
-const C = {ga4: '#141414', meta: '#2563eb', tiktok: '#e11d48', google: '#16a34a', acc: '#FFC000'};
+const C = {ga4: '#141414', meta: '#3b5bc9', tiktok: '#1c8c83', google: '#8a6500', acc: '#8A8A84'};
 let SEQ = 0, DIAS = [], charts = {};
 
 // JSONP de gviz: funciona tanto en la web como abriendo el archivo local
@@ -154,7 +166,7 @@ const hitos = {id: 'hitos', afterDatasetsDraw(ch){
   const {ctx, chartArea: a, scales: {x}} = ch, labels = ch.data.labels;
   HITOS.forEach(([d, txt]) => { const i = labels.indexOf(d); if(i < 0) return; const px = x.getPixelForValue(i);
     ctx.save(); ctx.strokeStyle = C.acc; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
-    ctx.setLineDash([]); ctx.fillStyle = '#63635E'; ctx.font = '600 11px Poppins, sans-serif'; ctx.textAlign = 'right'; ctx.fillText(txt, px - 6, a.top + 12); ctx.restore() }) }};
+    ctx.setLineDash([]); ctx.fillStyle = '#4A4A46'; ctx.font = '500 12px Inter, sans-serif'; ctx.textAlign = 'right'; ctx.fillText(txt, px - 6, a.top + 12); ctx.restore() }) }};
 
 function draw(id, sets, fmt){
   charts[id]?.destroy();
@@ -162,10 +174,10 @@ function draw(id, sets, fmt){
     data: {labels: VIS.map(x => x.d), datasets: sets.map(([label, key, color, dash]) => ({label, data: VIS.map(x => x[key]), borderColor: color, backgroundColor: color,
       borderWidth: label.startsWith('GA4') ? 2.6 : 1.8, borderDash: dash ? [5, 3] : [], pointRadius: 0, pointHoverRadius: 4, tension: .2}))},
     options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
-      plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8, font: {family: 'Poppins'}}},
+      plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8, font: {family: 'Inter'}}},
         tooltip: {callbacks: {title: i => fD(i[0].label), label: i => ` ${i.dataset.label}: ${fmt(i.parsed.y)}`}}},
-      scales: {x: {ticks: {callback: function(v){ return fD(this.getLabelForValue(v)) }, maxTicksLimit: 12, font: {family: 'Poppins'}}, grid: {display: false}},
-        y: {beginAtZero: true, ticks: {callback: v => fmt(v), font: {family: 'Poppins'}}, grid: {color: '#EEEEEA'}}}}});
+      scales: {x: {ticks: {callback: function(v){ return fD(this.getLabelForValue(v)) }, maxTicksLimit: 12, font: {family: 'Inter'}}, grid: {display: false}},
+        y: {beginAtZero: true, ticks: {callback: v => fmt(v), font: {family: 'Inter'}}, grid: {color: '#E4E2DC'}}}}});
 }
 
 let VIS = [];
