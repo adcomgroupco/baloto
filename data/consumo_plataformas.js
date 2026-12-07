@@ -1,5 +1,5 @@
 window.SPEND_DATA = {
- "generated_at": "2026-12-07T06:03",
+ "generated_at": "2026-12-07T07:35",
  "since": "2025-09-01",
  "until": "2026-12-07",
  "clients": {
@@ -183,9 +183,9 @@ window.SPEND_DATA = {
      "google": 71874294.08
     },
     "2026-12": {
-     "meta": 27819506.0,
-     "tiktok": 13977081.81,
-     "google": 9874389.52
+     "meta": 27880410.0,
+     "tiktok": 14112389.23,
+     "google": 9935705.75
     }
    },
    "campaigns": {
@@ -1592,85 +1592,85 @@ window.SPEND_DATA = {
       "meta",
       "120217605484200680",
       "adcom_baloto_fb_ret_conversion-rmkt-ret_acumulado",
-      9932292.0
+      9932341.0
      ],
      [
       "tiktok",
       "1856779037881585",
       "adcom_baloto_tiktok_acq_conversion-registros",
-      7634796.89
+      7706212.79
      ],
      [
       "google",
       "23771945181",
       "adcom_baloto_gg_awa_search_category_trafico_awa_googleads",
-      5906317.57
+      5941711.5
      ],
      [
       "google",
       "23767709733",
       "adcom_baloto_gg_awa_search_competencia_trafico_awa_googleads",
-      2484193.35
+      2500751.2
      ],
      [
       "meta",
       "120223284865130680",
       "adcom_baloto_fb_acq_meta_conversion-acq_influencers_meta",
-      2464269.0
+      2475559.0
      ],
      [
       "tiktok",
       "1879410124717122",
       "adcom_baloto_tiktok_ret_conversion-rmkt-ret_acumulado",
-      2212508.7
+      2226055.08
      ],
      [
       "tiktok",
       "1868190541111394",
       "adcom_miloto_tiktok_ret_conversion-rmkt-ret_miloto",
-      2183226.47
+      2206608.35
      ],
      [
       "meta",
       "120238152745210680",
       "adcom_colorloto_fb_ret_conversion-rmkt-ret_acumulado",
-      1895516.0
+      1910424.0
      ],
      [
       "tiktok",
       "1883494424293425",
       "adcom_baloto_tiktok_awa_videoviews_videos-onj",
-      1542238.21
+      1562636.93
      ],
      [
       "google",
       "23555995864",
       "adcom_baloto_gg_traf_pmax_trafico_traf_googleads",
-      1483878.6
+      1493243.05
      ],
      [
       "meta",
       "120231325684940680",
       "adcom_baloto_fb_act_conversion-rmkt-crm_act",
-      1390661.0
+      1405922.0
      ],
      [
       "meta",
       "120247968281870680",
       "adcom_baloto_fb_awa_alcance_recordaciondemarca",
-      971297.0
+      980449.0
      ],
      [
       "meta",
       "120248718472400680",
       "adcom_baloto_fb_act_conversion_promocional-navidad",
-      787974.0
+      798218.0
      ],
      [
       "tiktok",
       "1883563741401106",
       "adcom_baloto_tiktok_act_conversion_promocional-navidad",
-      386797.42
+      393361.96
      ],
      [
       "tiktok",
