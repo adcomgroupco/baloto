@@ -1,6 +1,6 @@
 window.VIDEOS_NAVIDAD = {
- "actualizado": "2026-12-07",
- "hasta": "2026-12-07",
+ "actualizado": "2026-12-09",
+ "hasta": "2026-12-09",
  "semanas": [
   "S1 · 1–6 dic",
   "S2 · 7–13 dic",
@@ -221,17 +221,38 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 121073.0,
-     "inv": 103536.0,
-     "v_hook": 13613.0,
-     "v_ret": 1045.0,
+     "imp": 145197.0,
+     "inv": 124982.0,
+     "v_hook": 15994.0,
+     "v_ret": 1204.0,
+     "compras": 0.0
+    },
+    "Meta|ACQ": {
+     "imp": 20.0,
+     "inv": 110.0,
+     "v_hook": 1.0,
+     "v_ret": 0.0,
+     "compras": 0.0
+    },
+    "Meta|ACT": {
+     "imp": 3473.0,
+     "inv": 21031.0,
+     "v_hook": 400.0,
+     "v_ret": 64.0,
+     "compras": 0.0
+    },
+    "TikTok|ACT": {
+     "imp": 0.0,
+     "inv": 0.0,
+     "v_hook": 0.0,
+     "v_ret": 0.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 183282.0,
-     "inv": 170466.98,
-     "v_hook": 136411.0,
-     "v_ret": 55008.0,
+     "imp": 192345.0,
+     "inv": 180053.56,
+     "v_hook": 142826.0,
+     "v_ret": 57559.0,
      "compras": 0.0
     }
    },
@@ -251,17 +272,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": true,
    "metricas": {
     "Meta|AWR": {
-     "imp": 120427.0,
-     "inv": 103410.0,
-     "v_hook": 9538.0,
-     "v_ret": 1309.0,
+     "imp": 144804.0,
+     "inv": 124982.0,
+     "v_hook": 11237.0,
+     "v_ret": 1529.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 228328.0,
-     "inv": 169850.39,
-     "v_hook": 116741.0,
-     "v_ret": 63692.0,
+     "imp": 241511.0,
+     "inv": 181762.36,
+     "v_hook": 123341.0,
+     "v_ret": 67025.0,
      "compras": 0.0
     }
    },
@@ -281,17 +302,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": true,
    "metricas": {
     "Meta|AWR": {
-     "imp": 119250.0,
-     "inv": 103173.0,
-     "v_hook": 14610.0,
-     "v_ret": 2084.0,
+     "imp": 143741.0,
+     "inv": 124976.0,
+     "v_hook": 17761.0,
+     "v_ret": 2535.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 367079.0,
-     "inv": 170472.77,
-     "v_hook": 217513.0,
-     "v_ret": 127422.0,
+     "imp": 394829.0,
+     "inv": 184350.51,
+     "v_hook": 232093.0,
+     "v_ret": 136173.0,
      "compras": 0.0
     }
    },
@@ -311,17 +332,24 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 117235.0,
-     "inv": 103188.0,
-     "v_hook": 5525.0,
-     "v_ret": 482.0,
+     "imp": 141391.0,
+     "inv": 124980.0,
+     "v_hook": 6522.0,
+     "v_ret": 575.0,
+     "compras": 0.0
+    },
+    "TikTok|ACT": {
+     "imp": 0.0,
+     "inv": 0.0,
+     "v_hook": 0.0,
+     "v_ret": 0.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 135083.0,
-     "inv": 171113.17,
-     "v_hook": 99279.0,
-     "v_ret": 44223.0,
+     "imp": 141409.0,
+     "inv": 180424.78,
+     "v_hook": 103603.0,
+     "v_ret": 46257.0,
      "compras": 0.0
     }
    },
@@ -341,17 +369,31 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 121279.0,
-     "inv": 103305.0,
-     "v_hook": 12907.0,
-     "v_ret": 1038.0,
+     "imp": 145739.0,
+     "inv": 124982.0,
+     "v_hook": 15376.0,
+     "v_ret": 1247.0,
+     "compras": 0.0
+    },
+    "Meta|ACQ": {
+     "imp": 9.0,
+     "inv": 47.0,
+     "v_hook": 1.0,
+     "v_ret": 0.0,
+     "compras": 0.0
+    },
+    "Meta|ACT": {
+     "imp": 2514.0,
+     "inv": 15478.0,
+     "v_hook": 356.0,
+     "v_ret": 68.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 239587.0,
-     "inv": 169884.95,
-     "v_hook": 141128.0,
-     "v_ret": 76416.0,
+     "imp": 252905.0,
+     "inv": 182146.0,
+     "v_hook": 148564.0,
+     "v_ret": 80285.0,
      "compras": 0.0
     }
    },
@@ -371,17 +413,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 62404.0,
-     "inv": 57170.0,
-     "v_hook": 4656.0,
-     "v_ret": 316.0,
+     "imp": 111296.0,
+     "inv": 99977.0,
+     "v_hook": 8100.0,
+     "v_ret": 570.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 57665.0,
-     "inv": 86278.68,
-     "v_hook": 40619.0,
-     "v_ret": 17910.0,
+     "imp": 108425.0,
+     "inv": 138712.4,
+     "v_hook": 73732.0,
+     "v_ret": 31322.0,
      "compras": 0.0
     }
    },
@@ -401,17 +443,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 63287.0,
-     "inv": 57098.0,
-     "v_hook": 8506.0,
-     "v_ret": 968.0,
+     "imp": 113159.0,
+     "inv": 99974.0,
+     "v_hook": 14907.0,
+     "v_ret": 1683.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 151751.0,
-     "inv": 86299.41,
-     "v_hook": 98631.0,
-     "v_ret": 60851.0,
+     "imp": 233742.0,
+     "inv": 138345.51,
+     "v_hook": 152682.0,
+     "v_ret": 93580.0,
      "compras": 0.0
     }
    },
@@ -431,17 +473,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 65163.0,
-     "inv": 57424.0,
-     "v_hook": 6550.0,
-     "v_ret": 661.0,
+     "imp": 115505.0,
+     "inv": 99965.0,
+     "v_hook": 11842.0,
+     "v_ret": 1125.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 117686.0,
-     "inv": 86404.5,
-     "v_hook": 82697.0,
-     "v_ret": 43497.0,
+     "imp": 193691.0,
+     "inv": 141455.01,
+     "v_hook": 135230.0,
+     "v_ret": 70006.0,
      "compras": 0.0
     }
    },
@@ -461,17 +503,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 67219.0,
-     "inv": 58529.0,
-     "v_hook": 7396.0,
-     "v_ret": 479.0,
+     "imp": 116348.0,
+     "inv": 99967.0,
+     "v_hook": 12466.0,
+     "v_ret": 817.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 136983.0,
-     "inv": 86360.41,
-     "v_hook": 84560.0,
-     "v_ret": 44597.0,
+     "imp": 214674.0,
+     "inv": 138525.76,
+     "v_hook": 132683.0,
+     "v_ret": 69379.0,
      "compras": 0.0
     }
    },
@@ -491,17 +533,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": true,
    "metricas": {
     "Meta|AWR": {
-     "imp": 63276.0,
-     "inv": 58825.0,
-     "v_hook": 7418.0,
-     "v_ret": 716.0,
+     "imp": 110163.0,
+     "inv": 99970.0,
+     "v_hook": 12363.0,
+     "v_ret": 1181.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 136652.0,
-     "inv": 86609.34,
-     "v_hook": 75256.0,
-     "v_ret": 39242.0,
+     "imp": 208613.0,
+     "inv": 139260.42,
+     "v_hook": 116704.0,
+     "v_ret": 60958.0,
      "compras": 0.0
     }
    },
@@ -521,17 +563,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": true,
    "metricas": {
     "Meta|AWR": {
-     "imp": 62157.0,
-     "inv": 56139.0,
-     "v_hook": 9468.0,
-     "v_ret": 1624.0,
+     "imp": 112915.0,
+     "inv": 99977.0,
+     "v_hook": 16490.0,
+     "v_ret": 2828.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 136146.0,
-     "inv": 85838.59,
-     "v_hook": 88752.0,
-     "v_ret": 47343.0,
+     "imp": 217190.0,
+     "inv": 138104.7,
+     "v_hook": 139657.0,
+     "v_ret": 74462.0,
      "compras": 0.0
     }
    },
@@ -551,17 +593,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 61657.0,
-     "inv": 54232.0,
-     "v_hook": 6585.0,
-     "v_ret": 908.0,
+     "imp": 115050.0,
+     "inv": 99952.0,
+     "v_hook": 11623.0,
+     "v_ret": 1563.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 97295.0,
-     "inv": 86273.58,
-     "v_hook": 71888.0,
-     "v_ret": 32681.0,
+     "imp": 153857.0,
+     "inv": 137456.32,
+     "v_hook": 111857.0,
+     "v_ret": 50149.0,
      "compras": 0.0
     }
    },
@@ -581,17 +623,17 @@ window.VIDEOS_NAVIDAD = {
    "navidad": false,
    "metricas": {
     "Meta|AWR": {
-     "imp": 62653.0,
-     "inv": 55268.0,
-     "v_hook": 5548.0,
-     "v_ret": 395.0,
+     "imp": 115445.0,
+     "inv": 99977.0,
+     "v_hook": 9845.0,
+     "v_ret": 702.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
-     "imp": 95801.0,
-     "inv": 86586.06,
-     "v_hook": 68592.0,
-     "v_ret": 29116.0,
+     "imp": 154414.0,
+     "inv": 137766.19,
+     "v_hook": 107079.0,
+     "v_ret": 45486.0,
      "compras": 0.0
     }
    },
