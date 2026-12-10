@@ -228,18 +228,18 @@ window.VIDEOS_NAVIDAD = {
      "compras": 0.0
     },
     "Meta|ACQ": {
-     "imp": 14869.0,
-     "inv": 74761.0,
-     "v_hook": 3939.0,
-     "v_ret": 960.0,
+     "imp": 15325.0,
+     "inv": 77364.0,
+     "v_hook": 4032.0,
+     "v_ret": 987.0,
      "compras": 122.0
     },
     "Meta|ACT": {
-     "imp": 36319.0,
-     "inv": 195322.0,
-     "v_hook": 8188.0,
-     "v_ret": 1311.0,
-     "compras": 1689.0
+     "imp": 36648.0,
+     "inv": 197318.0,
+     "v_hook": 8261.0,
+     "v_ret": 1321.0,
+     "compras": 1705.0
     },
     "TikTok|ACT": {
      "imp": 0.0,
@@ -376,18 +376,18 @@ window.VIDEOS_NAVIDAD = {
      "compras": 0.0
     },
     "Meta|ACQ": {
-     "imp": 1449.0,
-     "inv": 7275.0,
-     "v_hook": 341.0,
-     "v_ret": 77.0,
+     "imp": 1467.0,
+     "inv": 7393.0,
+     "v_hook": 354.0,
+     "v_ret": 81.0,
      "compras": 40.0
     },
     "Meta|ACT": {
-     "imp": 16688.0,
-     "inv": 96911.0,
-     "v_hook": 3628.0,
-     "v_ret": 686.0,
-     "compras": 982.0
+     "imp": 16790.0,
+     "inv": 97428.0,
+     "v_hook": 3650.0,
+     "v_ret": 688.0,
+     "compras": 998.0
     },
     "TikTok|AWR": {
      "imp": 252905.0,
@@ -454,6 +454,20 @@ window.VIDEOS_NAVIDAD = {
      "inv": 99982.0,
      "v_hook": 14925.0,
      "v_ret": 1685.0,
+     "compras": 0.0
+    },
+    "Meta|ACQ": {
+     "imp": 6.0,
+     "inv": 37.0,
+     "v_hook": 0.0,
+     "v_ret": 0.0,
+     "compras": 0.0
+    },
+    "Meta|ACT": {
+     "imp": 57.0,
+     "inv": 388.0,
+     "v_hook": 14.0,
+     "v_ret": 3.0,
      "compras": 0.0
     },
     "TikTok|AWR": {
@@ -523,6 +537,20 @@ window.VIDEOS_NAVIDAD = {
      "v_ret": 820.0,
      "compras": 0.0
     },
+    "Meta|ACQ": {
+     "imp": 38.0,
+     "inv": 174.0,
+     "v_hook": 3.0,
+     "v_ret": 0.0,
+     "compras": 0.0
+    },
+    "Meta|ACT": {
+     "imp": 77.0,
+     "inv": 668.0,
+     "v_hook": 7.0,
+     "v_ret": 3.0,
+     "compras": 2.0
+    },
     "TikTok|AWR": {
      "imp": 214674.0,
      "inv": 138525.76,
@@ -583,6 +611,13 @@ window.VIDEOS_NAVIDAD = {
      "v_ret": 2832.0,
      "compras": 0.0
     },
+    "Meta|ACT": {
+     "imp": 59.0,
+     "inv": 310.0,
+     "v_hook": 15.0,
+     "v_ret": 7.0,
+     "compras": 0.0
+    },
     "TikTok|AWR": {
      "imp": 217190.0,
      "inv": 138104.7,
@@ -611,6 +646,20 @@ window.VIDEOS_NAVIDAD = {
      "inv": 99978.0,
      "v_hook": 11632.0,
      "v_ret": 1564.0,
+     "compras": 0.0
+    },
+    "Meta|ACQ": {
+     "imp": 12.0,
+     "inv": 218.0,
+     "v_hook": 3.0,
+     "v_ret": 2.0,
+     "compras": 0.0
+    },
+    "Meta|ACT": {
+     "imp": 102.0,
+     "inv": 697.0,
+     "v_hook": 9.0,
+     "v_ret": 4.0,
      "compras": 0.0
     },
     "TikTok|ACT": {
@@ -673,6 +722,13 @@ window.VIDEOS_NAVIDAD = {
    "anuncio": "P3_AWR_MIL_V10",
    "navidad": false,
    "metricas": {
+    "Meta|AWR": {
+     "imp": 25.0,
+     "inv": 8.0,
+     "v_hook": 3.0,
+     "v_ret": 0.0,
+     "compras": 0.0
+    },
     "TikTok|AWR": {
      "imp": 0.0,
      "inv": 0.0,
