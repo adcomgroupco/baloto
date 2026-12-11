@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Baloto] Seis meses de gestión CRM - Junio a noviembre 2026</title>
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
+<style>
+/* Resumen de seis meses de gestión CRM en láminas 16:9 (mismo formato del informe mensual). Solo tokens del sistema v2. */
+:root{
+  --pos-claro:color-mix(in srgb,var(--pos) 38%,var(--washi));
+  --neg-claro:color-mix(in srgb,var(--neg) 40%,var(--washi));
+}
+body{margin:0}
+:where(.deck,.deck *){margin:0;padding:0;box-sizing:border-box}
+.deck{max-width:1180px;margin:0 auto;padding:var(--space-8) 16px var(--space-16)}
+.slide{position:relative;width:100%;aspect-ratio:16/9;background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);margin:0 auto 26px;overflow:hidden;container-type:inline-size;color:var(--sumi);font-family:var(--font-body);line-height:1.4}
+.top{position:absolute;top:1.6cqw;left:2cqw;right:2cqw;display:flex;align-items:center;justify-content:space-between;font-size:.85cqw;color:var(--tinta-suave)}
+.card{position:absolute;top:4cqw;left:4cqw;right:4cqw;bottom:2.6cqw;display:flex;flex-direction:column}
+.h{display:flex;align-items:flex-end;gap:2cqw;margin-bottom:1.1cqw;padding-bottom:.8cqw;border-bottom:1px solid var(--piedra)}
+.h .eb{font-size:1.02cqw;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:.3cqw}
+.h h2{font-family:var(--font-display);font-weight:500;font-size:2.46cqw;letter-spacing:-.03em;line-height:1.12}
+.h .hs{font-size:1.2cqw;line-height:1.35;color:var(--tinta-secundaria);margin-top:.35cqw}
+.grow{flex:1;min-height:0}
+.k{text-align:center}
+.tiles{display:grid;gap:.8cqw;align-content:start}
+.tile{background:var(--washi);border:1px solid var(--piedra);border-radius:var(--radius-card);padding:.75cqw .8cqw;text-align:center}
+.tile .l{font-size:1.14cqw;color:var(--tinta-suave);line-height:1.25}
+.tile .v{font-family:var(--font-display);font-size:2.64cqw;font-weight:400;line-height:1.15;letter-spacing:-.03em}
+.tile .d{font-size:1.01cqw;font-weight:500;color:var(--tinta-secundaria);line-height:1.3}
+.tile.dark{background:var(--sumi);border-color:var(--sumi);color:var(--washi)}
+.tile.dark .l,.tile.dark .d{color:var(--sobre-oscuro-200)}
+table{width:100%;border-collapse:collapse;font-size:1.22cqw}
+th{background:var(--crema);font-weight:500;padding:.4cqw .45cqw;border-bottom:1px solid var(--sumi);text-align:center}
+th:first-child,td:first-child{text-align:left}
+td{padding:.34cqw .45cqw;text-align:center;border-bottom:1px solid var(--piedra)}
+td b{font-weight:500}
+tr.tt td{background:var(--sumi);color:var(--washi);font-weight:500;border-bottom-color:var(--sumi)}
+tr.hl td{background:var(--crema);font-weight:500}
+.txt{font-size:1.2cqw;line-height:1.5;color:var(--tinta-secundaria)}
+.txt b{font-weight:500;color:var(--sumi)}
+.txt p+p{margin-top:.7cqw}
+.cols{display:flex;gap:2cqw;flex:0 1 auto;min-height:0;margin:auto 0}
+.seg td,.seg th{font-size:1.05cqw;padding-top:.28cqw;padding-bottom:.28cqw}
+.seg td:first-child{white-space:nowrap}
+.box{background:var(--washi);border:1px solid var(--piedra);border-radius:var(--radius-card);padding:.9cqw 1.1cqw}
+.box h4{font-family:var(--font-display);font-size:1.42cqw;font-weight:500;margin-bottom:.4cqw}
+.box p,.box li{font-size:1.22cqw;line-height:1.45;color:var(--tinta-secundaria)}
+.box li{margin-left:1.1cqw}
+.box b{font-weight:500;color:var(--sumi)}
+.box+.box{margin-top:.8cqw}
+.box.next{border-left:3px solid var(--sumi)}
+.src{font-size:0.94cqw;color:var(--tinta-suave);margin-top:auto;padding-top:.6cqw;line-height:1.35}
+.src a{color:var(--sumi)}
+.lnk{display:inline-block;margin-top:.5cqw;font-size:1.02cqw;font-weight:500;color:var(--sumi);border:1px solid var(--sumi);border-radius:var(--radius-pill);padding:.2cqw 1cqw;text-decoration:none}
+.lnk:hover{background:var(--sumi);color:var(--washi)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.6cqw}
+.step{background:var(--washi);border:1px solid var(--piedra);border-radius:var(--radius-card);padding:.7cqw;text-align:center;position:relative}
+.step .v{font-family:var(--font-display);font-size:2.34cqw;letter-spacing:-.03em}
+.step .l{font-size:1.14cqw;font-weight:500}
+.step .r{font-size:1.02cqw;color:var(--tinta-suave)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font-body)}
+.legend{display:flex;gap:1.4cqw;font-size:1.1cqw;color:var(--tinta-secundaria);margin:.3cqw 0}
+.legend i{display:inline-block;width:.9cqw;height:.9cqw;border-radius:2px;margin-right:.35cqw;vertical-align:-.12cqw}
+.ctitle{font-size:1.22cqw;font-weight:500;margin-bottom:.3cqw}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw;margin-bottom:.9cqw}
+.timeline div{border-top:3px solid var(--piedra-borde);padding-top:.35cqw;font-size:1.1cqw;color:var(--tinta-secundaria)}
+.timeline div.on{border-top-color:var(--sumi)}
+.timeline b{display:block;font-weight:500;color:var(--sumi)}
+.nexts{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;flex:1;align-content:center}
+.nexts .box{margin:0}
+.nexts .n{font-family:var(--font-display);font-size:1.8cqw;font-weight:300;color:var(--tinta-tenue)}
+/* portada y cierre */
+.cover{background:var(--papel)}
+.cover .inner{position:absolute;inset:2.4cqw;border-radius:var(--radius-panel);background:var(--negro-escena);color:var(--sobre-oscuro-100);display:flex;flex-direction:column;justify-content:center;padding-left:7cqw}
+.cover .eb{font-size:1.1cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--sobre-oscuro-300);margin-bottom:1.2cqw}
+.cover h1{color:var(--sobre-oscuro-100);font-family:var(--font-display);font-size:4.2cqw;font-weight:500;line-height:1.08;letter-spacing:-.035em}
+.cover .pill{display:inline-block;margin-top:1.6cqw;font-family:var(--font-display);font-weight:500;font-size:2.4cqw;padding:.35cqw 2.4cqw;align-self:flex-start;background:var(--lima);color:var(--sumi);border-radius:var(--radius-pill)}
+.cover .per{margin-top:2cqw;font-size:1.05cqw;color:var(--sobre-oscuro-300)}
+.gracias .inner{align-items:center;padding-left:0}
+.meses{display:grid;grid-template-columns:repeat(6,1fr);gap:.8cqw;align-content:start}
+.meses>div{border-top:3px solid var(--piedra-borde);padding-top:.5cqw}
+.meses>div.on{border-top-color:var(--sumi)}
+.meses b{display:block;font-family:var(--font-display);font-size:1.5cqw;font-weight:500}
+.meses .kpi{display:block;font-size:1.02cqw;color:var(--tinta-suave);margin-bottom:.5cqw}
+.meses li{font-size:1.1cqw;line-height:1.4;color:var(--tinta-secundaria);margin-left:1cqw}
+.meses li+li{margin-top:.35cqw}
+.box p+p{margin-top:.4cqw}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  .ad-nav,.ad-foot,.skip-link{display:none}
+  body.ad-root{background:var(--papel)}
+  .deck{max-width:none;padding:0}
+  .slide{width:1280px;margin:0;border:0;border-radius:0;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck,.deck *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body class="ad-root">
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="ad-nav"><nav class="ad-nav__in" aria-label="Principal"><a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Baloto · Gestión CRM</i></a></nav></header>
+<main id="contenido"><div class="deck">
+
+<!-- 1 · Portada -->
+<section class="slide cover"><div class="inner">
+  <div class="eb">Baloto · Canal digital</div>
+  <h1>SEIS MESES DE GESTIÓN CRM<br>JUNIO A NOVIEMBRE 2026</h1>
+  <div class="pill">BALOTO</div>
+  <div class="per">ADCOM · Equipo CRM y Analítica · Qué hicimos para vender más y qué pasó con las ventas, las compras y los envíos</div>
+</div></section>
+
+<!-- 2 · Cómo leer -->
+<section class="slide"><div class="top"><span>Cómo leer esta presentación</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">Cómo leer esta presentación</div><h2>Todas las cifras de ventas salen de la misma fuente y se miden igual en los seis meses</h2>
+  <div class="hs">Así se puede comparar junio con noviembre sin mezclar criterios.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="box"><h4>De dónde salen las cifras</h4>
+        <ul>
+          <li><b>Ventas, compras y compradores:</b> apuestas del canal digital en Zoho Analytics (tabla de apuestas, conexión directa a la base transaccional desde el 1 de septiembre). Consulta del 11 de diciembre de 2026.</li>
+          <li><b>Acciones y decisiones:</b> actas de los comités semanales de Tráfico, Analítica y Ley 2300 (junio a noviembre).</li>
+          <li><b>Resultados de campañas y envíos:</b> informes mensuales CRM de agosto, septiembre, octubre y noviembre, y el informe trimestral de julio a septiembre.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="box"><h4>Cómo se mide</h4>
+        <ul>
+          <li><b>Ventas:</b> valor apostado, <b>sin IVA</b>, en millones de pesos.</li>
+          <li><b>Baloto</b> incluye Revancha.</li>
+          <li><b>Compras:</b> apuestas registradas en el mes.</li>
+          <li><b>Compradores:</b> personas distintas con al menos una compra en el mes.</li>
+          <li><b>Variación:</b> siempre noviembre frente a junio, salvo que la lámina diga otra cosa.</li>
+          <li>Diciembre va aparte porque está en curso (1 al 10).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="src">Nota: las cifras de junio a agosto pueden diferir de los informes entregados en esos meses, que incluían IVA y venían del data lake anterior. Aquí todo está recalculado con la misma regla.</div>
+</div></section>
+
+<!-- 3 · Resumen -->
+<section class="slide"><div class="top"><span>Resumen de los seis meses</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">Resumen de los seis meses</div><h2>Noviembre vendió 38% más que junio, con 75.000 compradores más y menos mensajes por persona</h2>
+  <div class="hs">Junio frente a noviembre de 2026 en el canal digital.</div></div></div>
+  <div class="cols">
+    <div class="tiles grow" style="grid-template-columns:repeat(4,1fr)">
+      <div class="tile dark"><div class="l">Ventas del mes</div><div class="v">+38%</div><div class="d">$8.951 M (jun) → $12.379 M (nov)</div></div>
+      <div class="tile dark"><div class="l">Compradores del mes</div><div class="v">+35%</div><div class="d">213.991 → 288.885 · 96% de la meta de 300.000</div></div>
+      <div class="tile"><div class="l">Compras del mes</div><div class="v">+39%</div><div class="d">2,38 M → 3,30 M</div></div>
+      <div class="tile"><div class="l">Ventas acumuladas jun–nov</div><div class="v">$66.650 M</div><div class="d">17,7 millones de compras</div></div>
+      <div class="tile"><div class="l">Mensajes enviados por trimestre</div><div class="v">−35%</div><div class="d">78,9 M (abr–jun) → 51,5 M (jul–sep)</div></div>
+      <div class="tile"><div class="l">Base contactada cada semana</div><div class="v">99,4%</div><div class="d">Ley 2300: 0 cruces y 0 duplicados</div></div>
+      <div class="tile"><div class="l">Premios pendientes por cobrar</div><div class="v">−50%</div><div class="d">546.778 → 273.999 (22 oct – 1 dic)</div></div>
+      <div class="tile"><div class="l">Promo Italia · registros</div><div class="v">146%</div><div class="d">de la meta; superó a Crucero</div></div>
+      <div class="box" style="grid-column:span 4;margin-top:.4cqw">
+        <h4>La idea en una frase</h4>
+        <p>Pasamos de enviar lo mismo a todos a <b>hablarle a cada grupo de clientes con un mensaje propio</b>, una vez por canal y dentro de la ley; sumamos mensajes que le sirven a la persona (resultados y cobro de premios) y arreglamos los datos para medir cada paso. Con menos envíos, la venta y los compradores subieron.</p>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuentes: apuestas del canal digital en Zoho Analytics (ventas sin IVA, consulta 11 dic); informe trimestral jul–sep (mensajes); actas Ley 2300 (semana 5–10 oct); informe de noviembre (premios pendientes y cierre de Promo Italia reportado por Baloto).</div>
+</div></section>
+
+<!-- 4 · Ventas y compradores mes a mes -->
+<section class="slide"><div class="top"><span>01 · Ventas, compras y compradores</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">01 · Ventas, compras y compradores</div><h2>Cada mes hubo más compradores; la única pausa fue octubre, cuando cayó el acumulado de Baloto</h2>
+  <div class="hs">Agosto fue la mayor venta digital de la concesión hasta ese momento; septiembre la superó y noviembre marcó el récord de compradores.</div></div></div>
+  <div class="cols">
+    <div style="flex:1" class="chart">
+      <div class="ctitle">Ventas del mes (millones de pesos, sin IVA)</div>
+      <svg viewBox="0 0 500 185" role="img" aria-label="Ventas: junio 8.951, julio 10.305, agosto 11.412, septiembre 12.647, octubre 10.955, noviembre 12.379 millones">
+        <line x1="40" y1="160" x2="500" y2="160" stroke="#E4E2DC"/>
+        <rect x="58" y="80" width="40" height="80" rx="3" fill="#D6D3CB"><title>Junio: $8.951,0 M</title></rect>
+        <rect x="135" y="68" width="40" height="92" rx="3" fill="#D6D3CB"><title>Julio: $10.305,3 M</title></rect>
+        <rect x="212" y="58" width="40" height="102" rx="3" fill="#D6D3CB"><title>Agosto: $11.412,1 M</title></rect>
+        <rect x="288" y="47" width="40" height="113" rx="3" fill="#D6D3CB"><title>Septiembre: $12.647,3 M</title></rect>
+        <rect x="365" y="62" width="40" height="98" rx="3" fill="#D6D3CB"><title>Octubre: $10.954,8 M</title></rect>
+        <rect x="442" y="49" width="40" height="111" rx="3" fill="#141414"><title>Noviembre: $12.379,1 M</title></rect>
+        <g font-size="12" font-weight="500" fill="#141414" text-anchor="middle"><text x="78" y="74">8.951</text><text x="155" y="62">10.305</text><text x="232" y="52">11.412</text><text x="308" y="41">12.647</text><text x="385" y="56">10.955</text><text x="462" y="43">12.379</text></g>
+        <g font-size="12" fill="#4A4A46" text-anchor="middle"><text x="78" y="178">Jun</text><text x="155" y="178">Jul</text><text x="232" y="178">Ago</text><text x="308" y="178">Sep</text><text x="385" y="178">Oct</text><text x="462" y="178">Nov</text></g>
+      </svg>
+    </div>
+    <div style="flex:1" class="chart">
+      <div class="ctitle">Compradores del mes (miles de personas distintas)</div>
+      <svg viewBox="0 0 500 185" role="img" aria-label="Compradores: junio 213.991, julio 230.433, agosto 245.429, septiembre 265.368, octubre 265.300, noviembre 288.885; meta 300.000">
+        <line x1="40" y1="160" x2="500" y2="160" stroke="#E4E2DC"/>
+        <line x1="40" y1="43" x2="500" y2="43" stroke="#4A4A46" stroke-dasharray="4 4"/>
+        <text x="44" y="37" font-size="11" fill="#4A4A46">Meta 300.000</text>
+        <rect x="58" y="76" width="40" height="84" rx="3" fill="#D6D3CB"><title>Junio: 213.991</title></rect>
+        <rect x="135" y="70" width="40" height="90" rx="3" fill="#D6D3CB"><title>Julio: 230.433</title></rect>
+        <rect x="212" y="64" width="40" height="96" rx="3" fill="#D6D3CB"><title>Agosto: 245.429</title></rect>
+        <rect x="288" y="56" width="40" height="104" rx="3" fill="#D6D3CB"><title>Septiembre: 265.368</title></rect>
+        <rect x="365" y="56" width="40" height="104" rx="3" fill="#D6D3CB"><title>Octubre: 265.300</title></rect>
+        <rect x="442" y="47" width="40" height="113" rx="3" fill="#141414"><title>Noviembre: 288.885</title></rect>
+        <g font-size="12" font-weight="500" fill="#141414" text-anchor="middle"><text x="78" y="92" fill="#141414">214</text><text x="155" y="86" fill="#141414">230</text><text x="232" y="80" fill="#141414">245</text><text x="308" y="72" fill="#141414">265</text><text x="385" y="72" fill="#141414">265</text><text x="462" y="63" fill="#FFFFFF">289</text></g>
+        <g font-size="12" fill="#4A4A46" text-anchor="middle"><text x="78" y="178">Jun</text><text x="155" y="178">Jul</text><text x="232" y="178">Ago</text><text x="308" y="178">Sep</text><text x="385" y="178">Oct</text><text x="462" y="178">Nov</text></g>
+      </svg>
+    </div>
+  </div>
+  <table class="seg" style="margin-top:.6cqw">
+    <tr><th>Mes</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Nov vs jun</th></tr>
+    <tr><td>Compras</td><td>2.375.382</td><td>2.750.798</td><td>3.031.265</td><td>3.349.006</td><td>2.923.754</td><td>3.303.350</td><td><b>+39%</b></td></tr>
+    <tr><td>Compras por comprador</td><td>11,1</td><td>11,9</td><td>12,4</td><td>12,6</td><td>11,0</td><td>11,4</td><td><b>+3%</b></td></tr>
+  </table>
+  <div class="box next" style="margin-top:.6cqw"><p><b>Qué explica octubre:</b> el acumulado de Baloto cayó el 3 de octubre con $61.600 M y la venta bajó como era de esperar; MiLoto y ColorLoto siguieron creciendo. En noviembre la venta se recuperó y los compradores superaron el pico del año.</p></div>
+  <div class="src">Fuente: apuestas del canal digital en Zoho Analytics, consulta 11 dic 2026 (ventas = suma del valor apostado sin IVA; compradores = personas distintas con compra en el mes). Pase el cursor por cada barra para ver la cifra exacta.</div>
+</div></section>
+
+<!-- 5 · Por juego -->
+<section class="slide"><div class="top"><span>02 · Por juego</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">02 · Por juego</div><h2>Baloto sigue siendo 77% de la venta, pero MiLoto y ColorLoto crecieron casi el doble de rápido</h2>
+  <div class="hs">La venta cruzada y la reactivación con MiLoto sumaron compradores nuevos a los juegos más pequeños.</div></div></div>
+  <div class="cols">
+    <div style="flex:1.5">
+      <table>
+        <tr><th>Juego</th><th>Compradores jun</th><th>Compradores nov</th><th>Var.</th><th>Ventas jun ($ M)</th><th>Ventas nov ($ M)</th><th>Var.</th></tr>
+        <tr><td>Baloto + Revancha</td><td>189.977</td><td>256.108</td><td><b>+35%</b></td><td>7.218,0</td><td>9.563,2</td><td><b>+32%</b></td></tr>
+        <tr><td>MiLoto</td><td>76.233</td><td>113.191</td><td><b>+48%</b></td><td>1.441,1</td><td>2.330,0</td><td><b>+62%</b></td></tr>
+        <tr><td>ColorLoto</td><td>25.748</td><td>38.259</td><td><b>+49%</b></td><td>292,0</td><td>485,9</td><td><b>+66%</b></td></tr>
+        <tr class="tt"><td>Total canal digital</td><td>213.991</td><td>288.885</td><td>+35%</td><td>8.951,0</td><td>12.379,1</td><td>+38%</td></tr>
+      </table>
+      <div class="txt" style="margin-top:.8cqw"><p>La suma de compradores por juego es mayor que el total porque una misma persona puede comprar varios juegos en el mes.</p></div>
+    </div>
+    <div style="flex:1">
+      <div class="box"><h4>Ventas por mes y juego (millones)</h4>
+        <table class="seg">
+          <tr><th>Mes</th><th>Baloto</th><th>MiLoto</th><th>ColorLoto</th></tr>
+          <tr><td>Jun</td><td>7.218</td><td>1.441</td><td>292</td></tr>
+          <tr><td>Jul</td><td>7.993</td><td>1.973</td><td>339</td></tr>
+          <tr><td>Ago</td><td>9.301</td><td>1.749</td><td>362</td></tr>
+          <tr><td>Sep</td><td>10.292</td><td>1.977</td><td>379</td></tr>
+          <tr><td>Oct</td><td>8.465</td><td>2.052</td><td>437</td></tr>
+          <tr class="hl"><td>Nov</td><td>9.563</td><td>2.330</td><td>486</td></tr>
+        </table>
+      </div>
+      <div class="box next"><p><b>Lectura:</b> en octubre, con la caída del acumulado, Baloto bajó y MiLoto y ColorLoto subieron: la pauta y los mensajes se movieron hacia esos juegos.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuente: apuestas del canal digital en Zoho Analytics por tipo de juego, consulta 11 dic 2026 (sin IVA).</div>
+</div></section>
+
+<!-- 6 · Línea de tiempo -->
+<section class="slide"><div class="top"><span>03 · Qué hicimos mes a mes</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">03 · Qué hicimos mes a mes</div><h2>Seis meses, una ruta: ordenar los datos, cuidar el contacto y hablarle a cada cliente</h2>
+  <div class="hs">Principales acciones acordadas y ejecutadas en los comités de Tráfico, Analítica y Ley 2300.</div></div></div>
+  <div class="meses grow">
+    <div><b>Junio</b><span class="kpi">213.991 compradores</span>
+      <ul><li>Ecosistema CRM 2.0 presentado a junta: costo operativo de $75 M a $49 M al mes.</li><li>SMS por API.</li><li>Tablero de correo con atribución a 7 días.</li><li>Tableros de pago de premios y de transiciones entre segmentos.</li><li>Preencabezados en los correos.</li></ul></div>
+    <div><b>Julio</b><span class="kpi">230.433 compradores</span>
+      <ul><li>Reglas de contacto por la Ley 2300: un canal por persona por semana.</li><li>Campaña MiLoto «Si julio volvió»: 3.600 reactivados.</li><li>Medición corregida (UTM y GTM): +19% de ingresos atribuidos.</li><li>Desuscritos centralizados por API.</li></ul></div>
+    <div><b>Agosto</b><span class="kpi">245.429 compradores</span>
+      <ul><li>Flujos de bienvenida en HTML.</li><li>Tablero antes y después del cobro de premios.</li><li>Encuesta telefónica con agente de voz IA.</li><li>Recordatorios a registros incompletos (día 3, 8 y 30).</li><li>Mayor venta digital de la concesión: $11.412 M.</li></ul></div>
+    <div><b>Septiembre</b><span class="kpi">265.368 compradores</span>
+      <ul><li>Conexión directa a la base transaccional (1-sep).</li><li>Histórico 2023–2025 sin IVA.</li><li>14 células de clientes con mensaje propio (10-sep).</li><li>Acta semanal de Ley 2300.</li><li>Conciliación de premios: 97,7%.</li></ul></div>
+    <div><b>Octubre</b><span class="kpi">265.300 compradores</span>
+      <ul><li>Lanzamiento de Promo Italia y su tablero de mando.</li><li>SMS y correo de premios por cobrar (22-oct).</li><li>«Baloto te informa» a los segmentos.</li><li>Impacto de la pauta en el valor del cliente.</li><li>Formulario de registro de 35 a 27 campos.</li></ul></div>
+    <div class="on"><b>Noviembre</b><span class="kpi">288.885 compradores</span>
+      <ul><li>Correo de resultados: el de mejor desempeño.</li><li>Cobro de premios diario hasta el 20-nov.</li><li>Tablero de cobro de premios.</li><li>Cierre de Promo Italia por encima de Crucero.</li><li>Análisis de la caída del acumulado.</li></ul></div>
+  </div>
+  <div class="src">Fuentes: actas de Tráfico, Analítica y Ley 2300 (2 jun – 24 nov 2026); compradores de Zoho Analytics.</div>
+</div></section>
+
+<!-- 7 · Contacto y Ley 2300 -->
+<section class="slide"><div class="top"><span>04 · Contacto y Ley 2300</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">04 · Contacto y Ley 2300</div><h2>Llegamos a más clientes con 31% menos mensajes: un canal por semana, en horario y sin repetir</h2>
+  <div class="hs">Desde julio el contacto se organiza con las reglas de la Ley 2300; desde septiembre se audita cada semana con acta.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <table>
+        <tr><th>Semana</th><th>Cobertura de la base</th><th>Mensajes por cliente</th></tr>
+        <tr><td>7–12 sep</td><td>98,6%</td><td>3,48</td></tr>
+        <tr><td>14–19 sep</td><td>99,5%</td><td>2,94</td></tr>
+        <tr><td>21–26 sep</td><td>99,4%</td><td>2,81</td></tr>
+        <tr><td>28 sep – 3 oct</td><td>99,2%</td><td>2,70</td></tr>
+        <tr class="hl"><td>5–10 oct</td><td>99,4%</td><td>2,31</td></tr>
+      </table>
+      <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:.8cqw">
+        <div class="tile"><div class="l">Mensajes por semana</div><div class="v">−31%</div><div class="d">3,30 M → 2,26 M</div></div>
+        <div class="tile"><div class="l">Clientes contactados</div><div class="v">+33.479</div><div class="d">en cinco semanas</div></div>
+        <div class="tile dark"><div class="l">Cruces y duplicados</div><div class="v">0</div><div class="d">en todas las actas</div></div>
+      </div>
+    </div>
+    <div style="flex:.85">
+      <div class="box"><h4>Reglas que se aplican</h4>
+        <ul>
+          <li>Un canal comercial por persona por semana; nunca correo y SMS comercial el mismo día.</li>
+          <li>Horario: lunes a viernes 7 a. m. – 7 p. m., sábado 8 a. m. – 3 p. m.; nunca domingos ni festivos.</li>
+          <li>Se excluyen desuscritos (repositorio único) y el Registro Nacional de Exclusión.</li>
+          <li>Canal por persona: nuevos por correo; si el correo rebota, SMS; trazabilidad de cada envío por cliente.</li>
+          <li>Los mensajes informativos (premios, acumulados) no cuentan en el límite comercial (concepto de jurídica).</li>
+        </ul>
+      </div>
+      <div class="box next"><p><b>Resultado:</b> unos 115.000 clientes pasaron del SMS al correo, más barato y con mejor respuesta, y la cobertura se mantiene por encima de 99%.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: actas Ley 2300 (ACT-BAL-2300, 4 sep – 16 oct); informe trimestral jul–sep. Cobertura = clientes contactados sobre la base contactable (sin desuscritos ni datos inválidos).</div>
+</div></section>
+
+<!-- 8 · Segmentación -->
+<section class="slide"><div class="top"><span>05 · Segmentación</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">05 · Segmentación</div><h2>De seis grupos con la misma pieza a 14 células con mensaje propio: más clientes suben de segmento</h2>
+  <div class="hs">Las células arrancaron el 10 de septiembre; cada una tiene su frecuencia y su contenido.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="box"><h4>Las 14 células</h4>
+        <p><b>Compradores (correo, 3 por semana):</b> Élite lectora · Lectores fieles sin compra · Ballenas silenciosas · Mono-MiLoto · Mono-Baloto ligeros · Nuevos sin bienvenida · Dormidos recuperables.</p>
+        <p><b>Registrados sin compra:</b> recién registrados (≤30 días) · 31 a 180 días · más de 180 días.</p>
+        <p><b>Sin canal de correo (SMS):</b> valor sin canal · recuperación · nuevos sin canal · activos sin canal.</p>
+      </div>
+      <div class="box"><h4>Cómo respondieron (10 al 30 de septiembre)</h4>
+        <p>Élite lectora: <b>85% compró</b>. Ballenas silenciosas: 77% compró. Mono-Baloto: 55% compró y aportó 49% de las compras. De quienes hicieron clic en un correo, <b>66% compró</b>.</p>
+      </div>
+    </div>
+    <div style="flex:1">
+      <table>
+        <tr><th>Segmento (clientes)</th><th>Junio</th><th>Septiembre</th><th>Var.</th></tr>
+        <tr><td>VIP</td><td>11.211</td><td>13.788</td><td><b>+23%</b></td></tr>
+        <tr><td>Heavy</td><td>25.715</td><td>30.662</td><td><b>+19%</b></td></tr>
+        <tr><td>Medium</td><td>77.825</td><td>83.927</td><td>+8%</td></tr>
+        <tr><td>Light</td><td>221.316</td><td>244.695</td><td>+11%</td></tr>
+      </table>
+      <div class="tiles" style="grid-template-columns:repeat(2,1fr);margin-top:.8cqw">
+        <div class="tile"><div class="l">Recompra (compró de nuevo al mes siguiente)</div><div class="v">73,4%</div><div class="d">67,1% en abr–jun</div></div>
+        <div class="tile"><div class="l">Reactivados desde inactivos</div><div class="v">25.912</div><div class="d">solo de agosto a septiembre</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuentes: informe de septiembre (células y respuesta por microsegmento) e informe trimestral jul–sep (segmentos, recompra y movimientos). VIP y Heavy son los segmentos de mayor valor.</div>
+</div></section>
+
+<!-- 9 · Campañas -->
+<section class="slide"><div class="top"><span>06 · Campañas que movieron la venta</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">06 · Campañas que movieron la venta</div><h2>El correo de resultados pasó de complemento a principal generador de compras del canal</h2>
+  <div class="hs">Las campañas que le dan algo útil a la persona (resultados, premios) venden más que la promoción sola.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="ctitle">Correo de resultados de Baloto: compras atribuidas</div>
+      <table>
+        <tr><th>Mes</th><th>Usuarios al sitio</th><th>Compras</th><th>Lectura</th></tr>
+        <tr><td>Septiembre</td><td>20.456</td><td>4.332</td><td>+61% vs agosto</td></tr>
+        <tr><td>Octubre</td><td>32.030</td><td>8.917</td><td>duplicó</td></tr>
+        <tr class="hl"><td>Noviembre</td><td>—</td><td>21.863</td><td>44% de los ingresos del correo ($131,1 M)</td></tr>
+      </table>
+      <div class="box next" style="margin-top:.8cqw"><p><b>Siguiente paso:</b> plantillas HTML de resultados para Baloto, MiLoto y ColorLoto con los estándares acordados.</p></div>
+    </div>
+    <div style="flex:1">
+      <div class="box"><h4>MiLoto «Si julio volvió, ¿tú por qué no?» (julio)</h4>
+        <p>A clientes con tres meses o más sin jugar. <b>3.600 reactivados</b>, 2.893 participantes, 5.502 compras de MiLoto y más de $60 M en ventas de los reactivados.</p></div>
+      <div class="box"><h4>«Baloto te informa» (octubre)</h4>
+        <p>SMS informativos de acumulados a los siete segmentos de correo, medidos por segmento.</p></div>
+      <div class="box"><h4>Registrados que no han comprado</h4>
+        <p>36.800 personas cargadas a SMS en septiembre y correos semanales con «regístrate y juega en baloto.com».</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: informes de septiembre, octubre y noviembre (tablero de KPIs de mailing; compras de noviembre con el evento de compra de GA4); informe trimestral (campaña MiLoto); actas de Tráfico 21 jul y 27 oct. «—»: el informe de noviembre reporta sesiones, no usuarios.</div>
+</div></section>
+
+<!-- 10 · Promo Italia -->
+<section class="slide"><div class="top"><span>07 · Promo Italia</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">07 · Promo Italia (1 oct – 30 nov)</div><h2>Promo Italia cerró por encima de la meta y superó a Crucero en personas, tiquetes y apuestas</h2>
+  <div class="hs">Cinco apuestas de Baloto con Revancha daban una oportunidad; el CRM acompañó cada etapa con piezas por segmento y un tablero diario.</div></div></div>
+  <div class="steps" style="grid-template-columns:repeat(6,1fr)">
+    <div class="step"><div class="l">6 oct</div><div class="v">4.300</div><div class="r">registrados</div></div>
+    <div class="step"><div class="l">16 oct</div><div class="v">10.011</div><div class="r">registrados</div></div>
+    <div class="step"><div class="l">20 oct</div><div class="v">11.922</div><div class="r">registrados</div></div>
+    <div class="step"><div class="l">4 nov</div><div class="v">18.784</div><div class="r">registrados</div></div>
+    <div class="step"><div class="l">17 nov</div><div class="v">24.500</div><div class="r">registrados</div></div>
+    <div class="step" style="background:var(--sumi);border-color:var(--sumi);color:var(--washi)"><div class="l">Cierre</div><div class="v">146%</div><div class="r" style="color:var(--sobre-oscuro-200)">de la meta de registros</div></div>
+  </div>
+  <div class="cols" style="margin-top:1cqw">
+    <div style="flex:1">
+      <div class="box"><h4>Qué hizo el CRM</h4>
+        <ul>
+          <li>Tablero de mando con cuatro bases sincronizadas: clientes, tiquetes, apuestas y asesoras (ranking por departamento).</li>
+          <li>Piezas para quien jugó y no registró tiquete, y para quien se registró y no participó.</li>
+          <li>SMS a los inscritos sin tiquetes antes del sorteo y correo final con cupos.</li>
+          <li>Control de fraude: más de 100 personas excluidas por tiquetes no válidos.</li>
+        </ul></div>
+    </div>
+    <div style="flex:1">
+      <div class="tiles" style="grid-template-columns:repeat(2,1fr)">
+        <div class="tile dark"><div class="l">Meta de tiquetes</div><div class="v">108%</div><div class="d">cierre reportado por Baloto</div></div>
+        <div class="tile"><div class="l">Apuestas de Baloto con Revancha</div><div class="v">185.000</div><div class="d">corte 24 nov</div></div>
+      </div>
+      <div class="box next" style="margin-top:.8cqw"><p><b>Frente a Crucero:</b> más personas inscritas (26.000 al 24 de noviembre vs. referencia de 20.000) y más apuestas.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: actas de Tráfico y Analítica (6 oct – 24 nov) con los cortes del tablero de la promo; cierre de metas reportado por Baloto en Tráfico (informe de noviembre).</div>
+</div></section>
+
+<!-- 11 · Cobro de premios -->
+<section class="slide"><div class="top"><span>08 · Cobro de premios</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">08 · Cobro de premios</div><h2>Quien cobra su premio vuelve a jugar; por eso convertimos el cobro en una campaña permanente</h2>
+  <div class="hs">Primero lo medimos (agosto y Q3), después lo activamos (desde el 22 de octubre).</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="box"><h4>Lo que aprendimos</h4>
+        <ul>
+          <li>Q3: <b>155.494 ganadores</b> cobraron por primera vez; 54% apostó más después del cobro y sus apuestas medias pasaron de 10,1 a 16,4 (+62%).</li>
+          <li>Encuesta a 2.192 personas: 80% descubre su premio de forma pasiva y lo vuelve a jugar.</li>
+          <li>Conciliación con TI: 1.427.662 premios cuadrados uno a uno.</li>
+        </ul></div>
+      <div class="box"><h4>Lo que hicimos</h4>
+        <ul>
+          <li>SMS y correos de premios por cobrar desde el 22 de octubre; diarios hasta el 20 de noviembre.</li>
+          <li>Noviembre: <b>3.586.986 envíos</b> (SMS 1.842.064 · correo 1.744.922).</li>
+          <li>Tablero de cobro de premios con el antes y después de cada cliente.</li>
+        </ul></div>
+    </div>
+    <div style="flex:1">
+      <div class="tiles" style="grid-template-columns:repeat(2,1fr)">
+        <div class="tile dark"><div class="l">Base que cobró al menos un premio</div><div class="v">61%</div><div class="d">antes de la campaña: 10%</div></div>
+        <div class="tile dark"><div class="l">Premios pendientes</div><div class="v">−50%</div><div class="d">546.778 → 273.999</div></div>
+        <div class="tile"><div class="l">Personas que cobran por día</div><div class="v">+86%</div><div class="d">valor cobrado por día +81%</div></div>
+        <div class="tile"><div class="l">Quien cobró apostó</div><div class="v">+15%</div><div class="d">quien no cobró: −23%</div></div>
+      </div>
+      <div class="box next" style="margin-top:.8cqw"><p><b>Siguiente paso:</b> mantener el cobro como mensaje informativo permanente y sumar el correo de ganadores de cada sorteo.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: informe trimestral jul–sep (post-cobro); informe de agosto (encuesta); informe de octubre (conciliación); informe de noviembre (envíos, cobro antes y después de la campaña; bases de premios por cobrar del 22 oct y el 1 dic).</div>
+</div></section>
+
+<!-- 12 · Registro y clientes nuevos -->
+<section class="slide"><div class="top"><span>09 · Registro y clientes nuevos</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">09 · Registro y clientes nuevos</div><h2>Escuchamos por qué la gente no termina el registro y acortamos el camino hasta la primera compra</h2>
+  <div class="hs">La pauta trae la mitad de los registros; el CRM los acompaña hasta que compran.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="box"><h4>Lo que dijo el cliente</h4>
+        <p>Encuesta con agente de voz IA (1.100 contactos, 441 alcanzados): no desconfían de comprar en línea, sí de <b>dejar sus datos</b>; los acumulados son el principal motivo para registrarse; prefieren contacto en la mañana.</p></div>
+      <div class="box"><h4>Lo que cambiamos</h4>
+        <ul>
+          <li>Recordatorios a registros incompletos: correo día 3, SMS día 8 y recordatorio día 30.</li>
+          <li>Flujo de bienvenida en HTML y plantilla de cuatro pasos para nuevos (cuenta, datos, juegos favoritos, medios de pago).</li>
+          <li>Formulario de registro de 35 a 27 campos.</li>
+        </ul></div>
+    </div>
+    <div style="flex:1">
+      <div class="tiles" style="grid-template-columns:repeat(2,1fr)">
+        <div class="tile"><div class="l">Registros de octubre</div><div class="v">38.800</div><div class="d">+10,9% vs septiembre</div></div>
+        <div class="tile"><div class="l">Primeras compras en septiembre</div><div class="v">28.363</div><div class="d">la más alta desde abril</div></div>
+        <div class="tile dark"><div class="l">Registros que llegan por pauta</div><div class="v">52%</div><div class="d">13.441 de 25.648 (1–26 oct)</div></div>
+        <div class="tile"><div class="l">Registrados de octubre que apostaron</div><div class="v">52,7%</div><div class="d">todos en sus primeros 30 días</div></div>
+      </div>
+      <div class="box next" style="margin-top:.8cqw"><p><b>Pauta por red:</b> Google 6.471, Meta 3.932 y TikTok 3.038 registros. El tablero «Impacto de pauta» mide cuánto vale cada registro en el tiempo.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: informe de agosto (encuesta telefónica); actas de Tráfico 18 ago, 16 oct, 27 oct y 17 nov; informes de septiembre y octubre (registros, primeras compras y pauta con GA4 y CRM).</div>
+</div></section>
+
+<!-- 13 · Datos y medición -->
+<section class="slide"><div class="top"><span>10 · Datos y medición</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">10 · Datos y medición</div><h2>Hoy medimos cada venta con datos diarios, sin IVA y con historia desde 2023</h2>
+  <div class="hs">Sin datos confiables no se puede segmentar ni atribuir; por eso fue el primer frente.</div></div></div>
+  <div class="cols">
+    <div style="flex:1">
+      <div class="box"><h4>Infraestructura</h4>
+        <ul>
+          <li><b>1-sep:</b> conexión directa a la base transaccional, en reemplazo del data lake que se cayó el 15 de agosto.</li>
+          <li>Histórico de apuestas 2023–2025 recalculado sin IVA.</li>
+          <li>Medición web corregida (UTM y GTM) en julio: +19% de ingresos atribuidos.</li>
+          <li>Repositorio único de desuscritos conectado por API, con fecha de desuscripción.</li>
+          <li>Conciliación de premios con TI: 97,7% en agosto y uno a uno en octubre.</li>
+        </ul></div>
+    </div>
+    <div style="flex:1">
+      <div class="box"><h4>Tableros en uso</h4>
+        <ul>
+          <li>Medición de KPIs de correo y SMS.</li>
+          <li>Pago y cobro de premios (antes y después del cobro).</li>
+          <li>Transiciones entre segmentos y clientes nuevos.</li>
+          <li>Análisis regional: ciudad de registro frente a ciudad de apuesta.</li>
+          <li>Promo Italia: clientes y fuerza de ventas.</li>
+          <li>Impacto de la pauta en el valor del cliente.</li>
+        </ul></div>
+      <div class="box next"><p><b>Pendiente:</b> la capacidad de Zoho Analytics está al límite; hay que definir qué historia se guarda para seguir creciendo.</p></div>
+    </div>
+  </div>
+  <div class="src">Fuentes: actas de Tráfico y Analítica (16 jun – 24 nov); informes de septiembre y octubre (datos y conciliación).</div>
+</div></section>
+
+<!-- 14 · Lo que viene -->
+<section class="slide"><div class="top"><span>11 · Lo que viene</span><span>Gestión CRM · Jun–Nov 2026</span></div><div class="card">
+  <div class="h"><div><div class="eb">11 · Lo que viene</div><h2>Diciembre arrancó con 186.120 compradores en sus primeros diez días; el foco sigue en llegar a 300.000</h2>
+  <div class="hs">Del 1 al 10 de diciembre: 1.119.231 compras y $4.204 M en ventas (mes en curso).</div></div></div>
+  <div class="nexts">
+    <div class="box"><div class="n">01</div><h4>Meta de 300.000 compradores</h4><p>Noviembre llegó a 288.885 (96%). Foco en Dormidos recuperables y registrados sin compra.</p></div>
+    <div class="box"><div class="n">02</div><h4>Plantillas HTML de resultados</h4><p>Baloto, MiLoto y ColorLoto, para escalar el correo que más vende.</p></div>
+    <div class="box"><div class="n">03</div><h4>Pilotos con grupo de control</h4><p>Medir el efecto real de cada mensaje frente a quien no lo recibe.</p></div>
+    <div class="box"><div class="n">04</div><h4>Ganadores y protocolo «Cayó»</h4><p>Correo a ganadores de cada sorteo y comunicación definida para cuando cae un acumulado.</p></div>
+    <div class="box"><div class="n">05</div><h4>Venta cruzada</h4><p>MiLoto y ColorLoto para Mono-Baloto ligeros, y de MiLoto hacia Baloto.</p></div>
+    <div class="box"><div class="n">06</div><h4>Navidad, Año Nuevo y 2027</h4><p>Correo de presencia de marca en diciembre; 2027 prioriza el canal digital.</p></div>
+  </div>
+  <div class="src">Fuentes: apuestas del canal digital en Zoho Analytics (1–10 dic, consulta 11 dic); actas de Tráfico y Analítica de noviembre; informes trimestral y de noviembre (próximos pasos).</div>
+</div></section>
+
+<!-- 15 · Cierre -->
+<section class="slide cover gracias"><div class="inner">
+  <h1>GRACIAS</h1>
+  <div class="pill" style="align-self:center">BALOTO</div>
+</div></section>
+
+</div></main>
+<footer class="ad-foot"><div class="ad-foot__in"><span>Baloto · Seis meses de gestión CRM · Junio a noviembre 2026</span><span>Adcom · Brand Group</span></div></footer>
+</body>
+</html>
